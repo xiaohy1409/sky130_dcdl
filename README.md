@@ -45,6 +45,12 @@ Thiết kế và kiểm chứng toàn diện **7-bit Segmented (`4T + 3B`) 2-Sta
 
 ## 3. Hướng dẫn mở Schematic & chạy mô phỏng (chạy được ngay trên Máy ảo VM)
 
+> **Yêu cầu công cụ:** `xschem`, `ngspice`, `gaw`, `python3` (cần `numpy`; có thêm `matplotlib` để tự xuất biểu đồ PNG).
+> Nếu máy ảo/Ubuntu chưa cài đủ `gaw` hoặc thư viện Python, cài nhanh bằng 1 lệnh:
+> ```bash
+> sudo apt update && sudo apt install -y gaw python3 python3-numpy python3-matplotlib
+> ```
+>
 > `xschem/xschemrc` tự động dò `sky130A` theo thứ tự: `$PDK_ROOT` → `/usr/local/share/pdk` (VM VirtualBox) → `/usr/share/pdk` → `/foss/pdks` → `~/.volare` → `~/.ciel`.
 
 ### Mở schematic & tự chỉnh testbench trong Xschem
