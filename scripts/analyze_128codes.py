@@ -47,6 +47,40 @@ def detect_corner(path: Path, override: str | None) -> str:
     return "tt"
 
 
+def align_dat_file(dat_path: Path) -> None:
+    """Reformat whitespace-delimited .dat file into cleanly aligned fixed-width columns."""
+    raw_lines = dat_path.read_text(encoding="utf-8-sig").splitlines()
+    lines = [ln.strip() for ln in raw_lines if ln.strip() and not ln.strip().startswith(("#", "*", "//"))]
+    if len(lines) < 2:
+        return
+    hdr = re.split(r"[\s,;]+", lines[0])
+    rows = [re.split(r"[\s,;]+", ln) for ln in lines[1:]]
+    if not rows or any(len(r) != len(hdr) for r in rows):
+        return
+
+    formatted_rows = []
+    for r in rows:
+        fr = []
+        for idx, val in enumerate(r):
+            h = hdr[idx].lower()
+            if h == "code" or idx == 0:
+                fr.append(f"{int(round(float(val))):4d}")
+            elif re.fullmatch(r"b[0-9]+", h):
+                fr.append(f"{int(round(float(val))):2d}")
+            else:
+                try:
+                    fr.append(f"{float(val):12.4f}")
+                except ValueError:
+                    fr.append(f"{val:>12s}")
+        formatted_rows.append(fr)
+
+    col_w = [max(len(hdr[i]), *(len(r[i]) for r in formatted_rows)) for i in range(len(hdr))]
+    out_lines = ["  ".join(f"{hdr[i]:>{col_w[i]}s}" for i in range(len(hdr)))]
+    for r in formatted_rows:
+        out_lines.append("  ".join(f"{r[i]:>{col_w[i]}s}" for i in range(len(r))))
+    dat_path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+
+
 def load_dat(dat_path: Path):
     rows_raw = []
     for line in dat_path.read_text(encoding="utf-8-sig").splitlines():
@@ -75,8 +109,10 @@ def load_dat(dat_path: Path):
     return code, tr, tf
 
 
-def analyze_one(dat_path: Path, out_dir: Path, corner_override: str | None, no_plot: bool) -> dict:
+def analyze_one(dat_path: Path, out_dir: Path, corner_override: str | None, no_plot: bool, align_input: bool = True) -> dict:
     corner = detect_corner(dat_path, corner_override)
+    if align_input:
+        align_dat_file(dat_path)
     code, tr, tf = load_dat(dat_path)
 
     n_codes = len(code)
@@ -156,18 +192,17 @@ def analyze_one(dat_path: Path, out_dir: Path, corner_override: str | None, no_p
     summary_path.write_text(summary_text, encoding="utf-8")
     print(summary_text)
 
-    with metrics_path.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["code", "tp_rise_ps", "ideal_rise_ps", "step_ps", "dnl_lsb", "inl_lsb"])
-        for i in range(n_codes):
-            w.writerow([
-                int(code[i]),
-                f"{tr[i]:.6f}",
-                f"{ideal[i]:.6f}",
-                "" if i == 0 else f"{steps[i-1]:.6f}",
-                "" if i == 0 else f"{dnl[i-1]:.6f}",
-                f"{inl[i]:.6f}",
-            ])
+    # Write cleanly aligned CSV (valid CSV + readable fixed-width table in any editor/GitHub)
+    csv_lines = [
+        f"{'code':>4s}, {'tp_rise_ps':>12s}, {'ideal_rise_ps':>13s}, {'step_ps':>10s}, {'dnl_lsb':>10s}, {'inl_lsb':>10s}"
+    ]
+    for i in range(n_codes):
+        st_s = f"{'':>10s}" if i == 0 else f"{steps[i-1]:10.6f}"
+        dn_s = f"{'':>10s}" if i == 0 else f"{dnl[i-1]:+10.6f}"
+        csv_lines.append(
+            f"{int(code[i]):4d}, {tr[i]:12.6f}, {ideal[i]:13.6f}, {st_s}, {dn_s}, {inl[i]:+10.6f}"
+        )
+    metrics_path.write_text("\n".join(csv_lines) + "\n", encoding="utf-8")
 
     if not no_plot:
         if not HAS_MPL:
@@ -262,6 +297,7 @@ def main():
         help="Output directory (default: same directory as each input file)",
     )
     parser.add_argument("--no-plot", action="store_true", help="Skip PNG generation")
+    parser.add_argument("--no-align", action="store_true", help="Do not auto-align input .dat file(s) in-place")
     args = parser.parse_args()
 
     files = collect_inputs(args.inputs)
@@ -272,7 +308,7 @@ def main():
     for f in files:
         out_dir = Path(args.outdir) if args.outdir else f.parent
         try:
-            results.append(analyze_one(f, out_dir, args.corner, args.no_plot))
+            results.append(analyze_one(f, out_dir, args.corner, args.no_plot, align_input=not args.no_align))
         except Exception as exc:
             print(f"[SKIP] {f.name}: {exc}")
 
@@ -335,11 +371,18 @@ def main():
         comp_txt = comp_dir / "comparison_summary.txt"
         comp_txt.write_text(table_text, encoding="utf-8")
         comp_csv = comp_dir / "comparison_summary.csv"
-        fieldnames = ["corner", "temp", "vdd", "range_ps", "lsb_ps", "max_step_ps", "max_dnl_lsb", "max_inl_lsb", "monotonic", "status", "codes", "file"]
-        with comp_csv.open("w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=fieldnames)
-            w.writeheader()
-            w.writerows(results)
+        comp_csv_lines = [
+            f"{'corner':<6s}, {'temp':>5s}, {'vdd':>5s}, {'range_ps':>9s}, {'lsb_ps':>8s}, "
+            f"{'max_step_ps':>11s}, {'max_dnl_lsb':>11s}, {'max_inl_lsb':>11s}, "
+            f"{'monotonic':>9s}, {'status':>6s}, {'codes':>5s}, {'file'}"
+        ]
+        for r in results:
+            comp_csv_lines.append(
+                f"{r['corner']:<6s}, {r['temp']:>5s}, {r['vdd']:>5s}, {r['range_ps']:9.4f}, {r['lsb_ps']:8.4f}, "
+                f"{r['max_step_ps']:11.4f}, {r['max_dnl_lsb']:11.4f}, {r['max_inl_lsb']:11.4f}, "
+                f"{r['monotonic']:>9s}, {r['status']:>6s}, {r['codes']:5d}, {r['file']}"
+            )
+        comp_csv.write_text("\n".join(comp_csv_lines) + "\n", encoding="utf-8")
         print(f"Saved sorted comparison tables: {comp_txt} and {comp_csv}")
 
 

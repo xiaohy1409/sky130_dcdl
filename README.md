@@ -34,6 +34,7 @@ Thiết kế và kiểm chứng toàn diện **7-bit Segmented (`4T + 3B`) 2-Sta
 
 | Thư mục | Nội dung |
 | :--- | :--- |
+| **`run.sh`** | Script rút gọn chạy nhanh PVT, Cross-corner, Jitter, Monte Carlo và Analyze |
 | **`xschem/`** | Toàn bộ schematic `.sch`, symbol `.sym` và `xschemrc` tự động nhận PDK SKY130 |
 | **`spice/`** | Netlist SPICE xuất từ Xschem, `.spiceinit` chuẩn và netlist `pvt_128/` |
 | **`scripts/`** | 5 script Python kiểm chứng tự động (PVT, Cross-corners, Jitter, Monte Carlo, Analyzer) |
@@ -58,15 +59,17 @@ xschem tb_dcdl_7bit_specB.sch
   xschem tb_pmos_cv.sch
   ```
 
-### Chạy các script kiểm chứng tự động (tùy chọn)
+### Chạy các bài kiểm chứng tự động (gọn qua `./run.sh`)
 ```bash
-python3 scripts/run_schematic_pvt.py     # Chạy 5 góc PVT chuẩn (TT, SS, FF, FS, SF — 128 mã/góc)
-python3 scripts/run_cross_corners.py     # Chạy thêm 4 góc biên chéo (đủ bảng 9 góc PVT)
-python3 scripts/run_jitter_energy.py     # Đo BSIM4 .noise PSD + 500 chu kỳ TRNOISE Gaussian + Energy
-python3 scripts/run_monte_carlo.py       # Chạy 200 mẫu Monte Carlo Mismatch (tt_mm)
-python3 scripts/analyze_128codes.py results/pvt_128   # Phân tích lại toàn bộ file .dat
+./run.sh pvt         # Chạy 5 góc PVT chuẩn (TT, SS, FF, FS, SF — 128 mã/góc)
+./run.sh cross       # Chạy thêm 4 góc biên chéo (đủ bảng 9 góc PVT)
+./run.sh jitter      # Đo BSIM4 .noise PSD + 500 chu kỳ TRNOISE Gaussian + Energy
+./run.sh mc          # Chạy 200 mẫu Monte Carlo Mismatch (tt_mm)
+./run.sh analyze     # Tự căn lề & phân tích lại toàn bộ .dat trong results/pvt_128
+./run.sh analyze results/dcdl_7bit_128codes_tt.dat   # Hoặc phân tích 1 file .dat bất kỳ
 ```
-*(Nếu dùng venv riêng có `matplotlib`, thay `python3` bằng đường dẫn Python trong venv để xuất thêm biểu đồ PNG).*
+- Mọi file dữ liệu xuất ra (`.dat`) và bảng phân tích (`_metrics.csv`, `_summary.txt`, `comparison_summary.txt/.csv`) đều được **tự động căn lề thẳng cột**.
+- `./run.sh` tự chọn Python phù hợp (ưu tiên venv có `matplotlib` nếu cài sẵn, hoặc dùng `python3` hệ thống).
 
 ---
 

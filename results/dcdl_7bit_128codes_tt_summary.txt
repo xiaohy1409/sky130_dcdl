@@ -1,35 +1,35 @@
 DCDL SPEC B — RISING-EDGE SUMMARY: dcdl_7bit_128codes_tt.dat [corner=TT]
 ======================================================================
 Code coverage      : 0..127 (128 codes, 127 steps)
-Rise delay 0->last : 144.4350 -> 226.0700 ps
-Tuning range       : 81.6350 ps
-Endpoint Avg LSB   : 0.6428 ps
-Min rise step      : +0.4560 ps  (95->96)
-Max rise step      : +0.7490 ps  (111->112)
-DNL min / max      : -0.2906 / +0.1652 LSB
-Max |DNL|          : 0.2906 LSB  (95->96)
-INL min / max      : -0.2883 / +0.0896 LSB
-Max |INL|          : 0.2883 LSB  (at code 101)
+Rise delay 0->last : 140.6550 -> 214.4550 ps
+Tuning range       : 73.8000 ps
+Endpoint Avg LSB   : 0.5811 ps
+Min rise step      : +0.5360 ps  (2->3)
+Max rise step      : +0.6410 ps  (9->10)
+DNL min / max      : -0.0776 / +0.1031 LSB
+Max |DNL|          : 0.1031 LSB  (9->10)
+INL min / max      : -0.1989 / +0.2571 LSB
+Max |INL|          : 0.2571 LSB  (at code 94)
 Monotonic rising   : YES
-Max |fall - rise|  : 2.4340 ps
+Max |fall - rise|  : 5.5930 ps
 
 SPEC B CHECK (TT) — OVERALL: PASS
-  PASS : Max rising step <= 1.5 ps          (got 0.7490 ps)
-  PASS : Avg rising LSB <= 1.0 ps (TT)      (got 0.6428 ps)
-  PASS : Max |DNL| <= 0.3 LSB               (got 0.2906 LSB)
-  PASS : Max |INL| <= 0.5 LSB               (got 0.2883 LSB)
+  PASS : Max rising step <= 1.5 ps          (got 0.6410 ps)
+  PASS : Avg rising LSB <= 1.0 ps (TT)      (got 0.5811 ps)
+  PASS : Max |DNL| <= 0.3 LSB               (got 0.1031 LSB)
+  PASS : Max |INL| <= 0.5 LSB               (got 0.2571 LSB)
   PASS : Strict monotonic rising            (got YES)
-  PASS : Range >= 64.3 ps (TT)              (got 81.6350 ps)
+  PASS : Range >= 64.3 ps (TT)              (got 73.8000 ps)
 
 TOP 10 WORST |DNL| TRANSITIONS
   transition    step_ps     DNL_LSB
-   95->96          0.4560     -0.2906
-  111->112         0.7490     +0.1652
-  103->104         0.7450     +0.1590
-  119->120         0.7420     +0.1543
-   39->40          0.5490     -0.1459
-   47->48          0.5620     -0.1257
-   55->56          0.5770     -0.1024
-    7->8           0.5880     -0.0852
-   45->46          0.6870     +0.0688
-   41->42          0.6810     +0.0594
+    9->10          0.6410     +0.1031
+   45->46          0.6390     +0.0996
+   25->26          0.6380     +0.0979
+    5->6           0.6310     +0.0859
+   61->62          0.6300     +0.0841
+   41->42          0.6290     +0.0824
+   81->82          0.6270     +0.0790
+   65->66          0.6270     +0.0790
+    2->3           0.5360     -0.0776
+   21->22          0.6260     +0.0773
