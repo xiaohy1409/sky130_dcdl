@@ -1,0 +1,33 @@
+# Portable xschemrc for SKY130 7-bit DCDL (works on host, VirtualBox VM, IIC-OSIC-TOOLS, etc.)
+set _here [file normalize [file dirname [info script]]]
+
+# 1. Auto-detect SKY130A PDK xschemrc
+set _pdk_candidates [list]
+if {[info exists env(PDK_ROOT)] && $env(PDK_ROOT) ne ""} {
+    lappend _pdk_candidates "$env(PDK_ROOT)/sky130A/libs.tech/xschem/xschemrc"
+}
+lappend _pdk_candidates \
+    "/usr/local/share/pdk/sky130A/libs.tech/xschem/xschemrc" \
+    "/usr/share/pdk/sky130A/libs.tech/xschem/xschemrc" \
+    "/foss/pdks/sky130A/libs.tech/xschem/xschemrc" \
+    "$env(HOME)/.volare/sky130A/libs.tech/xschem/xschemrc"
+foreach _c [lsort -decreasing [glob -nocomplain "$env(HOME)/.ciel/ciel/sky130/versions/*/sky130A/libs.tech/xschem/xschemrc"]] {
+    lappend _pdk_candidates $_c
+}
+
+set _found_pdk 0
+foreach _rc $_pdk_candidates {
+    if {[file exists $_rc]} {
+        source $_rc
+        set _found_pdk 1
+        break
+    }
+}
+if {!$_found_pdk} {
+    puts stderr "WARNING: Could not auto-detect sky130A xschemrc! Please set PDK_ROOT."
+}
+
+# 2. Add local schematic directory to symbol search path & set portable netlist_dir
+append XSCHEM_LIBRARY_PATH ":${_here}"
+set netlist_dir [file normalize "${_here}/../spice"]
+file mkdir $netlist_dir

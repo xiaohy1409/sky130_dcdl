@@ -1,0 +1,75 @@
+** sch_path: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/xschem/cap_bank_8x_lsb.sch
+**.subckt cap_bank_8x_lsb MID VDD VSS EN_T A2 A1 A0
+*.iopin MID
+*.iopin VDD
+*.iopin VSS
+*.ipin EN_T
+*.ipin A2
+*.ipin A1
+*.ipin A0
+XMTGN0 MID A0 net1 VSS sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0
++ mult=1
+XMTGP0 MID A0_B net1 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMCAP0 VDD net1 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.96 nf=1 ad=0.2784 as=0.2784 pd=2.5 ps=2.5 nrd=0.302083333333333
++ nrs=0.302083333333333 sa=0 sb=0 sd=0 mult=1
+XMP_INV0 ENT_B EN_T VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMN_INV0 ENT_B EN_T VSS VSS sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 nrd=0.58 nrs=0.58 sa=0
++ sb=0 sd=0 mult=1
+XMP_INV1 A2_B A2 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMN_INV1 A2_B A2 VSS VSS sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 nrd=0.58 nrs=0.58 sa=0 sb=0
++ sd=0 mult=1
+XMP_INV2 A1_B A1 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMN_INV2 A1_B A1 VSS VSS sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 nrd=0.58 nrs=0.58 sa=0 sb=0
++ sd=0 mult=1
+XMP_INV3 A0_B A0 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMN_INV3 A0_B A0 VSS VSS sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 nrd=0.58 nrs=0.58 sa=0 sb=0
++ sd=0 mult=1
+XMTGN1 MID A1 net2 VSS sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0
++ mult=1
+XMTGP1 MID A1_B net2 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMCAP1 VDD net2 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.96 nf=1 ad=0.2784 as=0.2784 pd=2.5 ps=2.5 nrd=0.302083333333333
++ nrs=0.302083333333333 sa=0 sb=0 sd=0 mult=1
+XMTGN2 MID A2 net3 VSS sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0
++ mult=1
+XMTGP2 MID A2_B net3 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMCAP2 VDD net3 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.96 nf=1 ad=0.2784 as=0.2784 pd=2.5 ps=2.5 nrd=0.302083333333333
++ nrs=0.302083333333333 sa=0 sb=0 sd=0 mult=1
+XMTGN3 MID A2 net4 VSS sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0
++ mult=1
+XMTGP3 MID A2_B net4 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMCAP3 VDD net4 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.96 nf=1 ad=0.2784 as=0.2784 pd=2.5 ps=2.5 nrd=0.302083333333333
++ nrs=0.302083333333333 sa=0 sb=0 sd=0 mult=1
+XMTGN4 MID EN_T net5 VSS sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMTGP4 MID ENT_B net5 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMCAP4 VDD net5 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.96 nf=1 ad=0.2784 as=0.2784 pd=2.5 ps=2.5 nrd=0.302083333333333
++ nrs=0.302083333333333 sa=0 sb=0 sd=0 mult=1
+XMTGN5 MID EN_T net6 VSS sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMTGP5 MID ENT_B net6 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMCAP5 VDD net6 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.96 nf=1 ad=0.2784 as=0.2784 pd=2.5 ps=2.5 nrd=0.302083333333333
++ nrs=0.302083333333333 sa=0 sb=0 sd=0 mult=1
+XMTGN6 MID EN_T net7 VSS sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMTGP6 MID ENT_B net7 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMCAP6 VDD net7 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.96 nf=1 ad=0.2784 as=0.2784 pd=2.5 ps=2.5 nrd=0.302083333333333
++ nrs=0.302083333333333 sa=0 sb=0 sd=0 mult=1
+XMTGN7 MID EN_T net8 VSS sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMTGP7 MID ENT_B net8 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XMCAP7 VDD net8 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.96 nf=1 ad=0.2784 as=0.2784 pd=2.5 ps=2.5 nrd=0.302083333333333
++ nrs=0.302083333333333 sa=0 sb=0 sd=0 mult=1
+**.ends
+.end

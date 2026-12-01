@@ -1,0 +1,34 @@
+DCDL SPEC B — RISING-EDGE SUMMARY: dcdl_7bit_128codes_ff_125c_1p98v.dat [corner=FF]
+======================================================================
+Code coverage      : 0..127 (128 codes, 127 steps)
+Rise delay 0->last : 112.5580 -> 175.4150 ps
+Tuning range       : 62.8570 ps
+Endpoint Avg LSB   : 0.4949 ps
+Min rise step      : +0.4240 ps  (0->1)
+Max rise step      : +0.5450 ps  (45->46)
+DNL min / max      : -0.1433 / +0.1012 LSB
+Max |DNL|          : 0.1433 LSB  (0->1)
+INL min / max      : -0.7322 / +0.0201 LSB
+Max |INL|          : 0.7322 LSB  (at code 41)
+Monotonic rising   : YES
+Max |fall - rise|  : 4.8940 ps
+
+SPEC B CHECK (FF) — OVERALL: FAIL
+  PASS : Max rising step <= 1.5 ps          (got 0.5450 ps)
+  PASS : Max |DNL| <= 0.3 LSB               (got 0.1433 LSB)
+  FAIL : Max |INL| <= 0.5 LSB               (got 0.7322 LSB)
+  PASS : Strict monotonic rising            (got YES)
+  PASS : Range >= 45.0 ps (FF)              (got 62.8570 ps)
+
+TOP 10 WORST |DNL| TRANSITIONS
+  transition    step_ps     DNL_LSB
+    0->1           0.4240     -0.1433
+    8->9           0.4430     -0.1049
+   45->46          0.5450     +0.1012
+   14->15          0.4450     -0.1009
+   57->58          0.5420     +0.0951
+   61->62          0.5400     +0.0910
+   12->13          0.4500     -0.0908
+   49->50          0.5390     +0.0890
+   29->30          0.5350     +0.0809
+   37->38          0.5330     +0.0769

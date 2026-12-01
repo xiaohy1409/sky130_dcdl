@@ -1,0 +1,176 @@
+** sch_path: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/xschem/tb_decoder_4to15.sch
+**.subckt tb_decoder_4to15
+XDEC VDD VSS B3 B2 B1 B0 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15 decoder_4to15
+VB3 B3 0 0
+VB2 B2 0 0
+VB1 B1 0 0
+VB0 B0 0 0
+VDD VDD 0 1.8
+VVSS VSS 0 0
+**** begin user architecture code
+
+.lib /home/xiaohi/.ciel/ciel/sky130/versions/1689ac3f2dc763876eaf967227c7dfe831b031ae/sky130A/libs.tech/combined/sky130.lib.spice tt
+
+
+
+.temp 27
+.option rshunt=1e12
+.control
+echo code T15 T14 T13 T12 T11 T10 T9 T8 T7 T6 T5 T4 T3 T2 T1 > /home/xiaohi/Projects/sky130_dcdl/spec_b_work/results/decoder_4to15_verify.dat
+foreach b3 0 1
+ foreach b2 0 1
+  foreach b1 0 1
+   foreach b0 0 1
+    let v3 = 1.8 * $b3
+    let v2 = 1.8 * $b2
+    let v1 = 1.8 * $b1
+    let v0 = 1.8 * $b0
+    alter VB3 dc = $&v3
+    alter VB2 dc = $&v2
+    alter VB1 dc = $&v1
+    alter VB0 dc = $&v0
+    op
+    let code = 8*$b3 + 4*$b2 + 2*$b1 + $b0
+    let o1  = v(T1)  > 0.9
+    let o2  = v(T2)  > 0.9
+    let o3  = v(T3)  > 0.9
+    let o4  = v(T4)  > 0.9
+    let o5  = v(T5)  > 0.9
+    let o6  = v(T6)  > 0.9
+    let o7  = v(T7)  > 0.9
+    let o8  = v(T8)  > 0.9
+    let o9  = v(T9)  > 0.9
+    let o10 = v(T10) > 0.9
+    let o11 = v(T11) > 0.9
+    let o12 = v(T12) > 0.9
+    let o13 = v(T13) > 0.9
+    let o14 = v(T14) > 0.9
+    let o15 = v(T15) > 0.9
+    echo $&code $&o15 $&o14 $&o13 $&o12 $&o11 $&o10 $&o9 $&o8 $&o7 $&o6 $&o5 $&o4 $&o3 $&o2 $&o1 >> /home/xiaohi/Projects/sky130_dcdl/spec_b_work/results/decoder_4to15_verify.dat
+   end
+  end
+ end
+end
+quit
+.endc
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  decoder_4to15.sym # of pins=21
+** sym_path: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/xschem/decoder_4to15.sym
+** sch_path: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/xschem/decoder_4to15.sch
+.subckt decoder_4to15 VDD VSS B3 B2 B1 B0 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15
+*.ipin B3
+*.ipin B2
+*.ipin B1
+*.ipin B0
+*.iopin VDD
+*.iopin VSS
+*.opin T1
+*.opin T2
+*.opin T3
+*.opin T4
+*.opin T5
+*.opin T6
+*.opin T7
+*.opin T8
+*.opin T9
+*.opin T10
+*.opin T11
+*.opin T12
+*.opin T13
+*.opin T14
+*.opin T15
+x1 B3 B2 R1B VDD VSS nor2
+x2 R1B T4 VDD VSS inv_1x
+x3 B3 R2B VDD VSS inv_1x
+x4 R2B T8 VDD VSS inv_1x
+x5 B3 B2 R3B VDD VSS nand2
+x6 R3B T12 VDD VSS inv_1x
+x7 B1 B0 C1B VDD VSS nor2
+x8 C1B C1 VDD VSS inv_1x
+x9 C2B C2 VDD VSS inv_1x
+x10 B1 C2B VDD VSS inv_1x
+x11 B1 B0 C3B VDD VSS nand2
+x12 C3B C3 VDD VSS inv_1x
+x13 T4 C1 T1B VDD VSS nor2
+x14 T1B T1 VDD VSS inv_1x
+x15 T4 C2 T2B VDD VSS nor2
+x16 T2B T2 VDD VSS inv_1x
+x17 T4 C3 T3B VDD VSS nor2
+x18 T3B T3 VDD VSS inv_1x
+x19 T4 C1 M1_1 VDD VSS nand2
+x20 R2B M1_1 T5 VDD VSS nand2
+x21 T4 C2 M1_2 VDD VSS nand2
+x22 R2B M1_2 T6 VDD VSS nand2
+x23 T4 C3 M1_3 VDD VSS nand2
+x24 R2B M1_3 T7 VDD VSS nand2
+x25 T8 C1 M2_1 VDD VSS nand2
+x26 R3B M2_1 T9 VDD VSS nand2
+x27 T8 C2 M2_2 VDD VSS nand2
+x28 R3B M2_2 T10 VDD VSS nand2
+x29 T8 C3 M2_3 VDD VSS nand2
+x30 R3B M2_3 T11 VDD VSS nand2
+x31 T12 C1 T13B VDD VSS nand2
+x32 T13B T13 VDD VSS inv_1x
+x33 T12 C2 T14B VDD VSS nand2
+x34 T14B T14 VDD VSS inv_1x
+x35 T12 C3 T15B VDD VSS nand2
+x36 T15B T15 VDD VSS inv_1x
+.ends
+
+
+* expanding   symbol:  nor2.sym # of pins=5
+** sym_path: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/xschem/nor2.sym
+** sch_path: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/xschem/nor2.sch
+.subckt nor2 A B Y VDD VSS
+*.iopin VDD
+*.opin Y
+*.iopin VSS
+*.ipin A
+*.ipin B
+XMP1 net1 A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2.0 nf=2 ad=0.29 as=0.58 pd=2.58 ps=5.16 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XMP2 Y B net1 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2.0 nf=2 ad=0.29 as=0.58 pd=2.58 ps=5.16 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XMN1 Y A VSS VSS sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 nrd=0.58 nrs=0.58 sa=0 sb=0 sd=0
++ mult=1
+XMN2 Y B VSS VSS sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 nrd=0.58 nrs=0.58 sa=0 sb=0 sd=0
++ mult=1
+.ends
+
+
+* expanding   symbol:  inv_1x.sym # of pins=4
+** sym_path: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/xschem/inv_1x.sym
+** sch_path: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/xschem/inv_1x.sch
+.subckt inv_1x A Y VDD VSS
+*.ipin A
+*.opin Y
+*.iopin VDD
+*.iopin VSS
+XMP1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0 mult=1
+XMN1 Y A VSS VSS sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 nrd=0.58 nrs=0.58 sa=0 sb=0 sd=0
++ mult=1
+.ends
+
+
+* expanding   symbol:  nand2.sym # of pins=5
+** sym_path: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/xschem/nand2.sym
+** sch_path: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/xschem/nand2.sch
+.subckt nand2 A B Y VDD VSS
+*.iopin VDD
+*.opin Y
+*.iopin VSS
+*.ipin A
+*.ipin B
+XMP1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0 mult=1
+XMP2 Y B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0 mult=1
+XMN1 Y A net1 VSS sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0
++ mult=1
+XMN2 net1 B VSS VSS sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0
++ mult=1
+.ends
+
+.end

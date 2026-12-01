@@ -1,0 +1,52 @@
+** sch_path: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/xschem/tb_pmos_cv.sch
+**.subckt tb_pmos_cv
+XMCAP_P VDD Vcap VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.96 nf=1 ad=0.2784 as=0.2784 pd=2.5 ps=2.5 nrd=0.302083333333333
++ nrs=0.302083333333333 sa=0 sb=0 sd=0 mult=1
+VCAP Vcap 0 DC 0.9 AC 1
+VDD VDD 0 1.8
+XMCAP_N 0 Vcap_n 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.96 nf=1 ad=0.2784 as=0.2784 pd=2.5 ps=2.5 nrd=0.302083333333333
++ nrs=0.302083333333333 sa=0 sb=0 sd=0 mult=1
+VCAP_N Vcap_n 0 DC 0.9 AC 1
+**** begin user architecture code
+
+.lib /home/xiaohi/.ciel/ciel/sky130/versions/1689ac3f2dc763876eaf967227c7dfe831b031ae/sky130A/libs.tech/combined/sky130.lib.spice tt
+
+
+
+.temp 27
+.control
+setplot new
+set cvplot = $curplot
+let vcap_v    = vector(91) * 0
+let c_pmos_ff = vector(91) * 0
+let c_nmos_ff = vector(91) * 0
+
+let idx = 0
+while idx < 91
+  let vg = idx * 0.02
+  set vgs = $&vg
+  alter @vcap[dc]   = $vgs
+  alter @vcap_n[dc] = $vgs
+  ac lin 1 1e9 1e9
+  let cp_val = -imag(i(vcap))   / (2 * 3.14159265358979 * 1e9) * 1e15
+  let cn_val = -imag(i(vcap_n)) / (2 * 3.14159265358979 * 1e9) * 1e15
+  set cps = $&cp_val
+  set cns = $&cn_val
+  destroy $curplot
+  setplot $cvplot
+  let vcap_v[idx]    = $vgs
+  let c_pmos_ff[idx] = $cps
+  let c_nmos_ff[idx] = $cns
+  let idx = idx + 1
+end
+
+setplot $cvplot
+setscale vcap_v
+write /home/xiaohi/Projects/sky130_dcdl/spec_b_work/results/pmos_cv.raw c_pmos_ff c_nmos_ff
+echo Done_PMOS_CV_raw
+.endc
+
+
+**** end user architecture code
+**.ends
+.end

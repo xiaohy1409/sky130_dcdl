@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# EDA / SPICE temporary & backup files
+*.bak
+.~*
+*.log
+*.spice.bak
+*.sch.bak
+*.sym.bak
+*.raw.bak
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~

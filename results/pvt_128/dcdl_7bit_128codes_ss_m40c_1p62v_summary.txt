@@ -1,0 +1,34 @@
+DCDL SPEC B — RISING-EDGE SUMMARY: dcdl_7bit_128codes_ss_m40c_1p62v.dat [corner=SS]
+======================================================================
+Code coverage      : 0..127 (128 codes, 127 steps)
+Rise delay 0->last : 196.4650 -> 292.7730 ps
+Tuning range       : 96.3080 ps
+Endpoint Avg LSB   : 0.7583 ps
+Min rise step      : +0.7070 ps  (7->8)
+Max rise step      : +0.8210 ps  (33->34)
+DNL min / max      : -0.0677 / +0.0826 LSB
+Max |DNL|          : 0.0826 LSB  (33->34)
+INL min / max      : -0.2003 / +0.1190 LSB
+Max |INL|          : 0.2003 LSB  (at code 33)
+Monotonic rising   : YES
+Max |fall - rise|  : 20.6040 ps
+
+SPEC B CHECK (SS) — OVERALL: PASS
+  PASS : Max rising step <= 1.5 ps          (got 0.8210 ps)
+  PASS : Max |DNL| <= 0.3 LSB               (got 0.0826 LSB)
+  PASS : Max |INL| <= 0.5 LSB               (got 0.2003 LSB)
+  PASS : Strict monotonic rising            (got YES)
+  PASS : Range >= 45.0 ps (SS)              (got 96.3080 ps)
+
+TOP 10 WORST |DNL| TRANSITIONS
+  transition    step_ps     DNL_LSB
+   33->34          0.8210     +0.0826
+   37->38          0.8190     +0.0800
+   29->30          0.8190     +0.0800
+   41->42          0.8180     +0.0787
+   21->22          0.8170     +0.0774
+   25->26          0.8170     +0.0774
+   49->50          0.8150     +0.0747
+   45->46          0.8150     +0.0747
+   17->18          0.8130     +0.0721
+   53->54          0.8130     +0.0721
