@@ -2,7 +2,8 @@
 
 Thiết kế và kiểm chứng toàn diện **7-bit Segmented (`4T + 3B`) 2-Stage Balanced TG + PMOS MOSCAP DCDL** trên công nghệ mã nguồn mở **SkyWater 130 nm (`sky130A`, `VDD = 1.8 V`)** cho ứng dụng hiệu chỉnh *timing-skew* trong **TI-ADC**.
 
-- **Trạng thái:** **10/10 chỉ tiêu Spec B ĐẠT (Schematic Sign-off)** — 0 lỗi ERC, đã kiểm chứng tương thích trực tiếp trên cả Linux bản địa và máy ảo Debian 12 VirtualBox (`/usr/local/share/pdk/sky130A`).
+- **Trạng thái:** **10/10 chỉ tiêu Spec B ĐẠT trên 5/5 góc PVT chuẩn & 3 góc PVT+MC (`tt_mm`, `ss_mm`, `ff_mm` — 600 mẫu)** (Schematic Sign-off, 0 lỗi ERC, đã kiểm chứng trên cả Linux bản địa và máy ảo Debian 12 VirtualBox `/usr/local/share/pdk/sky130A`).
+  *(Ghi chú minh bạch: khi stress-test mở rộng thêm 4 góc biên chéo, đạt `8/9` góc — riêng góc `FF 125°C, 1.98V` có `|INL| = 0.732 LSB`, xem mục 5).*
 
 ![Kiến trúc 7-bit DCDL 2 tầng cân bằng 4T+3B](results/slide_schematics/arch_4t3b_2stage.png)
 
@@ -16,17 +17,19 @@ Thiết kế và kiểm chứng toàn diện **7-bit Segmented (`4T + 3B`) 2-Sta
 | 2 | Max step (mọi PVT) | `≤ 1.50 ps` | `0.913 ps` (SS 125°C, 1.62 V) | **PASS** |
 | 3 | LSB trung bình (TT) | `≤ 1.00 ps` | `0.581 ps` | **PASS** |
 | 4 | Max \|DNL\| (5 góc PVT) | `≤ 0.30 LSB` | `0.097 – 0.133 LSB` | **PASS** |
-| 5 | Max \|INL\| (5 góc PVT) | `≤ 0.50 LSB` | `0.257 – 0.452 LSB` | **PASS** |
-| 6 | Đơn điệu (PVT + MC 3σ) | `100%` | `100%` (9/9 PVT & `200/200` MC) | **PASS** |
+| 5 | Max \|INL\| (5 góc PVT chuẩn) | `≤ 0.50 LSB` | `0.257 – 0.452 LSB` *(xem lưu ý góc chéo mục 5)* | **PASS** |
+| 6 | Đơn điệu (PVT + MC 3σ) | `100%` | `100%` (9/9 PVT & `600/600` `tt/ss/ff_mm`, lề `≥ 12.9σ`) | **PASS** |
 | 7 | Range ở worst corner | `≥ 45.0 ps` | `55.04 ps` (FF −40°C, 1.98 V) | **PASS** |
 | 8 | Range danh định (TT) | `≥ 64.3 ps` | `73.80 ps` | **PASS** |
-| 9 | Jitter DCDL (Transient Noise) | `≤ 100 fs rms` | `45.91 fs` (TT) / `57.81 fs` (SS 125°C) | **PASS** |
+| 9 | Jitter DCDL (Transient Noise) | `≤ 100 fs rms` | `45.91 fs` (TT) / `57.81 fs` (SS 125°C) @ Code 127 | **PASS** |
 | 10 | Năng lượng / lần chuyển (TT) | `TBD (ghi nhận)` | `1328 → 2588 fJ` (`Code 0 → 127`) | **Ghi nhận** |
 
 ### Kết quả kiểm chứng chi tiết
-- **9 góc PVT (sắp xếp Nhanh nhất `FF` → Danh định `TT` → Chậm nhất `SS`):** `5/5` góc chuẩn PASS, `8/9` góc biên chéo PASS (`Max |DNL| ≤ 0.143 LSB` trên cả 9 góc) → xem [results/pvt_128/comparison_summary.txt](results/pvt_128/comparison_summary.txt).
-- **Jitter (BSIM4 `.noise` PSD + 500 chu kỳ `TRNOISE` Gaussian) & Energy:** xem [results/jitter_energy_summary.txt](results/jitter_energy_summary.txt) và hình [results/jitter_noise_psd_and_hist.png](results/jitter_noise_psd_and_hist.png).
-- **Monte Carlo Mismatch (`sky130.lib.spice tt_mm`, `N = 200` mẫu):** `200/200` đơn điệu 100%, `3σ` thuần `≤ 0.144 LSB`, `|μ| + 3σ ≤ 0.207 LSB ≤ 0.30 LSB` → xem [results/monte_carlo_summary.txt](results/monte_carlo_summary.txt) và hình [results/monte_carlo_histograms.png](results/monte_carlo_histograms.png).
+- **9 góc PVT (sắp xếp Nhanh nhất `FF` → Danh định `TT` → Chậm nhất `SS`):** `5/5` góc chuẩn PASS, `8/9` góc mở rộng PASS (`Max |DNL| ≤ 0.143 LSB` và `100%` đơn điệu trên cả 9 góc; riêng góc stress-test `FF 125°C, 1.98V` có `|INL| = 0.732 LSB`) → xem [results/pvt_128/comparison_summary.txt](results/pvt_128/comparison_summary.txt).
+- **PVT + Monte Carlo Mismatch (`tt_mm` 27°C/1.80V, `ss_mm` 125°C/1.62V, `ff_mm` −40°C/1.98V — `N = 200` mẫu/góc, tổng `600` mẫu):**
+  - `600/600` (**100.0%**) đơn điệu tuyệt đối tại cả 3 biên chuyển lớn (`7→8`, `63→64`, `119→120`), biên an toàn đơn điệu nhỏ nhất đạt **`12.9σ`** (ở `ff_mm`).
+  - `|μ| + 3σ` DNL: `0.207 LSB` (`tt_mm`), `0.188 LSB` (`ss_mm`), `0.284 LSB` (`ff_mm`) — đều giữ dưới `0.30 LSB` → xem [results/monte_carlo_summary.txt](results/monte_carlo_summary.txt) và [results/monte_carlo_histograms.png](results/monte_carlo_histograms.png).
+- **Jitter (BSIM4 `.noise` PSD + 500 chu kỳ `TRNOISE` Gaussian) & Energy:** xem [results/jitter_energy_summary.txt](results/jitter_energy_summary.txt) và [results/jitter_noise_psd_and_hist.png](results/jitter_noise_psd_and_hist.png).
 
 ---
 
@@ -70,7 +73,7 @@ xschem tb_dcdl_7bit_specB.sch
 ./run.sh pvt         # Chạy 5 góc PVT chuẩn (TT, SS, FF, FS, SF — 128 mã/góc)
 ./run.sh cross       # Chạy thêm 4 góc biên chéo (đủ bảng 9 góc PVT)
 ./run.sh jitter      # Đo BSIM4 .noise PSD + 500 chu kỳ TRNOISE Gaussian + Energy
-./run.sh mc          # Chạy 200 mẫu Monte Carlo Mismatch (tt_mm)
+./run.sh mc          # Chạy 600 mẫu PVT+MC Mismatch (tt_mm, ss_mm, ff_mm — 200 mẫu/góc)
 ./run.sh analyze     # Tự căn lề & phân tích lại toàn bộ .dat trong results/pvt_128
 ./run.sh analyze results/dcdl_7bit_128codes_tt.dat   # Hoặc phân tích 1 file .dat bất kỳ
 ```
@@ -91,4 +94,19 @@ Mỗi bài đo đều xuất sẵn file `.raw` riêng trong `results/`. Chạy `
 | **`dcdl_inl_vs_code.raw`** | Phân tách độ cong `inl_drv_ps`, `inl_buf_ps`, `inl_out_ps` theo Code | `gaw results/dcdl_inl_vs_code.raw` |
 | **`jitter_noise_psd.raw`** | Phổ mật độ nhiễu BSIM4 (`Noise PSD`, `nV/√Hz`) `1 MHz → 50 GHz` | `gaw results/jitter_noise_psd.raw` |
 | **`jitter_trnoise_500cycles.raw`** | Chuỗi độ rung Jitter (`Δt`, `fs`) qua 500 chu kỳ `TRNOISE` | `gaw results/jitter_trnoise_500cycles.raw` |
-| **`monte_carlo_200runs.raw`** | DNL (`7→8, 63→64, 119→120`) và Range qua 200 mẫu Monte Carlo | `gaw results/monte_carlo_200runs.raw` |
+| **`monte_carlo_200runs.raw`** | DNL (`7→8, 63→64, 119→120`) và Range qua 3 góc PVT+MC (`tt/ss/ff_mm`) | `gaw results/monte_carlo_200runs.raw` |
+
+---
+
+## 5. Ghi chú kỹ thuật, Đánh đổi thiết kế & Hạn chế (Schematic Sign-off)
+
+1. **Góc stress-test biên chéo `FF 125°C, 1.98V` (`|INL| = 0.732 LSB`):**
+   - Trong 5 góc PVT chuẩn (`TT`, `SS 125°C/1.62V`, `FF −40°C/1.98V`, `FS`, `SF`), toàn bộ chỉ tiêu đều PASS (`|INL| ≤ 0.452 LSB`).
+   - Khi mở rộng stress-test sang góc cực nóng + áp cao `FF 125°C, 1.98V`, $V_{th}$ của PMOS giảm mạnh làm dịch vùng chuyển tiếp $C(V)$ của PMOS MOSCAP, khiến cơ chế bù độ cong INL giữa `Inv_drv` và `Inv_buf` bị lệch nhẹ (`|INL| = 0.732 LSB > 0.50 LSB`); tuy nhiên `|DNL| = 0.143 LSB`, `Range = 62.86 ps` và `Monotonic = YES` vẫn đạt.
+2. **Phương pháp đo Jitter trên Ngspice (`BSIM4 .noise + TRNOISE`):**
+   - Script đo đầy đủ cả **4 nút nội bộ** (`MID0`, `STG1`, `MID1`, `OUT`) tại điểm xấu nhất **Code 127** (tải tụ nặng nhất, Slew Rate chậm nhất) ở cả `TT` (`45.91 fs`) và `SS 125°C/1.62V` (`57.81 fs`), với xung vào `40 ps` qua 2 tầng inverter định hình (`XIN_SHP0/1`) và tầng inverter tải thực ở ngõ ra.
+   - *Giới hạn công cụ:* Vì Ngspice không có bộ giải nhiễu tuần hoàn `PSS/PNoise` như Cadence SpectreRF, phương pháp `.noise` tại $V_{DD}/2$ + `TRNOISE` là **xấp xỉ chuẩn tĩnh (quasi-static)** (bảo thủ với nhiễu nhiệt nhưng bỏ qua hiệu ứng gấp phổ *noise folding* của nhiễu $1/f$).
+3. **Đánh đổi Năng lượng – Jitter – Mismatch (`1.33 → 2.59 pJ/cạnh`):**
+   - Để đạt Jitter `< 60 fs rms` ($t_j \approx v_{n,\text{rms}} / \text{SR}$) và giữ mismatch `3σ` thấp theo định luật Pelgrom ($\sigma \propto 1/\sqrt{WL}$) trên tiến trình 130 nm, các tầng `Inv_drv (20/50 µm)` và `Inv_buf (18/45 µm)` cần kích thước lớn, dẫn đến năng lượng chuyển mạch cao hơn (Spec B để `TBD — ghi nhận`).
+4. **Phạm vi Schematic Sign-off & Layout PEX:**
+   - Kết quả hiện tại là **Schematic Sign-off** (chưa gồm ký sinh dây kim loại). Vì `LSB ≈ 0.581 ps` (`0.3 LSB ≈ 0.17 ps`), khi triển khai Layout cần áp dụng *common-centroid / interdigitated matching*, *dummy cells* quanh mảng tụ `cap_bank_8x`, cân bằng dây đối xứng (*matched routing*) cho bus `MID0`/`MID1` và tinh chỉnh lại kích thước tụ sau mô phỏng **Post-Layout PEX**.
