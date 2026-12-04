@@ -22,13 +22,11 @@ usage() {
 Usage: ./run.sh <command> [args]
 
 Commands:
-  pvt             Run 5 standard PVT corners (TT, SS, FF, SF, FS - 128 codes/corner)
-  cross           Run 4 cross-PVT corners (completes 9-corner table)
-  pvt17           Run full 17-corner PVT sweep (128 codes/corner + td0 + Duty Cycle + report)
+  pvt / pvt17     Run full 17-corner PVT sweep (128 codes/corner + td0 + Duty Cycle + report)
   jitter          Run BSIM4 .noise PSD + 500-cycle TRNOISE + Energy
   mc              Run 600-sample PVT+MC mismatch (tt_mm, ss_mm, ff_mm - 200/corner)
-  analyze [path]  Auto-align & analyze .dat file(s) (default: results/data/pvt_128)
-  all             Run full sign-off suite (pvt + cross + jitter + mc)
+  analyze [path]  Auto-align & analyze .dat file(s) (default: results/data/pvt_17)
+  all             Run full sign-off suite (pvt17 + jitter + mc)
   help            Show this help message
 EOF
 }
@@ -37,13 +35,7 @@ cmd="${1:-help}"
 shift || true
 
 case "$cmd" in
-    pvt)
-        "$PY" scripts/run_schematic_pvt.py "$@"
-        ;;
-    cross)
-        "$PY" scripts/run_cross_corners.py "$@"
-        ;;
-    pvt17)
+    pvt|pvt17)
         "$PY" scripts/run_pvt_17corners.py "$@"
         ;;
     jitter)
@@ -54,14 +46,13 @@ case "$cmd" in
         ;;
     analyze)
         if [[ $# -eq 0 ]]; then
-            "$PY" scripts/analyze_128codes.py results/data/pvt_128
+            "$PY" scripts/analyze_128codes.py results/data/pvt_17
         else
             "$PY" scripts/analyze_128codes.py "$@"
         fi
         ;;
     all)
-        "$PY" scripts/run_schematic_pvt.py
-        "$PY" scripts/run_cross_corners.py
+        "$PY" scripts/run_pvt_17corners.py
         "$PY" scripts/run_jitter_energy.py
         "$PY" scripts/run_monte_carlo.py
         ;;

@@ -2,8 +2,9 @@
 
 Thiết kế và kiểm chứng toàn diện **7-bit Segmented (`4T + 3B`) 2-Stage Balanced TG + PMOS MOSCAP DCDL** trên công nghệ mã nguồn mở **SkyWater 130 nm (`sky130A`, `VDD = 1.8 V`)** cho ứng dụng hiệu chỉnh *timing-skew* trong **TI-ADC**.
 
-- **Trạng thái:** **10/10 chỉ tiêu Spec B ĐẠT trên 5/5 góc PVT chuẩn & 3 góc PVT+MC (`tt_mm`, `ss_mm`, `ff_mm` — 600 mẫu)** (Schematic Sign-off, 0 lỗi ERC, đã kiểm chứng trên cả Linux bản địa và máy ảo Debian 12 VirtualBox `/usr/local/share/pdk/sky130A`).
-  *(Ghi chú minh bạch: khi stress-test mở rộng đủ **17 góc PVT × 128 mã**, đạt `12/17` góc — 17/17 PASS về `Range`, `Max Step`, `|DNL| ≤ 0.172 LSB` và `Monotonic`; 5 góc chéo cực nóng `125°C` vượt nhẹ `|INL| ≤ 0.50 LSB`, xem báo cáo [results/reports/pvt_17/signoff_report_17pvt.md](results/reports/pvt_17/signoff_report_17pvt.md)).*
+- **Trạng thái trung thực (Schematic Verification):**
+  - Đạt **10/10 chỉ tiêu Spec B trên 5 góc PVT chuẩn** (`TT`, `SS 125°C/1.62V`, `FF −40°C/1.98V`, `SF`, `FS`) và **600/600 mẫu PVT + Monte Carlo Mismatch** (`tt_mm`, `ss_mm`, `ff_mm`), 0 lỗi ERC.
+  - **CHƯA ĐẠT toàn bộ 17 góc PVT biên chéo:** khi quét đủ **17 góc PVT × 128 mã**, mạch chỉ đạt **`12/17` góc** — riêng **5 góc biên chéo cực nóng `125°C`** (`FF/SF/FS/SS 125°C, 1.98V` và `FF 125°C, 1.62V`) bị **FAIL tiêu chí `|INL| ≤ 0.50 LSB`** (`0.627 – 0.787 LSB`) do giới hạn vật lý của mạch vòng hở PMOS-CAP trên tiến trình 130 nm *(xem phân tích chi tiết ở mục 5 và [results/reports/pvt_17/signoff_report_17pvt.md](results/reports/pvt_17/signoff_report_17pvt.md))*.
 
 ![Kiến trúc 7-bit DCDL 2 tầng cân bằng 4T+3B](docs/schematics/arch_4t3b_2stage.png)
 
@@ -16,13 +17,13 @@ Thiết kế và kiểm chứng toàn diện **7-bit Segmented (`4T + 3B`) 2-Sta
 | 1 | Tổng số bit | `7 bit` (128 mã) | `7 bit` (128 mã, 127 bước) | **PASS** |
 | 2 | Max step (mọi PVT) | `≤ 1.50 ps` | `0.913 ps` (SS 125°C, 1.62 V) | **PASS** |
 | 3 | LSB trung bình (TT) | `≤ 1.00 ps` | `0.581 ps` | **PASS** |
-| 4 | Max \|DNL\| (5 góc PVT) | `≤ 0.30 LSB` | `0.097 – 0.133 LSB` | **PASS** |
-| 5 | Max \|INL\| (5 góc PVT chuẩn) | `≤ 0.50 LSB` | `0.257 – 0.452 LSB` *(xem lưu ý góc chéo mục 5)* | **PASS** |
-| 6 | Đơn điệu (PVT + MC 3σ) | `100%` | `100%` (9/9 PVT & `600/600` `tt/ss/ff_mm`, lề `≥ 12.9σ`) | **PASS** |
+| 4 | Max \|DNL\| (17 góc PVT) | `≤ 0.30 LSB` | `0.083 – 0.172 LSB` (`17/17` góc) | **PASS** |
+| 5 | Max \|INL\| (mọi PVT) | `≤ 0.50 LSB` | `0.257 – 0.452 LSB` (5 góc chuẩn) / **`0.627 – 0.787 LSB` (5/17 góc chéo `125°C`)** | **CHƯA PASS MỌI PVT** *(5/5 chuẩn, 12/17 full)* |
+| 6 | Đơn điệu (17 PVT + MC 3σ) | `100%` | `100%` (`17/17` PVT & `600/600` `tt/ss/ff_mm`, lề `≥ 12.9σ`) | **PASS** |
 | 7 | Range ở worst corner | `≥ 45.0 ps` | `55.04 ps` (FF −40°C, 1.98 V) | **PASS** |
 | 8 | Range danh định (TT) | `≥ 64.3 ps` | `73.80 ps` | **PASS** |
 | 9 | Jitter DCDL (Transient Noise) | `≤ 100 fs rms` | `45.91 fs` (TT) / `57.81 fs` (SS 125°C) @ Code 127 | **PASS** |
-| 10 | Năng lượng / lần chuyển (TT) | `TBD (ghi nhận)` | `1328 → 2588 fJ` (`Code 0 → 127`) | **Ghi nhận** |
+| 10 | Năng lượng / chu kỳ (TT) | `TBD (ghi nhận)` | `3.04 – 4.84 pJ/chu kỳ` (`3.04 – 4.84 mW @ 1 GHz`) | **Ghi nhận** |
 
 ### Kết quả kiểm chứng chi tiết
 - **Đầy đủ 17 góc PVT × 128 mã (`TT` + `{FF, SF, FS, SS} × {-40°C, 125°C} × {1.98V, 1.62V}`):**
@@ -30,7 +31,6 @@ Thiết kế và kiểm chứng toàn diện **7-bit Segmented (`4T + 3B`) 2-Sta
   - **Delay nền `td(0)` tại TT:** Rising `140.66 ps` / Falling `141.33 ps` *(trải `105.01 – 201.64 ps` trên 17 góc)*.
   - **Duty Cycle @ 1 GHz (ngõ vào 50%):** tại TT đạt **`50.07% – 50.56%`** (`DCD = +5.59 ps`); góc méo nhất là `SF -40°C 1.62V` (`DCD = +29.88 ps`, `51.20% – 52.99%`).
   - Xem chi tiết tại [results/reports/pvt_17/signoff_report_17pvt.md](results/reports/pvt_17/signoff_report_17pvt.md), [results/reports/pvt_17/pvt_17corners_summary.txt](results/reports/pvt_17/pvt_17corners_summary.txt) và biểu đồ [results/plots/pvt_17/pvt_17corners_overview.png](results/plots/pvt_17/pvt_17corners_overview.png).
-- **9 góc PVT (`pvt_128/`):** xem [results/reports/pvt_128/comparison_summary.txt](results/reports/pvt_128/comparison_summary.txt).
 - **PVT + Monte Carlo Mismatch (`tt_mm` 27°C/1.80V, `ss_mm` 125°C/1.62V, `ff_mm` −40°C/1.98V — `N = 200` mẫu/góc, tổng `600` mẫu):**
   - `600/600` (**100.0%**) đơn điệu tuyệt đối tại cả 3 biên chuyển lớn (`7→8`, `63→64`, `119→120`), biên an toàn đơn điệu nhỏ nhất đạt **`12.9σ`** (ở `ff_mm`).
   - `|μ| + 3σ` DNL: `0.207 LSB` (`tt_mm`), `0.188 LSB` (`ss_mm`), `0.284 LSB` (`ff_mm`) — đều giữ dưới `0.30 LSB` → xem [results/reports/monte_carlo_summary.txt](results/reports/monte_carlo_summary.txt) và [results/plots/monte_carlo_histograms.png](results/plots/monte_carlo_histograms.png).
@@ -44,12 +44,12 @@ Thiết kế và kiểm chứng toàn diện **7-bit Segmented (`4T + 3B`) 2-Sta
 | :--- | :--- |
 | **`run.sh`** | Script rút gọn chạy nhanh PVT, Cross-corner, Jitter, Monte Carlo và Analyze |
 | **`xschem/`** | Toàn bộ schematic `.sch`, symbol `.sym` và `xschemrc` tự động nhận PDK SKY130 |
-| **`spice/`** | Netlist SPICE xuất từ Xschem, `.spiceinit` chuẩn và netlist `pvt_128/` |
-| **`scripts/`** | 6 script Python kiểm chứng tự động (PVT 5/9/17 góc, Jitter, Monte Carlo, Analyzer) |
+| **`spice/`** | Netlist SPICE xuất từ Xschem và `.spiceinit` chuẩn |
+| **`scripts/`** | 4 script Python kiểm chứng tự động (17-PVT, Jitter, Monte Carlo, Analyzer) |
 | **`results/raw/`** | Toàn bộ file dạng sóng `.raw` cho GAW (`tt_gaw`, `jitter`, `monte_carlo`, `pmos_cv`) |
-| **`results/data/`** | Toàn bộ bảng số liệu `.dat` và `.csv` (Monte Carlo, `pvt_128/` 9 góc và `pvt_17/` 17 góc PVT) |
-| **`results/plots/`** | Toàn bộ biểu đồ PNG độ phân giải cao (C-V/INL, Jitter, Monte Carlo, `pvt_128/`, `pvt_17/`) |
-| **`results/reports/`** | Toàn bộ báo cáo tóm tắt `.txt`/`.md` (`jitter`, `monte_carlo`, `pvt_128/`, `pvt_17/signoff_report_17pvt.md`) |
+| **`results/data/`** | Toàn bộ bảng số liệu `.dat` và `.csv` (Monte Carlo và `pvt_17/` 17 góc PVT) |
+| **`results/plots/`** | Toàn bộ biểu đồ PNG độ phân giải cao (C-V/INL, Jitter, Monte Carlo, `pvt_17/`) |
+| **`results/reports/`** | Toàn bộ báo cáo tóm tắt `.txt`/`.md` (`jitter`, `monte_carlo`, `pvt_17/signoff_report_17pvt.md`) |
 | **`docs/`** | Tài liệu nguyên lý (`DESIGN_FLOW_AND_PRINCIPLE.md`), nhật ký (`PROGRESS.md`) và hình schematic (`docs/schematics/`) |
 
 ---
@@ -78,13 +78,11 @@ xschem tb_dcdl_7bit_specB.sch
 
 ### Chạy các bài kiểm chứng tự động (gọn qua `./run.sh`)
 ```bash
-./run.sh pvt         # Chạy 5 góc PVT chuẩn (TT, SS, FF, FS, SF — 128 mã/góc)
-./run.sh cross       # Chạy thêm 4 góc biên chéo (đủ bảng 9 góc PVT)
-./run.sh pvt17       # Chạy đầy đủ 17 góc PVT × 128 mã (kèm td0, Duty Cycle, biểu đồ & report)
+./run.sh pvt         # Chạy đầy đủ 17 góc PVT × 128 mã (kèm td0, Duty Cycle, biểu đồ & report)
 ./run.sh jitter      # Đo BSIM4 .noise PSD + 500 chu kỳ TRNOISE Gaussian + Energy
 ./run.sh mc          # Chạy 600 mẫu PVT+MC Mismatch (tt_mm, ss_mm, ff_mm — 200 mẫu/góc)
-./run.sh analyze     # Tự căn lề & phân tích lại toàn bộ .dat trong results/data/pvt_128
-./run.sh analyze results/data/pvt_128/dcdl_7bit_128codes_tt.dat   # Hoặc phân tích 1 file .dat bất kỳ
+./run.sh analyze     # Tự căn lề & phân tích lại toàn bộ .dat trong results/data/pvt_17
+./run.sh analyze results/data/pvt_17/pvt_TT_27C_1p80V.dat   # Hoặc phân tích 1 file .dat bất kỳ
 ```
 - Mọi file dữ liệu xuất ra (`.dat`) và bảng phân tích (`_metrics.csv`, `_summary.txt`, `comparison_summary.txt/.csv`) đều được **tự động căn lề thẳng cột**.
 - `./run.sh` tự chọn Python phù hợp (ưu tiên venv có `matplotlib` nếu cài sẵn, hoặc dùng `python3` hệ thống).
@@ -109,9 +107,10 @@ Mỗi bài đo đều xuất sẵn file `.raw` riêng trong `results/raw/`. Ch�
 
 ## 5. Ghi chú kỹ thuật, Đánh đổi thiết kế & Hạn chế (Schematic Sign-off)
 
-1. **Góc stress-test biên chéo `FF 125°C, 1.98V` (`|INL| = 0.732 LSB`):**
-   - Trong 5 góc PVT chuẩn (`TT`, `SS 125°C/1.62V`, `FF −40°C/1.98V`, `FS`, `SF`), toàn bộ chỉ tiêu đều PASS (`|INL| ≤ 0.452 LSB`).
-   - Khi mở rộng stress-test sang góc cực nóng + áp cao `FF 125°C, 1.98V`, $V_{th}$ của PMOS giảm mạnh làm dịch vùng chuyển tiếp $C(V)$ của PMOS MOSCAP, khiến cơ chế bù độ cong INL giữa `Inv_drv` và `Inv_buf` bị lệch nhẹ (`|INL| = 0.732 LSB > 0.50 LSB`); tuy nhiên `|DNL| = 0.143 LSB`, `Range = 62.86 ps` và `Monotonic = YES` vẫn đạt.
+1. **Giới hạn công nghệ 130 nm & Lý do CHƯA PASS ở 5/17 góc biên chéo `125°C` (`|INL| = 0.627 – 0.787 LSB`):**
+   - Trên tiến trình **SkyWater 130 nm** (`L_min = 150 nm`, trễ 1 cổng FO4 `~45 ps`), yêu cầu `|INL| ≤ 0.50 LSB` với `LSB = 0.581 ps` tương đương sai số tuyến tính tuyệt đối chỉ **`≤ 0.29 ps`** (~1/150 chu kỳ FO4) trên toàn bộ 17 góc PVT không tương quan (`±10% VDD`, `-40°C ↔ 125°C`, `FF/SS/FS/SF`).
+   - Mạch hiện tại **chỉ PASS ở 5 góc PVT chuẩn** (`|INL| = 0.257 – 0.452 LSB`) và **FAIL ở 5 góc biên chéo cực nóng `125°C`** (`FF/SF/FS/SS 125°C @ 1.98V` bị cong âm `-0.672` đến `-0.787 LSB`, `FF 125°C @ 1.62V` bị cong dương `+0.627 LSB`). Nguyên nhân vật lý: đặc tuyến $C(V)$ phi tuyến của tụ PMOS-CAP dịch mạnh theo $V_{thp}(T)$ khi điện áp nguồn biến thiên `1.62 V ↔ 1.98 V` ở `125°C`, làm lệch điểm bù độ cong giữa `Inv_drv` và `Inv_buf` (tổng độ trải INL 17 góc `> 1.00 LSB` nên không thể căn giữa vào `±0.50 LSB` chỉ bằng đổi kích thước transistor).
+   - **Hướng khắc phục nếu muốn đạt `17/17` tuyệt đối:** cần vượt khỏi kiến trúc SCI vòng hở dùng PMOS-CAP — ví dụ dùng tụ kim loại MOM tuyến tính tùy biến trong Layout, dùng bảng hiệu chỉnh số (Digital LUT / Background Calibration) hoặc chuyển sang nút công nghệ nhỏ hơn.
 2. **Phương pháp đo Jitter trên Ngspice (`BSIM4 .noise + TRNOISE`):**
    - Script đo đầy đủ cả **4 nút nội bộ** (`MID0`, `STG1`, `MID1`, `OUT`) tại điểm xấu nhất **Code 127** (tải tụ nặng nhất, Slew Rate chậm nhất) ở cả `TT` (`45.91 fs`) và `SS 125°C/1.62V` (`57.81 fs`), với xung vào `40 ps` qua 2 tầng inverter định hình (`XIN_SHP0/1`) và tầng inverter tải thực ở ngõ ra.
    - *Giới hạn công cụ:* Vì Ngspice không có bộ giải nhiễu tuần hoàn `PSS/PNoise` như Cadence SpectreRF, phương pháp `.noise` tại $V_{DD}/2$ + `TRNOISE` là **xấp xỉ chuẩn tĩnh (quasi-static)** (bảo thủ với nhiễu nhiệt nhưng bỏ qua hiệu ứng gấp phổ *noise folding* của nhiễu $1/f$).

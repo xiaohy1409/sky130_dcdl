@@ -158,17 +158,23 @@ Mỗi ô trong 128 ô gồm 3 transistor: **1 NMOS TG (`1.0 µm`) + 1 PMOS TG (`
 
 ---
 
-## Phần 5 — Bảng tổng kết đối chiếu Spec B
+## Phần 5 — Bảng tổng kết đối chiếu Spec B & Giới hạn công nghệ 130 nm
 
-| STT | Thông số Spec B | Mục tiêu | Kết quả đạt được | Đánh giá |
+| STT | Thông số Spec B | Mục tiêu | Kết quả đạt được (17 góc PVT × 128 mã) | Đánh giá |
 |---:|---|---|---|---|
-| 1 | Tổng số bit | ≤ 7 bit | **7 bit** (128 mã, 127 bước) | **PASS** |
-| 2 | Max step (mọi PVT) | ≤ 1.5 ps | **0.749 ps** (TT) / **0.887 ps** (SS 125°C 1.62V) | **PASS** |
-| 3 | LSB trung bình (TT) | ≤ 1.0 ps | **0.643 ps** (full schematic 128 mã) | **PASS** |
-| 4 | Max \|DNL\| | ≤ 0.3 LSB | **0.291 LSB** (TT full) / **0.18–0.21 LSB** (MC 3σ core) | **PASS** |
-| 5 | Max \|INL\| | ≤ 0.5 LSB | **0.288** (TT) / **0.464** (SS) / **0.410** (FF) / **0.282** (FS) | **PASS** |
-| 6 | Monotonic | Đạt | **100% Monotonic** (PVT + MC 3σ + 128 mã Xschem) | **PASS** |
-| 7 | Range ở worst corner | ≥ 45 ps | **59.66 ps** (FF −40°C 1.98V) / **111.39 ps** (SS 125°C 1.62V) | **PASS** |
-| 8 | Range danh định (TT) | ≥ 64.3 ps | **81.64 ps** (full schematic 128 mã) | **PASS** |
-| 9 | Jitter DCDL (rms) | ≤ 0.1 ps (100 fs) | **43.3 fs** (mã 0) → **73.6 fs rms** (mã 127) | **PASS** |
-| 10 | Năng lượng / lần chuyển | TBD | **680.8 fJ** (mã 0) → **1438.9 fJ** (mã 127, cạnh lên) | **Ghi nhận** |
+| 1 | Tổng số bit | `7 bit` | **7 bit** (128 mã, 127 bước) | **PASS** |
+| 2 | Max step (mọi PVT) | `≤ 1.50 ps` | **0.641 ps** (TT) / **0.913 ps** (SS 125°C, 1.62 V) | **PASS** |
+| 3 | LSB trung bình (TT) | `≤ 1.00 ps` | **0.581 ps** (full schematic 128 mã) | **PASS** |
+| 4 | Max \|DNL\| (17 PVT) | `≤ 0.30 LSB` | **0.103 LSB** (TT) / **0.172 LSB** (worst 17 PVT) | **PASS** |
+| 5 | Max \|INL\| (mọi PVT) | `≤ 0.50 LSB` | **0.257–0.452 LSB** *(5 góc chuẩn)* / **0.627–0.787 LSB** *(5/17 góc chéo 125°C)* | **CHƯA PASS MỌI PVT** *(5/5 chuẩn, 12/17 full)* |
+| 6 | Monotonic | Đạt | **100% Monotonic** (`17/17` PVT & `600/600` MC `tt/ss/ff_mm`, lề `≥ 12.9σ`) | **PASS** |
+| 7 | Range ở worst corner | `≥ 45.0 ps` | **55.04 ps** (FF −40°C, 1.98 V) / **103.37 ps** (SS 125°C, 1.62 V) | **PASS** |
+| 8 | Range danh định (TT) | `≥ 64.3 ps` | **73.80 ps** (delay nền `td(0) = 140.66 ps`, Duty Cycle `50.07–50.56% @ 1 GHz`) | **PASS** |
+| 9 | Jitter DCDL (`TRNOISE`) | `≤ 100 fs rms` | **30.77 fs** (mã 0) → **45.91 fs** (TT mã 127) / **57.81 fs** (SS 125°C mã 127) | **PASS** |
+| 10 | Năng lượng / chu kỳ (TT) | `TBD` | **3.04 pJ** (mã 0) → **4.84 pJ** (mã 127) (`3.04–4.84 mW @ 1 GHz`) | **Ghi nhận** |
+
+### Khó khăn gặp phải & Giới hạn vật lý trên tiến trình SKY130 (130 nm)
+Mạch hiện tại **chưa đạt hoàn toàn yêu cầu `|INL| ≤ 0.50 LSB` trên mọi góc PVT** (chỉ đạt trên **5 góc PVT chuẩn** và **12/17 góc toàn phần**, bị **FAIL ở 5 góc biên chéo cực nóng `125°C`**):
+1. **Độ khắt khe của mục tiêu sub-picosecond trên 130 nm:** với `LSB = 0.581 ps`, ngưỡng `0.50 LSB` tương đương sai số tuyến tính tuyệt đối chỉ **`≤ 0.29 ps`** (~1/150 trễ một cổng FO4 của `sky130A`) trong khi điện áp nguồn biến thiên `±10%` (`1.62–1.98 V`) và nhiệt độ trải rộng `165°C` (`-40°C → 125°C`).
+2. **Phi tuyến `C(V)` của tụ PMOS-CAP theo nhiệt độ và điện áp:** ở `125°C`, ngưỡng $V_{thp}$ giảm khiến vùng lõm điện dung $C(V)$ dịch mạnh giữa `1.62 V` và `1.98 V`, phá vỡ điểm cân bằng bù độ cong giữa `Inv_drv` (INL âm) và `Inv_buf` (INL dương), dẫn đến độ trải đỉnh-đỉnh INL trên 17 góc vượt quá `1.00 LSB` (`-0.787` đến `+0.627 LSB`).
+3. **Hướng giải quyết ở cấp hệ thống / công nghệ:** để pass tuyệt đối `17/17` góc PVT ở độ phân giải sub-ps, cần dùng tụ tuyến tính kim loại MOM (tự thiết kế và trích xuất PEX trong Layout), kết hợp vòng hiệu chỉnh số (Digital LUT / Background Calibration), hoặc triển khai trên tiến trình nhỏ hơn.
