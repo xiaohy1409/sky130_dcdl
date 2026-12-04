@@ -26,7 +26,7 @@ Commands:
   cross           Run 4 cross-PVT corners (completes full 9-corner table)
   jitter          Run BSIM4 .noise PSD + 500-cycle TRNOISE + Energy
   mc              Run 600-sample PVT+MC mismatch (tt_mm, ss_mm, ff_mm - 200/corner)
-  analyze [path]  Auto-align & analyze .dat file(s) (default: results/pvt_128)
+  analyze [path]  Auto-align & analyze .dat file(s) (default: results/data/pvt_128)
   all             Run full sign-off suite (pvt + cross + jitter + mc)
   help            Show this help message
 EOF
@@ -50,7 +50,7 @@ case "$cmd" in
         ;;
     analyze)
         if [[ $# -eq 0 ]]; then
-            "$PY" scripts/analyze_128codes.py results/pvt_128
+            "$PY" scripts/analyze_128codes.py results/data/pvt_128
         else
             "$PY" scripts/analyze_128codes.py "$@"
         fi

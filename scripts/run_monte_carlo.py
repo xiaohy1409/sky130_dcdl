@@ -50,6 +50,10 @@ WORK = Path(__file__).resolve().parent.parent
 BASE_SPICE = WORK / "spice" / "tb_dcdl_7bit_specB.spice"
 TMP_DIR = WORK / "spice" / "archive_exploration"
 RES_DIR = WORK / "results"
+DATA_DIR = RES_DIR / "data"
+RAW_DIR = RES_DIR / "raw"
+PLOT_DIR = RES_DIR / "plots"
+REP_DIR = RES_DIR / "reports"
 
 N_WORKERS = 4
 RUNS_PER_WORKER = 50  # 4 * 50 = 200 MC runs per corner
@@ -232,7 +236,7 @@ def run_or_load_corner(ckey: str, base_text: str, skip_existing: bool, post_only
     mono_all = int(np.sum((step_7_8 > 0) & (step_63_64 > 0) & (step_119_120 > 0)))
 
     # Save cleanly aligned 200-run .dat for this corner
-    dat_all = RES_DIR / f"monte_carlo_200runs_{lib}.dat"
+    dat_all = DATA_DIR / f"monte_carlo_200runs_{lib}.dat"
     hdr = (
         f"{'run':>4s}  {'Range(ps)':>10s}  {'LSB(ps)':>8s}  {'St_7_8':>8s}  {'St_63_64':>8s}  "
         f"{'St_119_120':>10s}  {'DNL_7_8':>9s}  {'DNL_63_64':>9s}  {'DNL_119_120':>11s}"
@@ -245,7 +249,7 @@ def run_or_load_corner(ckey: str, base_text: str, skip_existing: bool, post_only
         )
     dat_all.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
     if ckey == "tt":
-        shutil.copy2(dat_all, RES_DIR / "monte_carlo_200runs.dat")
+        pass  # TT data saved cleanly in results/data/monte_carlo_200runs_tt_mm.dat
 
     def stats(x: np.ndarray):
         mu = float(np.mean(x))
@@ -304,7 +308,8 @@ def main():
     args = parser.parse_args()
 
     TMP_DIR.mkdir(parents=True, exist_ok=True)
-    RES_DIR.mkdir(parents=True, exist_ok=True)
+    for _d in (DATA_DIR, RAW_DIR, PLOT_DIR, REP_DIR):
+        _d.mkdir(parents=True, exist_ok=True)
 
     ckeys = [c.strip().lower() for c in args.corners.split(",") if c.strip()]
     base_text = BASE_SPICE.read_text(encoding="utf-8")
@@ -333,7 +338,7 @@ def main():
         raw_types += ["notype"] * 5
         raw_cols += [res["dnl_7_8"], res["dnl_63_64"], res["dnl_119_120"], res["rng"], res["lsb"]]
     write_binary_raw(
-        RES_DIR / "monte_carlo_200runs.raw",
+        RAW_DIR / "monte_carlo_200runs.raw",
         f"SKY130 PVT+MC Mismatch ({','.join(ckeys)}, N={n_pts} Runs/Corner) - DNL and Range",
         raw_names,
         raw_types,
@@ -394,7 +399,7 @@ def main():
         ]
 
     rep_txt = "\n".join(rep_lines) + "\n"
-    (RES_DIR / "monte_carlo_summary.txt").write_text(rep_txt, encoding="utf-8")
+    (REP_DIR / "monte_carlo_summary.txt").write_text(rep_txt, encoding="utf-8")
     print("\n" + rep_txt)
 
     if not HAS_MPL:
@@ -442,7 +447,7 @@ def main():
             ax.legend(fontsize=7.8, loc="upper right")
 
     plt.tight_layout(rect=[0, 0, 1, 0.955])
-    png_path = RES_DIR / "monte_carlo_histograms.png"
+    png_path = PLOT_DIR / "monte_carlo_histograms.png"
     plt.savefig(png_path, dpi=160)
     plt.close(fig)
     print(f"Saved PVT+MC Monte Carlo histograms: {png_path}")

@@ -44,6 +44,9 @@ def _find_pdk_lib() -> str:
 PDK_LIB = _find_pdk_lib()
 TMP_DIR = WORK / "spice" / "archive_exploration"
 RES_DIR = WORK / "results"
+RAW_DIR = RES_DIR / "raw"
+PLOT_DIR = RES_DIR / "plots"
+REP_DIR = RES_DIR / "reports"
 
 N_CYCLES = 500
 MAX_WORKERS = 4
@@ -348,7 +351,8 @@ quit
 
 def main():
     TMP_DIR.mkdir(parents=True, exist_ok=True)
-    RES_DIR.mkdir(parents=True, exist_ok=True)
+    for _d in (RAW_DIR, PLOT_DIR, REP_DIR):
+        _d.mkdir(parents=True, exist_ok=True)
     base_text = BASE_SPICE.read_text()
 
     cases = [
@@ -383,7 +387,7 @@ def main():
     # Save GAW-ready Noise PSD .raw file (freq vs psd_drv & psd_buf in nV/sqrt(Hz)!)
     f_axis = ac_results["tt_c127"]["freq"]
     write_binary_raw(
-        RES_DIR / "jitter_noise_psd.raw",
+        RAW_DIR / "jitter_noise_psd.raw",
         "SKY130 BSIM4 Output Noise PSD (nV/sqrt(Hz))",
         ["frequency", "psd_drv_tt_c0_nV", "psd_drv_tt_c127_nV", "psd_buf_tt_nV", "psd_drv_ss_c127_nV"],
         ["frequency", "notype", "notype", "notype", "notype"],
@@ -395,7 +399,7 @@ def main():
             ac_results["ss_c127"]["psd_drv"] * 1e9,
         ],
     )
-    print(f"Saved GAW Noise PSD raw: {RES_DIR / 'jitter_noise_psd.raw'}")
+    print(f"Saved GAW Noise PSD raw: {RAW_DIR / 'jitter_noise_psd.raw'}")
 
     print(f"\n=== STEP 2: Running {N_CYCLES}-Cycle Gaussian TRNOISE Transient Simulations (4 workers) ===")
     tr_results = {}
@@ -420,7 +424,7 @@ def main():
     n_min = min(tr_results[t]["n"] for t in tr_results)
     cyc = np.arange(1, n_min + 1, dtype=float)
     write_binary_raw(
-        RES_DIR / "jitter_trnoise_500cycles.raw",
+        RAW_DIR / "jitter_trnoise_500cycles.raw",
         f"DCDL {n_min}-Cycle TRNOISE Delay Deviation (fs)",
         ["cycle", "dt_tt_c0_fs", "dt_tt_c64_fs", "dt_tt_c127_fs", "dt_ss_c127_fs"],
         ["notype", "notype", "notype", "notype", "notype"],
@@ -469,7 +473,7 @@ def main():
         )
 
     rep_txt = "\n".join(lines) + "\n"
-    rep_path = RES_DIR / "jitter_energy_summary.txt"
+    rep_path = REP_DIR / "jitter_energy_summary.txt"
     rep_path.write_text(rep_txt, encoding="utf-8")
     print("\n" + rep_txt)
 
@@ -527,7 +531,7 @@ def main():
         ax.legend(fontsize=8.5, loc="upper right")
 
     plt.tight_layout(rect=[0, 0, 1, 0.95])
-    png_path = RES_DIR / "jitter_noise_psd_and_hist.png"
+    png_path = PLOT_DIR / "jitter_noise_psd_and_hist.png"
     plt.savefig(png_path, dpi=160)
     plt.close(fig)
     print(f"Saved Jitter PSD + Gaussian Histogram plot: {png_path}")

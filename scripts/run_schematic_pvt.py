@@ -20,7 +20,7 @@ from pathlib import Path
 WORK = Path(__file__).resolve().parent.parent
 BASE_SPICE = WORK / "spice" / "tb_dcdl_7bit_specB.spice"
 PVT_SPICE_DIR = WORK / "spice" / "pvt_128"
-PVT_RES_DIR = WORK / "results" / "pvt_128"
+PVT_RES_DIR = WORK / "results" / "data" / "pvt_128"
 VENV_PY = Path(os.environ.get("PYTHON_BIN", "/home/xiaohi/.venvs/engineering/bin/python3"))
 ANALYZER = WORK / "scripts" / "analyze_128codes.py"
 MAX_WORKERS = 4
@@ -137,12 +137,6 @@ def main():
             if rc == 0 and dat.exists():
                 align_dat_file(dat)
             print(f"Finished {cname.upper()} (128 codes) in {dt:.1f}s (rc={rc})")
-
-    # Keep root TT .dat in sync
-    tt_pvt = PVT_RES_DIR / "dcdl_7bit_128codes_tt.dat"
-    tt_root = WORK / "results" / "dcdl_7bit_128codes_tt.dat"
-    if tt_pvt.exists():
-        shutil.copy2(tt_pvt, tt_root)
 
     # Run Python analyzer across all 5 corners (TT, SS, FF, SF, FS)
     py_bin = str(VENV_PY) if VENV_PY.exists() else "python3"
