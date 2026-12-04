@@ -3,7 +3,7 @@
 Thiết kế và kiểm chứng toàn diện **7-bit Segmented (`4T + 3B`) 2-Stage Balanced TG + PMOS MOSCAP DCDL** trên công nghệ mã nguồn mở **SkyWater 130 nm (`sky130A`, `VDD = 1.8 V`)** cho ứng dụng hiệu chỉnh *timing-skew* trong **TI-ADC**.
 
 - **Trạng thái:** **10/10 chỉ tiêu Spec B ĐẠT trên 5/5 góc PVT chuẩn & 3 góc PVT+MC (`tt_mm`, `ss_mm`, `ff_mm` — 600 mẫu)** (Schematic Sign-off, 0 lỗi ERC, đã kiểm chứng trên cả Linux bản địa và máy ảo Debian 12 VirtualBox `/usr/local/share/pdk/sky130A`).
-  *(Ghi chú minh bạch: khi stress-test mở rộng thêm 4 góc biên chéo, đạt `8/9` góc — riêng góc `FF 125°C, 1.98V` có `|INL| = 0.732 LSB`, xem mục 5).*
+  *(Ghi chú minh bạch: khi stress-test mở rộng đủ **17 góc PVT × 128 mã**, đạt `12/17` góc — 17/17 PASS về `Range`, `Max Step`, `|DNL| ≤ 0.172 LSB` và `Monotonic`; 5 góc chéo cực nóng `125°C` vượt nhẹ `|INL| ≤ 0.50 LSB`, xem báo cáo [results/reports/pvt_17/signoff_report_17pvt.md](results/reports/pvt_17/signoff_report_17pvt.md)).*
 
 ![Kiến trúc 7-bit DCDL 2 tầng cân bằng 4T+3B](docs/schematics/arch_4t3b_2stage.png)
 
@@ -25,7 +25,12 @@ Thiết kế và kiểm chứng toàn diện **7-bit Segmented (`4T + 3B`) 2-Sta
 | 10 | Năng lượng / lần chuyển (TT) | `TBD (ghi nhận)` | `1328 → 2588 fJ` (`Code 0 → 127`) | **Ghi nhận** |
 
 ### Kết quả kiểm chứng chi tiết
-- **9 góc PVT (sắp xếp Nhanh nhất `FF` → Danh định `TT` → Chậm nhất `SS`):** `5/5` góc chuẩn PASS, `8/9` góc mở rộng PASS (`Max |DNL| ≤ 0.143 LSB` và `100%` đơn điệu trên cả 9 góc; riêng góc stress-test `FF 125°C, 1.98V` có `|INL| = 0.732 LSB`) → xem [results/reports/pvt_128/comparison_summary.txt](results/reports/pvt_128/comparison_summary.txt).
+- **Đầy đủ 17 góc PVT × 128 mã (`TT` + `{FF, SF, FS, SS} × {-40°C, 125°C} × {1.98V, 1.62V}`):**
+  - Đạt **`5/5` góc PVT chuẩn** và **`12/17` góc mở rộng** (`17/17` PASS cho `Range = 55.04 – 103.37 ps`, `Max Step = 0.913 ps`, `Max |DNL| = 0.172 LSB` và `100% Monotonic`; 5 góc biên chéo `125°C` có `|INL| = 0.627 – 0.787 LSB`).
+  - **Delay nền `td(0)` tại TT:** Rising `140.66 ps` / Falling `141.33 ps` *(trải `105.01 – 201.64 ps` trên 17 góc)*.
+  - **Duty Cycle @ 1 GHz (ngõ vào 50%):** tại TT đạt **`50.07% – 50.56%`** (`DCD = +5.59 ps`); góc méo nhất là `SF -40°C 1.62V` (`DCD = +29.88 ps`, `51.20% – 52.99%`).
+  - Xem chi tiết tại [results/reports/pvt_17/signoff_report_17pvt.md](results/reports/pvt_17/signoff_report_17pvt.md), [results/reports/pvt_17/pvt_17corners_summary.txt](results/reports/pvt_17/pvt_17corners_summary.txt) và biểu đồ [results/plots/pvt_17/pvt_17corners_overview.png](results/plots/pvt_17/pvt_17corners_overview.png).
+- **9 góc PVT (`pvt_128/`):** xem [results/reports/pvt_128/comparison_summary.txt](results/reports/pvt_128/comparison_summary.txt).
 - **PVT + Monte Carlo Mismatch (`tt_mm` 27°C/1.80V, `ss_mm` 125°C/1.62V, `ff_mm` −40°C/1.98V — `N = 200` mẫu/góc, tổng `600` mẫu):**
   - `600/600` (**100.0%**) đơn điệu tuyệt đối tại cả 3 biên chuyển lớn (`7→8`, `63→64`, `119→120`), biên an toàn đơn điệu nhỏ nhất đạt **`12.9σ`** (ở `ff_mm`).
   - `|μ| + 3σ` DNL: `0.207 LSB` (`tt_mm`), `0.188 LSB` (`ss_mm`), `0.284 LSB` (`ff_mm`) — đều giữ dưới `0.30 LSB` → xem [results/reports/monte_carlo_summary.txt](results/reports/monte_carlo_summary.txt) và [results/plots/monte_carlo_histograms.png](results/plots/monte_carlo_histograms.png).
@@ -40,11 +45,11 @@ Thiết kế và kiểm chứng toàn diện **7-bit Segmented (`4T + 3B`) 2-Sta
 | **`run.sh`** | Script rút gọn chạy nhanh PVT, Cross-corner, Jitter, Monte Carlo và Analyze |
 | **`xschem/`** | Toàn bộ schematic `.sch`, symbol `.sym` và `xschemrc` tự động nhận PDK SKY130 |
 | **`spice/`** | Netlist SPICE xuất từ Xschem, `.spiceinit` chuẩn và netlist `pvt_128/` |
-| **`scripts/`** | 5 script Python kiểm chứng tự động (PVT, Cross-corners, Jitter, Monte Carlo, Analyzer) |
+| **`scripts/`** | 6 script Python kiểm chứng tự động (PVT 5/9/17 góc, Jitter, Monte Carlo, Analyzer) |
 | **`results/raw/`** | Toàn bộ file dạng sóng `.raw` cho GAW (`tt_gaw`, `jitter`, `monte_carlo`, `pmos_cv`) |
-| **`results/data/`** | Toàn bộ bảng số liệu `.dat` và `.csv` (Monte Carlo và `pvt_128/` 9 góc PVT) |
-| **`results/plots/`** | Toàn bộ biểu đồ PNG độ phân giải cao (C-V/INL, Jitter, Monte Carlo, `pvt_128/`) |
-| **`results/reports/`** | Toàn bộ báo cáo tóm tắt `.txt` căn lề thẳng cột (`jitter`, `monte_carlo`, `pvt_128/`) |
+| **`results/data/`** | Toàn bộ bảng số liệu `.dat` và `.csv` (Monte Carlo, `pvt_128/` 9 góc và `pvt_17/` 17 góc PVT) |
+| **`results/plots/`** | Toàn bộ biểu đồ PNG độ phân giải cao (C-V/INL, Jitter, Monte Carlo, `pvt_128/`, `pvt_17/`) |
+| **`results/reports/`** | Toàn bộ báo cáo tóm tắt `.txt`/`.md` (`jitter`, `monte_carlo`, `pvt_128/`, `pvt_17/signoff_report_17pvt.md`) |
 | **`docs/`** | Tài liệu nguyên lý (`DESIGN_FLOW_AND_PRINCIPLE.md`), nhật ký (`PROGRESS.md`) và hình schematic (`docs/schematics/`) |
 
 ---
@@ -75,6 +80,7 @@ xschem tb_dcdl_7bit_specB.sch
 ```bash
 ./run.sh pvt         # Chạy 5 góc PVT chuẩn (TT, SS, FF, FS, SF — 128 mã/góc)
 ./run.sh cross       # Chạy thêm 4 góc biên chéo (đủ bảng 9 góc PVT)
+./run.sh pvt17       # Chạy đầy đủ 17 góc PVT × 128 mã (kèm td0, Duty Cycle, biểu đồ & report)
 ./run.sh jitter      # Đo BSIM4 .noise PSD + 500 chu kỳ TRNOISE Gaussian + Energy
 ./run.sh mc          # Chạy 600 mẫu PVT+MC Mismatch (tt_mm, ss_mm, ff_mm — 200 mẫu/góc)
 ./run.sh analyze     # Tự căn lề & phân tích lại toàn bộ .dat trong results/data/pvt_128

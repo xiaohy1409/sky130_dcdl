@@ -23,7 +23,8 @@ Usage: ./run.sh <command> [args]
 
 Commands:
   pvt             Run 5 standard PVT corners (TT, SS, FF, SF, FS - 128 codes/corner)
-  cross           Run 4 cross-PVT corners (completes full 9-corner table)
+  cross           Run 4 cross-PVT corners (completes 9-corner table)
+  pvt17           Run full 17-corner PVT sweep (128 codes/corner + td0 + Duty Cycle + report)
   jitter          Run BSIM4 .noise PSD + 500-cycle TRNOISE + Energy
   mc              Run 600-sample PVT+MC mismatch (tt_mm, ss_mm, ff_mm - 200/corner)
   analyze [path]  Auto-align & analyze .dat file(s) (default: results/data/pvt_128)
@@ -41,6 +42,9 @@ case "$cmd" in
         ;;
     cross)
         "$PY" scripts/run_cross_corners.py "$@"
+        ;;
+    pvt17)
+        "$PY" scripts/run_pvt_17corners.py "$@"
         ;;
     jitter)
         "$PY" scripts/run_jitter_energy.py "$@"
