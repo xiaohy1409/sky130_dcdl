@@ -92,7 +92,7 @@ def extract_slew_and_energy(base_text: str, tag: str, corner: str, temp: float, 
                       f"VIN IN_RAW 0 PULSE(0 {vdd} 0.25n 40p 40p 0.6n 1.6n)")
     txt = txt.replace("VDD VDD 0 1.8", f"VDD VDD 0 {vdd}")
     txt = txt.replace("sky130.lib.spice tt", f"sky130.lib.spice {corner}")
-    txt = txt.replace(".temp 27", f".temp {temp}\n.option num_threads=1")
+    txt = txt.replace(".temp 27", f".temp {temp}\n.option num_threads=1 method=gear")
 
     tstop = "1.75n" if corner == "ss" else "1.45n"
     ctrl = f""".control
@@ -150,16 +150,16 @@ def run_stage_bsim4_noise(tag: str, corner: str, temp: float, vdd: float, n_on_p
     on_block = ""
     if n_on_per_stage > 0:
         on_block = f"""
-XMTGN_ON  mid_d vdd cap_on 0   sky130_fd_pr__nfet_01v8 L=0.15 W=1.24 nf=1 m={n_on_per_stage}
-XMTGP_ON  mid_d 0   cap_on vdd sky130_fd_pr__pfet_01v8 L=0.15 W=1.24 nf=1 m={n_on_per_stage}
-XMCAP_ON  vdd cap_on vdd vdd   sky130_fd_pr__pfet_01v8 L=0.15 W=0.96 nf=1 m={n_on_per_stage}
+XMTGN_ON  mid_d vdd cap_on 0   sky130_fd_pr__nfet_01v8 L=0.15 W=1.10 nf=1 m={n_on_per_stage}
+XMTGP_ON  mid_d 0   cap_on vdd sky130_fd_pr__pfet_01v8 L=0.15 W=2.25 nf=1 m={n_on_per_stage}
+XMCAP_ON  vdd cap_on vdd vdd   sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1 m={n_on_per_stage}
 """
     off_block = ""
     if n_off > 0:
         off_block = f"""
-XMTGN_OFF mid_d 0   cap_off 0   sky130_fd_pr__nfet_01v8 L=0.15 W=1.24 nf=1 m={n_off}
-XMTGP_OFF mid_d vdd cap_off vdd sky130_fd_pr__pfet_01v8 L=0.15 W=1.24 nf=1 m={n_off}
-XMCAP_OFF vdd cap_off vdd vdd   sky130_fd_pr__pfet_01v8 L=0.15 W=0.96 nf=1 m={n_off}
+XMTGN_OFF mid_d 0   cap_off 0   sky130_fd_pr__nfet_01v8 L=0.15 W=1.10 nf=1 m={n_off}
+XMTGP_OFF mid_d vdd cap_off vdd sky130_fd_pr__pfet_01v8 L=0.15 W=2.25 nf=1 m={n_off}
+XMCAP_OFF vdd cap_off vdd vdd   sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1 m={n_off}
 """
 
     sp_txt = f"""* Isolated Per-Stage BSIM4 .noise (1 MHz -> 50 GHz) for {tag}
@@ -299,7 +299,7 @@ IN_OUT out     0 DC 0 TRNOISE({i_na_buf:.4e} 5p 0 0)
                       f"VIN IN_RAW 0 PULSE(0 {vdd} 0.25n 40p 40p {tpw_ns:.3f}n {tclk_ns:.3f}n)")
     txt = txt.replace("VDD VDD 0 1.8", f"VDD VDD 0 {vdd}")
     txt = txt.replace("sky130.lib.spice tt", f"sky130.lib.spice {corner}")
-    txt = txt.replace(".temp 27", f".temp {temp}\n.option num_threads=1")
+    txt = txt.replace(".temp 27", f".temp {temp}\n.option num_threads=1 method=gear")
     txt = txt.replace("x1 IN OUT VDD VSS", trnoise_sources + "\nx1 IN OUT VDD VSS")
 
     out_dat = TMP_DIR / f"trnoise_{n_cycles}_{tag}.dat"

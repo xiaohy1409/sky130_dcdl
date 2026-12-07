@@ -1,0 +1,3 @@
+# Portable xschemrc at repo root (works on host, VirtualBox VM, IIC-OSIC-TOOLS, WSL, etc.)
+set _repo_dir [file normalize [file dirname [info script]]]
+source "${_repo_dir}/xschem/xschemrc"
