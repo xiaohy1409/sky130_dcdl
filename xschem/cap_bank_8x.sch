@@ -150,7 +150,7 @@ N 1080 690 1080 730 {lab=VDD}
 N 710 700 710 740 {lab=VDD}
 N 350 710 350 750 {lab=VDD}
 C {sky130_fd_pr/nfet_01v8.sym} 1350 260 0 0 {name=MTGN4
-W=1.10
+W=1.15
 L=0.15
 nf=1
 mult=1
@@ -164,7 +164,7 @@ model=nfet_01v8
 spiceprefix=X
 }
 C {sky130_fd_pr/pfet_01v8.sym} 1540 260 2 0 {name=MTGP4
-W=2.25
+W=2.10
 L=0.15
 nf=1
 mult=1
@@ -202,7 +202,7 @@ C {ipin.sym} 530 10 0 0 {name=p_EN_A lab=EN_A}
 C {sky130_fd_pr/pfet_01v8.sym} 610 -30 0 0 {name=MP_INV0
 W=4.0
 L=0.15
-nf=4
+nf=2
 mult=1
 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
 pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
@@ -235,7 +235,7 @@ C {ipin.sym} 150 30 0 0 {name=p_EN_B lab=EN_B}
 C {sky130_fd_pr/pfet_01v8.sym} 230 -10 0 0 {name=MP_INV1
 W=4.0
 L=0.15
-nf=4
+nf=2
 mult=1
 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
 pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
@@ -265,7 +265,7 @@ C {lab_pin.sym} 330 30 2 0 {name=pi_out1 sig_type=std_logic lab=ENB_B}
 C {lab_pin.sym} 260 -70 0 0 {name=pi_vdd1 sig_type=std_logic lab=VDD}
 C {lab_pin.sym} 270 100 3 0 {name=pi_vss1 sig_type=std_logic lab=VSS}
 C {sky130_fd_pr/nfet_01v8.sym} 980 270 0 0 {name=MTGN3
-W=1.10
+W=1.15
 L=0.15
 nf=1
 mult=1
@@ -279,7 +279,7 @@ model=nfet_01v8
 spiceprefix=X
 }
 C {sky130_fd_pr/pfet_01v8.sym} 1170 270 2 0 {name=MTGP3
-W=2.25
+W=2.10
 L=0.15
 nf=1
 mult=1
@@ -311,7 +311,7 @@ C {lab_pin.sym} 1190 570 2 0 {name=pgp8 sig_type=std_logic lab=ENB_B}
 C {lab_pin.sym} 1040 270 2 0 {name=pbn8 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 1140 430 2 0 {name=pcvdd8 sig_type=std_logic lab=VDD}
 C {sky130_fd_pr/nfet_01v8.sym} 610 270 0 0 {name=MTGN2
-W=1.10
+W=1.15
 L=0.15
 nf=1
 mult=1
@@ -325,7 +325,7 @@ model=nfet_01v8
 spiceprefix=X
 }
 C {sky130_fd_pr/pfet_01v8.sym} 800 270 2 0 {name=MTGP2
-W=2.25
+W=2.10
 L=0.15
 nf=1
 mult=1
@@ -357,7 +357,7 @@ C {lab_pin.sym} 820 580 2 0 {name=pgp9 sig_type=std_logic lab=ENB_B}
 C {lab_pin.sym} 670 270 2 0 {name=pbn9 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 770 430 2 0 {name=pcvdd9 sig_type=std_logic lab=VDD}
 C {sky130_fd_pr/nfet_01v8.sym} 1340 570 0 0 {name=MTGN8
-W=1.10
+W=1.15
 L=0.15
 nf=1
 mult=1
@@ -371,7 +371,7 @@ model=nfet_01v8
 spiceprefix=X
 }
 C {sky130_fd_pr/pfet_01v8.sym} 1530 570 2 0 {name=MTGP8
-W=2.25
+W=2.10
 L=0.15
 nf=1
 mult=1
@@ -403,7 +403,7 @@ C {lab_pin.sym} 1560 260 2 0 {name=pgp10 sig_type=std_logic lab=ENA_B}
 C {lab_pin.sym} 1400 570 2 0 {name=pbn10 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 1500 730 2 0 {name=pcvdd10 sig_type=std_logic lab=VDD}
 C {sky130_fd_pr/nfet_01v8.sym} 980 570 0 0 {name=MTGN7
-W=1.10
+W=1.15
 L=0.15
 nf=1
 mult=1
@@ -417,7 +417,7 @@ model=nfet_01v8
 spiceprefix=X
 }
 C {sky130_fd_pr/pfet_01v8.sym} 1170 570 2 0 {name=MTGP7
-W=2.25
+W=2.10
 L=0.15
 nf=1
 mult=1
@@ -449,7 +449,7 @@ C {lab_pin.sym} 1190 270 2 0 {name=pgp11 sig_type=std_logic lab=ENA_B}
 C {lab_pin.sym} 1040 570 2 0 {name=pbn11 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 1140 730 2 0 {name=pcvdd11 sig_type=std_logic lab=VDD}
 C {sky130_fd_pr/nfet_01v8.sym} 610 580 0 0 {name=MTGN6
-W=1.10
+W=1.15
 L=0.15
 nf=1
 mult=1
@@ -463,7 +463,7 @@ model=nfet_01v8
 spiceprefix=X
 }
 C {sky130_fd_pr/pfet_01v8.sym} 800 580 2 0 {name=MTGP6
-W=2.25
+W=2.10
 L=0.15
 nf=1
 mult=1
@@ -495,7 +495,7 @@ C {lab_pin.sym} 820 270 2 0 {name=pgp12 sig_type=std_logic lab=ENA_B}
 C {lab_pin.sym} 670 580 2 0 {name=pbn12 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 770 740 2 0 {name=pcvdd12 sig_type=std_logic lab=VDD}
 C {sky130_fd_pr/nfet_01v8.sym} 250 590 0 0 {name=MTGN5
-W=1.10
+W=1.15
 L=0.15
 nf=1
 mult=1
@@ -509,7 +509,7 @@ model=nfet_01v8
 spiceprefix=X
 }
 C {sky130_fd_pr/pfet_01v8.sym} 440 590 2 0 {name=MTGP5
-W=2.25
+W=2.10
 L=0.15
 nf=1
 mult=1
@@ -541,7 +541,7 @@ C {lab_pin.sym} 460 270 2 0 {name=pgp13 sig_type=std_logic lab=ENA_B}
 C {lab_pin.sym} 310 590 2 0 {name=pbn13 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 410 750 2 0 {name=pcvdd13 sig_type=std_logic lab=VDD}
 C {sky130_fd_pr/nfet_01v8.sym} 250 270 0 0 {name=MTGN1
-W=1.10
+W=1.15
 L=0.15
 nf=1
 mult=1
@@ -555,7 +555,7 @@ model=nfet_01v8
 spiceprefix=X
 }
 C {sky130_fd_pr/pfet_01v8.sym} 440 270 2 0 {name=MTGP1
-W=2.25
+W=2.10
 L=0.15
 nf=1
 mult=1

@@ -5,7 +5,7 @@ V {}
 S {}
 F {}
 E {}
-T {TOP CLOCK PATH: 2-STAGE SHUNT-CAPACITOR INVERTER DCDL (r6_n110: TG 1.10/2.25u, CAP 0.42u)} 60 -150 0 0 0.34 0.34 {}
+T {TOP CLOCK PATH: 2-STAGE SHUNT-CAPACITOR INVERTER DCDL (r7_even_nf: TG 1.15/2.10u, CAP 0.42u, even nf)} 60 -150 0 0 0.34 0.34 {}
 T {STAGE 0 CAPACITOR ARRAY (64 UNIT CELLS -> MID0)} 560 150 0 0 0.28 0.28 {}
 T {STAGE 1 CAPACITOR ARRAY (64 UNIT CELLS -> MID1)} 560 1165 0 0 0.28 0.28 {}
 T {LSB BUFFERS (A2..A0)} -420 90 0 0 0.24 0.24 {}
@@ -16,7 +16,7 @@ N -20 0 80 0 {lab=IN}
 C {sky130_fd_pr/pfet_01v8.sym} 100 -50 0 0 {name=MP_DRV0
 W=50.0
 L=0.15
-nf=50
+nf=20
 mult=1
 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
 pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
@@ -54,7 +54,7 @@ C {lab_pin.sym} 150 80 3 0 {name=pvss_DRV0 sig_type=std_logic lab=VSS}
 C {sky130_fd_pr/pfet_01v8.sym} 700 -50 0 0 {name=MP_BUF0
 W=45.0
 L=0.15
-nf=45
+nf=18
 mult=1
 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
 pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
@@ -92,7 +92,7 @@ C {lab_pin.sym} 750 80 3 0 {name=pvss_BUF0 sig_type=std_logic lab=VSS}
 C {sky130_fd_pr/pfet_01v8.sym} 1200 -50 0 0 {name=MP_DRV1
 W=50.0
 L=0.15
-nf=50
+nf=20
 mult=1
 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
 pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
@@ -130,7 +130,7 @@ C {lab_pin.sym} 1250 80 3 0 {name=pvss_DRV1 sig_type=std_logic lab=VSS}
 C {sky130_fd_pr/pfet_01v8.sym} 1800 -50 0 0 {name=MP_BUF1
 W=45.0
 L=0.15
-nf=45
+nf=18
 mult=1
 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
 pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"

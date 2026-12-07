@@ -8,7 +8,7 @@ E {}
 C {sky130_fd_pr/pfet_01v8.sym} 0 -40 0 0 {name=MP1
 W=16.0
 L=0.15
-nf=16
+nf=8
 mult=1
 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
 pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"

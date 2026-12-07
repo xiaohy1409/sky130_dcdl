@@ -1,4 +1,4 @@
-** sch_path: /tmp/gh_push_r6/xschem/tb_decoder_4to15.sch
+** sch_path: /tmp/gh_push_r7/xschem/tb_decoder_4to15.sch
 **.subckt tb_decoder_4to15
 XDEC VDD VSS B3 B2 B1 B0 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15 decoder_4to15
 VB3 B3 0 0
@@ -59,8 +59,8 @@ quit
 **.ends
 
 * expanding   symbol:  decoder_4to15.sym # of pins=21
-** sym_path: /tmp/gh_push_r6/xschem/decoder_4to15.sym
-** sch_path: /tmp/gh_push_r6/xschem/decoder_4to15.sch
+** sym_path: /tmp/gh_push_r7/xschem/decoder_4to15.sym
+** sch_path: /tmp/gh_push_r7/xschem/decoder_4to15.sch
 .subckt decoder_4to15 VDD VSS B3 B2 B1 B0 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15
 *.iopin VDD
 *.iopin VSS
@@ -153,8 +153,8 @@ x36 net50 net51 VDD VSS inv_1x
 
 
 * expanding   symbol:  nor2.sym # of pins=5
-** sym_path: /tmp/gh_push_r6/xschem/nor2.sym
-** sch_path: /tmp/gh_push_r6/xschem/nor2.sch
+** sym_path: /tmp/gh_push_r7/xschem/nor2.sym
+** sch_path: /tmp/gh_push_r7/xschem/nor2.sch
 .subckt nor2 A B Y VDD VSS
 *.iopin VDD
 *.opin Y
@@ -173,14 +173,14 @@ XMN2 Y B VSS VSS sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1 ad=0.145 as=0.145 pd=
 
 
 * expanding   symbol:  inv_1x.sym # of pins=4
-** sym_path: /tmp/gh_push_r6/xschem/inv_1x.sym
-** sch_path: /tmp/gh_push_r6/xschem/inv_1x.sch
+** sym_path: /tmp/gh_push_r7/xschem/inv_1x.sym
+** sch_path: /tmp/gh_push_r7/xschem/inv_1x.sch
 .subckt inv_1x A Y VDD VSS
 *.ipin A
 *.opin Y
 *.iopin VDD
 *.iopin VSS
-XMP1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=16.0 nf=16 ad=2.32 as=2.61 pd=20.64 ps=23.22 nrd=0.018125 nrs=0.018125 sa=0 sb=0
+XMP1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=16.0 nf=8 ad=2.32 as=2.9 pd=18.32 ps=22.9 nrd=0.018125 nrs=0.018125 sa=0 sb=0
 + sd=0 mult=1
 XMN1 Y A VSS VSS sky130_fd_pr__nfet_01v8 L=0.15 W=8.0 nf=8 ad=1.16 as=1.45 pd=10.32 ps=12.9 nrd=0.03625 nrs=0.03625 sa=0 sb=0 sd=0
 + mult=1
@@ -188,8 +188,8 @@ XMN1 Y A VSS VSS sky130_fd_pr__nfet_01v8 L=0.15 W=8.0 nf=8 ad=1.16 as=1.45 pd=10
 
 
 * expanding   symbol:  nand2.sym # of pins=5
-** sym_path: /tmp/gh_push_r6/xschem/nand2.sym
-** sch_path: /tmp/gh_push_r6/xschem/nand2.sch
+** sym_path: /tmp/gh_push_r7/xschem/nand2.sym
+** sch_path: /tmp/gh_push_r7/xschem/nand2.sch
 .subckt nand2 A B Y VDD VSS
 *.iopin VDD
 *.opin Y

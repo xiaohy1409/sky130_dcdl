@@ -150,15 +150,15 @@ def run_stage_bsim4_noise(tag: str, corner: str, temp: float, vdd: float, n_on_p
     on_block = ""
     if n_on_per_stage > 0:
         on_block = f"""
-XMTGN_ON  mid_d vdd cap_on 0   sky130_fd_pr__nfet_01v8 L=0.15 W=1.10 nf=1 m={n_on_per_stage}
-XMTGP_ON  mid_d 0   cap_on vdd sky130_fd_pr__pfet_01v8 L=0.15 W=2.25 nf=1 m={n_on_per_stage}
+XMTGN_ON  mid_d vdd cap_on 0   sky130_fd_pr__nfet_01v8 L=0.15 W=1.15 nf=1 m={n_on_per_stage}
+XMTGP_ON  mid_d 0   cap_on vdd sky130_fd_pr__pfet_01v8 L=0.15 W=2.10 nf=1 m={n_on_per_stage}
 XMCAP_ON  vdd cap_on vdd vdd   sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1 m={n_on_per_stage}
 """
     off_block = ""
     if n_off > 0:
         off_block = f"""
-XMTGN_OFF mid_d 0   cap_off 0   sky130_fd_pr__nfet_01v8 L=0.15 W=1.10 nf=1 m={n_off}
-XMTGP_OFF mid_d vdd cap_off vdd sky130_fd_pr__pfet_01v8 L=0.15 W=2.25 nf=1 m={n_off}
+XMTGN_OFF mid_d 0   cap_off 0   sky130_fd_pr__nfet_01v8 L=0.15 W=1.15 nf=1 m={n_off}
+XMTGP_OFF mid_d vdd cap_off vdd sky130_fd_pr__pfet_01v8 L=0.15 W=2.10 nf=1 m={n_off}
 XMCAP_OFF vdd cap_off vdd vdd   sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1 m={n_off}
 """
 
@@ -172,23 +172,23 @@ VIN_D in_d 0 DC {vth:.4f} AC 1
 VIN_B in_b 0 DC {vth:.4f} AC 1
 
 * --- Stage A: Inv_drv (20/50u) + 64 unit cells + Inv_buf (18/45u) input cap load ---
-XMP_DRV mid_d in_d vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=50.0 nf=50
+XMP_DRV mid_d in_d vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=50.0 nf=20
 + ad='int((nf+1)/2)*W/nf*0.29' as='int((nf+2)/2)*W/nf*0.29' pd='2*int((nf+1)/2)*(W/nf+0.29)' ps='2*int((nf+2)/2)*(W/nf+0.29)' nrd='0.29/W' nrs='0.29/W'
 XMN_DRV mid_d in_d 0   0   sky130_fd_pr__nfet_01v8 L=0.15 W=20.0 nf=20
 + ad='int((nf+1)/2)*W/nf*0.29' as='int((nf+2)/2)*W/nf*0.29' pd='2*int((nf+1)/2)*(W/nf+0.29)' ps='2*int((nf+2)/2)*(W/nf+0.29)' nrd='0.29/W' nrs='0.29/W'
 {on_block}
 {off_block}
 * Gate load of next stage Inv_buf (18/45u, output held at VDD/2 via big R so no noise fed back)
-XMP_BLD bld_y mid_d vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=45.0 nf=45
+XMP_BLD bld_y mid_d vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=45.0 nf=18
 XMN_BLD bld_y mid_d 0   0   sky130_fd_pr__nfet_01v8 L=0.15 W=18.0 nf=18
 R_BLD   bld_y vdd 1G
 
 * --- Stage B: Inv_buf (18/45u) loaded by next Inv_drv (20/50u) ---
-XMP_BUF out_b in_b vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=45.0 nf=45
+XMP_BUF out_b in_b vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=45.0 nf=18
 + ad='int((nf+1)/2)*W/nf*0.29' as='int((nf+2)/2)*W/nf*0.29' pd='2*int((nf+1)/2)*(W/nf+0.29)' ps='2*int((nf+2)/2)*(W/nf+0.29)' nrd='0.29/W' nrs='0.29/W'
 XMN_BUF out_b in_b 0   0   sky130_fd_pr__nfet_01v8 L=0.15 W=18.0 nf=18
 + ad='int((nf+1)/2)*W/nf*0.29' as='int((nf+2)/2)*W/nf*0.29' pd='2*int((nf+1)/2)*(W/nf+0.29)' ps='2*int((nf+2)/2)*(W/nf+0.29)' nrd='0.29/W' nrs='0.29/W'
-XMP_DLD dld_y out_b vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=50.0 nf=50
+XMP_DLD dld_y out_b vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=50.0 nf=20
 XMN_DLD dld_y out_b 0   0   sky130_fd_pr__nfet_01v8 L=0.15 W=20.0 nf=20
 R_DLD   dld_y vdd 1G
 
