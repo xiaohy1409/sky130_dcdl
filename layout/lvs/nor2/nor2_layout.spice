@@ -1,0 +1,21 @@
+* NGSPICE file created from nor2.ext - technology: sky130A
+
+.subckt sky130_fd_pr__pfet_01v8_J6MW2V D S a_n15_n226# w_n109_n262#
+X0 S a_n15_n226# D w_n109_n262# sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_Z5AF82 D S a_n15_n76# VSUBS
+X0 S a_n15_n76# D VSUBS sky130_fd_pr__nfet_01v8 ad=0.145 pd=1.58 as=0.145 ps=1.58 w=0.5 l=0.15
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_TR7T5Z D S a_n15_n76# VSUBS
+X0 S a_n15_n76# D VSUBS sky130_fd_pr__nfet_01v8 ad=0.145 pd=1.58 as=0.145 ps=1.58 w=0.5 l=0.15
+.ends
+
+.subckt nor2 VSS A B VDD Y
+XXMP1 VDD XMP2/D A VDD sky130_fd_pr__pfet_01v8_J6MW2V
+XXMP2 XMP2/D Y B VDD sky130_fd_pr__pfet_01v8_J6MW2V
+XXMN1 VSS Y A VSS sky130_fd_pr__nfet_01v8_Z5AF82
+XXMN2 Y VSS B VSS sky130_fd_pr__nfet_01v8_TR7T5Z
+.ends
+

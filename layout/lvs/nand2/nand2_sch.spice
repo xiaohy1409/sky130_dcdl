@@ -1,0 +1,17 @@
+** sch_path: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/xschem/nand2.sch
+.subckt nand2 A B Y VDD VSS
+*.iopin VDD
+*.opin Y
+*.iopin VSS
+*.ipin A
+*.ipin B
+XMP1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=8.0 nf=8 ad=1.16 as=1.45 pd=10.32 ps=12.9 nrd=0.03625 nrs=0.03625 sa=0 sb=0 sd=0
++ mult=1
+XMP2 Y B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=8.0 nf=8 ad=1.16 as=1.45 pd=10.32 ps=12.9 nrd=0.03625 nrs=0.03625 sa=0 sb=0 sd=0
++ mult=1
+XMN1 Y A net1 VSS sky130_fd_pr__nfet_01v8 L=0.15 W=8.0 nf=8 ad=1.16 as=1.45 pd=10.32 ps=12.9 nrd=0.03625 nrs=0.03625 sa=0 sb=0
++ sd=0 mult=1
+XMN2 net1 B VSS VSS sky130_fd_pr__nfet_01v8 L=0.15 W=8.0 nf=8 ad=1.16 as=1.45 pd=10.32 ps=12.9 nrd=0.03625 nrs=0.03625 sa=0 sb=0
++ sd=0 mult=1
+.ends
+.end

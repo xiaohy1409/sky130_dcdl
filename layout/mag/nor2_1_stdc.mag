@@ -1,0 +1,10 @@
+magic
+tech sky130A
+timestamp 1796921676
+<< checkpaint >>
+rect -1985 -1990 2123 2262
+use sky130_fd_sc_hd__nor2_1  x1 $PDKPATH/libs.ref/sky130_fd_sc_hd/mag
+timestamp 1787844598
+transform 1 0 0 0 1 0
+box -19 -24 157 296
+<< end >>

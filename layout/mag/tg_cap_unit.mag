@@ -1,0 +1,80 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797260916
+<< nwell >>
+rect -80 0 300 960
+<< psubdiff >>
+rect -40 -550 -10 -510
+rect 210 -550 240 -510
+<< nsubdiff >>
+rect -40 870 -10 910
+rect 230 870 260 910
+<< psubdiffcont >>
+rect -10 -550 210 -510
+<< nsubdiffcont >>
+rect -10 870 230 910
+<< locali >>
+rect -40 870 -20 910
+rect 240 870 260 910
+rect 90 630 180 670
+rect 140 510 180 630
+rect -30 120 80 160
+rect -30 -50 10 120
+rect 140 110 250 150
+rect -30 -210 10 -90
+rect 210 -210 250 110
+rect -30 -250 80 -210
+rect 150 -250 250 -210
+rect -40 -550 -20 -510
+rect 220 -550 240 -510
+<< viali >>
+rect -20 870 -10 910
+rect -10 870 230 910
+rect 230 870 240 910
+rect -30 -90 10 -50
+rect -20 -550 -10 -510
+rect -10 -550 210 -510
+rect 210 -550 220 -510
+<< metal1 >>
+rect -40 910 260 930
+rect -40 870 -20 910
+rect 240 870 260 910
+rect -40 850 260 870
+rect 50 770 80 850
+rect 140 770 170 850
+rect 70 620 150 670
+rect 68 10 155 71
+rect -50 -50 30 -40
+rect -50 -90 -30 -50
+rect 10 -90 30 -50
+rect -50 -100 30 -90
+rect 67 -172 158 -125
+rect -70 -510 270 -500
+rect -70 -550 -20 -510
+rect 220 -550 270 -510
+rect -70 -560 270 -550
+use sky130_fd_pr__nfet_01v8_ZTDTB4  sky130_fd_pr__nfet_01v8_ZTDTB4_0
+timestamp 1797182332
+transform 1 0 111 0 1 -288
+box -73 -172 73 172
+use sky130_fd_pr__pfet_01v8_BQQ5DJ  sky130_fd_pr__pfet_01v8_BQQ5DJ_0
+timestamp 1797182332
+transform 1 0 111 0 1 280
+box -109 -274 109 308
+use sky130_fd_pr__pfet_01v8_ZPZLZ9  sky130_fd_pr__pfet_01v8_ZPZLZ9_0
+timestamp 1797182332
+transform 1 0 111 0 1 716
+box -109 -106 109 140
+<< labels >>
+flabel metal1 -50 -550 -10 -510 0 FreeSans 160 0 0 0 VSS
+port 1 nsew
+flabel viali -30 -90 10 -50 0 FreeSans 160 0 0 0 MID
+port 2 nsew
+flabel metal1 -30 870 10 910 0 FreeSans 240 0 0 0 VDD
+port 3 nsew
+flabel metal1 91 19 134 64 0 FreeSans 80 0 0 0 EN_B
+port 4 nsew
+flabel metal1 89 -170 134 -131 0 FreeSans 80 0 0 0 EN
+port 5 nsew
+<< end >>

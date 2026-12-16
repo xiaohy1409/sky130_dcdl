@@ -1,0 +1,81 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797256819
+<< nwell >>
+rect -40 170 360 860
+<< psubdiff >>
+rect 11 -650 41 -610
+rect 271 -650 301 -610
+<< nsubdiff >>
+rect 10 780 40 820
+rect 290 780 320 820
+<< psubdiffcont >>
+rect 41 -650 271 -610
+<< nsubdiffcont >>
+rect 40 780 290 820
+<< poly >>
+rect 100 40 130 270
+rect 20 20 130 40
+rect 196 20 226 270
+rect 20 -20 40 20
+rect 80 -10 226 20
+rect 80 -20 130 -10
+rect 20 -40 130 -20
+rect 100 -320 130 -40
+rect 196 -320 226 -10
+<< polycont >>
+rect 40 -20 80 20
+<< locali >>
+rect 10 780 30 820
+rect 300 780 320 820
+rect 20 20 100 40
+rect 20 -20 40 20
+rect 80 -20 100 20
+rect 20 -40 100 -20
+rect 143 -340 183 330
+rect 11 -650 31 -610
+rect 281 -650 301 -610
+<< viali >>
+rect 30 780 40 820
+rect 40 780 290 820
+rect 290 780 300 820
+rect 40 -20 80 20
+rect 31 -650 41 -610
+rect 41 -650 271 -610
+rect 271 -650 281 -610
+<< metal1 >>
+rect 0 820 330 830
+rect 0 780 30 820
+rect 300 780 330 820
+rect 0 770 330 780
+rect 50 650 80 770
+rect 244 640 274 770
+rect 20 20 100 30
+rect 20 -20 40 20
+rect 80 -20 100 20
+rect 20 -30 100 -20
+rect 52 -600 82 -480
+rect 243 -600 273 -480
+rect 1 -610 311 -600
+rect 1 -650 31 -610
+rect 281 -650 311 -610
+rect 1 -660 311 -650
+use sky130_fd_pr__nfet_01v8_XZ3QUM  sky130_fd_pr__nfet_01v8_XZ3QUM_0
+timestamp 1797255691
+transform 1 0 163 0 1 -405
+box -125 -155 125 155
+use sky130_fd_pr__pfet_01v8_FDP83B  sky130_fd_pr__pfet_01v8_FDP83B_0
+timestamp 1797255691
+transform 1 0 163 0 1 470
+box -161 -300 161 300
+<< labels >>
+flabel metal1 30 -20 70 20 0 FreeSans 160 0 0 0 A
+port 1 nsew
+flabel locali 150 130 180 160 0 FreeSans 160 0 0 0 Y
+port 2 nsew
+flabel metal1 10 -650 40 -620 0 FreeSans 160 0 0 0 VSS
+port 3 nsew
+flabel metal1 20 780 50 810 0 FreeSans 160 0 0 0 VDD
+port 4 nsew
+<< end >>

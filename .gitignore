@@ -3,7 +3,7 @@ __pycache__/
 *.py[cod]
 .venv/
 
-# EDA / SPICE temporary & backup files
+# EDA / SPICE / Magic temporary & backup files
 *.bak
 .~*
 *.log
@@ -11,6 +11,10 @@ __pycache__/
 *.sch.bak
 *.sym.bak
 *.raw.bak
+*.ext
+*.sim
+*.nodes
+*.res.ext
 
 # OS / Editor
 .DS_Store

@@ -1,0 +1,66 @@
+
+Circuit 1 cell sky130_fd_pr__pfet_01v8 and Circuit 2 cell sky130_fd_pr__pfet_01v8 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__pfet_01v8 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__pfet_01v8 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__pfet_01v8         |Circuit 2: sky130_fd_pr__pfet_01v8         
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__pfet_01v8 and sky130_fd_pr__pfet_01v8 are equivalent.
+
+Circuit 1 cell sky130_fd_pr__nfet_01v8 and Circuit 2 cell sky130_fd_pr__nfet_01v8 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__nfet_01v8         |Circuit 2: sky130_fd_pr__nfet_01v8         
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__nfet_01v8 and sky130_fd_pr__nfet_01v8 are equivalent.
+Flattening unmatched subcell inv_4_2 in circuit cap_bank_8x (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_FDP83B in circuit cap_bank_8x (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_XZ3QUM in circuit cap_bank_8x (0)(2 instances)
+Flattening unmatched subcell tg_cap_unit in circuit cap_bank_8x (0)(8 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_BQQ5DJ in circuit cap_bank_8x (0)(8 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_ZTDTB4 in circuit cap_bank_8x (0)(8 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_ZPZLZ9 in circuit cap_bank_8x (0)(8 instances)
+
+Class cap_bank_8x (0):  Merged 4 parallel devices.
+Subcircuit summary:
+Circuit 1: cap_bank_8x                     |Circuit 2: cap_bank_8x                     
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (20->18)           |sky130_fd_pr__pfet_01v8 (18)               
+sky130_fd_pr__nfet_01v8 (12->10)           |sky130_fd_pr__nfet_01v8 (10)               
+Number of devices: 28                      |Number of devices: 28                      
+Number of nets: 15                         |Number of nets: 15                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 8 symmetries.
+
+Subcircuit pins:
+Circuit 1: cap_bank_8x                     |Circuit 2: cap_bank_8x                     
+-------------------------------------------|-------------------------------------------
+MID                                        |MID                                        
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+EN_B                                       |EN_B                                       
+EN_A                                       |EN_A                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_bank_8x and cap_bank_8x are equivalent.
+
+Final result: Circuits match uniquely.
+.

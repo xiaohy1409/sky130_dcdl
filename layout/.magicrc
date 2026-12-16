@@ -1,0 +1,42 @@
+# Portable .magicrc for SKY130A DCDL Layout (works on host, VirtualBox VM, IIC-OSIC-TOOLS)
+# Guard prevents double-sourcing when both ~/.magicrc and ./layout/.magicrc exist
+if {![info exists ::SKY130_MAGICRC_LOADED]} {
+    set ::SKY130_MAGICRC_LOADED 1
+    # Prefer local mos.24bit.dstyle (soft solid-gray grid when using -d X11)
+    set _rc_dir [file dirname [file normalize [info script]]]
+    path sys "${_rc_dir} [path sys]"
+    set _pdk_candidates [list]
+    if {[info exists env(PDK_ROOT)] && $env(PDK_ROOT) ne ""} {
+        lappend _pdk_candidates "$env(PDK_ROOT)/sky130A/libs.tech/magic/sky130A.magicrc"
+    }
+    lappend _pdk_candidates \
+        "/usr/local/share/pdk/sky130A/libs.tech/magic/sky130A.magicrc" \
+        "/usr/share/pdk/sky130A/libs.tech/magic/sky130A.magicrc" \
+        "/foss/pdks/sky130A/libs.tech/magic/sky130A.magicrc" \
+        "$env(HOME)/.volare/sky130A/libs.tech/magic/sky130A.magicrc"
+    foreach _c [lsort -decreasing [glob -nocomplain "$env(HOME)/.ciel/ciel/sky130/versions/*/sky130A/libs.tech/magic/sky130A.magicrc"]] {
+        lappend _pdk_candidates $_c
+    }
+
+    set _found 0
+    foreach _rc $_pdk_candidates {
+        if {[file exists $_rc]} {
+            source $_rc
+            set _found 1
+            break
+        }
+    }
+    if {!$_found} {
+        puts stderr "WARNING: Could not auto-detect sky130A.magicrc! Please set PDK_ROOT."
+    }
+
+    # Clean working grid (0.05 um = 50 nm) and full DRC enabled
+    snap user
+    grid 0.05um
+    drc style drc(full)
+}
+
+# Always add ./mag to Magic cell search path when launched from layout/
+if {[file isdirectory "./mag"]} {
+    addpath ./mag
+}

@@ -1,0 +1,101 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1796964233
+<< nwell >>
+rect 780 850 1160 1490
+<< psubdiff >>
+rect 810 -20 840 30
+rect 1090 -20 1120 30
+<< nsubdiff >>
+rect 820 1400 850 1440
+rect 1090 1400 1120 1440
+<< psubdiffcont >>
+rect 840 -20 1090 30
+<< nsubdiffcont >>
+rect 850 1400 1090 1440
+<< poly >>
+rect 910 610 940 940
+rect 840 590 940 610
+rect 840 550 860 590
+rect 900 550 940 590
+rect 840 540 940 550
+rect 910 170 940 540
+rect 998 610 1028 940
+rect 998 600 1098 610
+rect 998 560 1038 600
+rect 1078 560 1098 600
+rect 998 540 1098 560
+rect 998 170 1028 540
+<< polycont >>
+rect 860 550 900 590
+rect 1038 560 1078 600
+<< locali >>
+rect 800 1400 840 1440
+rect 1100 1400 1140 1440
+rect 840 550 860 590
+rect 900 550 920 590
+rect 1018 560 1038 600
+rect 1078 560 1098 600
+rect 820 -20 830 30
+rect 1100 -20 1110 30
+<< viali >>
+rect 840 1400 850 1440
+rect 850 1400 1090 1440
+rect 1090 1400 1100 1440
+rect 860 550 900 590
+rect 1038 560 1078 600
+rect 830 -20 840 30
+rect 840 -20 1090 30
+rect 1090 -20 1100 30
+<< metal1 >>
+rect 800 1440 1140 1460
+rect 800 1400 840 1440
+rect 1100 1400 1140 1440
+rect 800 1380 1140 1400
+rect 870 1290 900 1380
+rect 1040 850 1070 950
+rect 950 820 1070 850
+rect 840 590 920 600
+rect 840 550 860 590
+rect 900 550 920 590
+rect 840 540 920 550
+rect 953 160 983 820
+rect 1018 600 1098 610
+rect 1018 560 1038 600
+rect 1078 560 1098 600
+rect 1018 550 1098 560
+rect 865 50 895 110
+rect 1043 50 1073 110
+rect 810 30 1120 50
+rect 810 -20 830 30
+rect 1100 -20 1120 30
+rect 810 -30 1120 -20
+use sky130_fd_pr__nfet_01v8_Z5AF82  XMN1
+timestamp 1796925509
+transform 1 0 925 0 1 146
+box -73 -76 73 76
+use sky130_fd_pr__nfet_01v8_TR7T5Z  XMN2
+timestamp 1796925509
+transform 1 0 1013 0 1 146
+box -73 -76 73 76
+use sky130_fd_pr__pfet_01v8_J6MW2V  XMP1
+timestamp 1796925509
+transform 1 0 925 0 1 1112
+box -109 -262 109 262
+use sky130_fd_pr__pfet_01v8_J6MW2V  XMP2
+timestamp 1796925509
+transform 1 0 1013 0 1 1112
+box -109 -262 109 262
+<< labels >>
+rlabel metal1 810 1410 850 1450 0 VDD
+port 4 nsew
+rlabel metal1 953 789 983 821 0 Y
+port 5 nsew
+rlabel metal1 820 -30 860 10 0 VSS
+port 1 nsew
+rlabel metal1 850 540 890 580 0 A
+port 2 nsew
+rlabel metal1 1048 570 1088 610 0 B
+port 3 nsew
+<< end >>

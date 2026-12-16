@@ -1,0 +1,5 @@
+# Delegate to parent layout/.magicrc so launching Magic directly from layout/mag/ works identically
+if {[file exists "../.magicrc"]} {
+    source "../.magicrc"
+}
+addpath .

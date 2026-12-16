@@ -1,0 +1,111 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797261049
+<< nwell >>
+rect -340 560 10 840
+rect 2760 560 3090 840
+<< psubdiff >>
+rect 0 10 50 50
+rect 2700 10 2760 50
+<< nsubdiff >>
+rect 0 1430 40 1480
+rect 340 1430 400 1470
+rect 680 1430 720 1470
+rect 1020 1430 1080 1470
+rect 1360 1430 1400 1470
+rect 1700 1430 1760 1470
+rect 2040 1430 2080 1470
+rect 2380 1430 2440 1470
+rect 2700 1430 2760 1480
+<< locali >>
+rect 0 1430 40 1480
+rect 2700 1430 2760 1480
+<< viali >>
+rect -158 750 -118 790
+rect 2872 780 2912 820
+<< metal1 >>
+rect -300 1410 40 1490
+rect 340 1410 380 1490
+rect 680 1410 720 1490
+rect 1020 1410 1060 1490
+rect 1360 1410 1400 1490
+rect 1700 1410 1740 1490
+rect 2040 1410 2080 1490
+rect 2380 1410 2420 1490
+rect 2720 1410 3060 1490
+rect 2850 820 2930 830
+rect 2850 810 2872 820
+rect -170 790 -100 800
+rect -170 750 -158 790
+rect -118 750 -100 790
+rect -170 740 -100 750
+rect 2680 780 2872 810
+rect 2912 780 2930 820
+rect -260 430 -220 650
+rect -150 620 -120 740
+rect 2680 620 2710 780
+rect 2850 770 2930 780
+rect -150 590 1250 620
+rect 1510 590 2710 620
+rect 30 500 110 520
+rect 30 470 2480 500
+rect 30 460 110 470
+rect 2770 430 2800 660
+rect -260 400 1230 430
+rect 1510 400 2800 430
+rect -300 0 -240 60
+use inv_4_2  inv_4_2_0
+timestamp 1797256819
+transform 1 0 -301 0 1 660
+box -40 -660 360 860
+use inv_4_2  inv_4_2_1
+timestamp 1797256819
+transform 1 0 2729 0 1 660
+box -40 -660 360 860
+use tg_cap_unit  tg_cap_unit_0
+timestamp 1797260916
+transform 1 0 80 0 1 560
+box -80 -560 300 960
+use tg_cap_unit  tg_cap_unit_1
+timestamp 1797260916
+transform 1 0 420 0 1 560
+box -80 -560 300 960
+use tg_cap_unit  tg_cap_unit_2
+timestamp 1797260916
+transform 1 0 1100 0 1 560
+box -80 -560 300 960
+use tg_cap_unit  tg_cap_unit_3
+timestamp 1797260916
+transform 1 0 760 0 1 560
+box -80 -560 300 960
+use tg_cap_unit  tg_cap_unit_4
+timestamp 1797260916
+transform 1 0 1440 0 1 560
+box -80 -560 300 960
+use tg_cap_unit  tg_cap_unit_5
+timestamp 1797260916
+transform 1 0 1780 0 1 560
+box -80 -560 300 960
+use tg_cap_unit  tg_cap_unit_6
+timestamp 1797260916
+transform 1 0 2120 0 1 560
+box -80 -560 300 960
+use tg_cap_unit  tg_cap_unit_7
+timestamp 1797260916
+transform 1 0 2460 0 1 560
+box -80 -560 300 960
+<< labels >>
+flabel metal1 -290 1430 -230 1470 0 FreeSans 320 0 0 0 VDD
+port 1 nsew
+flabel space -270 10 -210 50 0 FreeSans 320 0 0 0 VSS
+port 2 nsew
+flabel metal1 -260 640 -230 650 0 FreeSans 320 0 0 0 EN_A
+port 3 nsew
+flabel metal1 2770 640 2800 660 0 FreeSans 320 0 0 0 EN_B
+port 5 nsew
+flabel metal1 -290 10 -260 40 0 FreeSans 320 0 0 0 VSS
+port 2 nsew
+flabel metal1 40 470 90 510 0 FreeSans 320 0 0 0 MID
+port 6 nsew
+<< end >>
