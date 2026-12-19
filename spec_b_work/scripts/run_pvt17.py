@@ -5,10 +5,10 @@ import concurrent.futures
 from pathlib import Path
 import numpy as np
 
-WORK = Path("/home/xiaohi/Projects/sky130_dcdl/spec_b_work")
+WORK = Path(__file__).resolve().parents[1]
 BASE_SPICE = WORK / "spice" / "tb_dcdl_7bit_specB.spice"
 OUT_DIR = WORK / "results" / "pvt_17"
-TMP_DIR = WORK / "spice" / "archive_exploration" / "pvt17_r7_tmp"
+TMP_DIR = Path("/tmp/dcdl_pvt17_tmp")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 TMP_DIR.mkdir(parents=True, exist_ok=True)
 

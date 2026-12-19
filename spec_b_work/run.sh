@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# SKY130 7-bit DCDL (Spec B) — Quick Command Runner
+# SKY130 7-bit DCDL (Spec B) — Pre-Layout Simulation Runner
 # Usage: ./run.sh <command> [args]
 # ==============================================================================
 set -euo pipefail
@@ -22,12 +22,11 @@ usage() {
 Usage: ./run.sh <command> [args]
 
 Commands:
-  pvt             Run 5 standard PVT corners (TT, SS, FF, SF, FS - 128 codes/corner)
-  cross           Run 4 cross-PVT corners (completes full 9-corner table)
+  pvt             Run all 17 PVT corners (128 codes/corner) and rebuild summary/plots
   jitter          Run BSIM4 .noise PSD + 500-cycle TRNOISE + Energy
   mc              Run 600-sample PVT+MC mismatch (tt_mm, ss_mm, ff_mm - 200/corner)
-  analyze [path]  Auto-align & analyze .dat file(s) (default: results/pvt_128)
-  all             Run full sign-off suite (pvt + cross + jitter + mc)
+  analyze [path]  Auto-align & analyze .dat file(s) (default: results/pvt_17)
+  all             Run full Pre-Layout suite (pvt + jitter + mc)
   help            Show this help message
 EOF
 }
@@ -37,10 +36,8 @@ shift || true
 
 case "$cmd" in
     pvt)
-        "$PY" scripts/run_schematic_pvt.py "$@"
-        ;;
-    cross)
-        "$PY" scripts/run_cross_corners.py "$@"
+        "$PY" scripts/run_pvt17.py "$@"
+        "$PY" scripts/build_pvt17_report.py
         ;;
     jitter)
         "$PY" scripts/run_jitter_energy.py "$@"
@@ -50,14 +47,14 @@ case "$cmd" in
         ;;
     analyze)
         if [[ $# -eq 0 ]]; then
-            "$PY" scripts/analyze_128codes.py results/pvt_128
+            "$PY" scripts/analyze_128codes.py results/pvt_17
         else
             "$PY" scripts/analyze_128codes.py "$@"
         fi
         ;;
     all)
-        "$PY" scripts/run_schematic_pvt.py
-        "$PY" scripts/run_cross_corners.py
+        "$PY" scripts/run_pvt17.py
+        "$PY" scripts/build_pvt17_report.py
         "$PY" scripts/run_jitter_energy.py
         "$PY" scripts/run_monte_carlo.py
         ;;

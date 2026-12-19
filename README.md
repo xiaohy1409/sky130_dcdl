@@ -92,7 +92,7 @@ cd sky130_dcdl
 ./scripts/export_gds.sh                  # Xuất GDSII & kiểm tra ngược (round-trip)
 
 # 3. Chạy mô phỏng Pre-Layout & Post-Layout PEX
-./scripts/simulate.sh pvt                # 5 góc PVT chuẩn (128 mã/góc)
+./scripts/simulate.sh pvt                # 17 góc PVT (128 mã/góc)
 ./scripts/simulate_pex.sh pvt4           # Post-Layout 4 góc PVT (minresist 1000)
 
 # 4. Kiểm tra & đẩy lên GitHub

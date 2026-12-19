@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Build Fast-to-Slow 17-Corner PVT Sign-Off Tables & Publication Plots
-for the frozen SKY130 7-bit DCDL (Spec B, r6_n110: TG 1.10/2.25u, CAP 0.42u).
+for the SKY130 7-bit DCDL (Spec B: TG 1.15/2.10u, CAP 0.42u).
 """
 import shutil
 from pathlib import Path
@@ -10,8 +10,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-SRC_DIR = Path("/home/xiaohi/Projects/sky130_dcdl/spec_b_work/results/pvt_17")
-OUT_DIR = Path("/home/xiaohi/Projects/sky130_dcdl/spec_b_work/results/pvt_17")
+SRC_DIR = Path(__file__).resolve().parents[1] / "results" / "pvt_17"
+OUT_DIR = SRC_DIR
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 CORNER_META = [

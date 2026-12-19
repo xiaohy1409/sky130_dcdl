@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 # Chay bo mo phong Pre-Layout (Spec B) thong qua spec_b_work/run.sh.
 # Cach dung:
-#   ./scripts/simulate.sh pvt      -> 5 goc PVT chuan (128 ma/goc)
-#   ./scripts/simulate.sh cross    -> 4 goc cheo PVT
+#   ./scripts/simulate.sh pvt      -> 17 goc PVT (128 ma/goc) + xuat bao cao/bieu do
 #   ./scripts/simulate.sh mc       -> 600 mau PVT + Monte Carlo
 #   ./scripts/simulate.sh jitter   -> BSIM4 .noise + TRNOISE 500 chu ky
-#   ./scripts/simulate.sh analyze  -> Phan tich file .dat
+#   ./scripts/simulate.sh analyze  -> Phan tich file .dat (mac dinh: results/pvt_17)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,12 +14,11 @@ if [ $# -eq 0 ] || [ "$1" = "help" ] || [ "$1" = "-h" ] || [ "$1" = "--help" ]; 
     echo "Cach dung: $0 <lenh> [tham_so...]"
     echo ""
     echo "Cac lenh:"
-    echo "  pvt       Chay 5 goc PVT chuan (TT, SS, FF, SF, FS - 128 ma/goc)"
-    echo "  cross     Chay 4 goc cheo PVT"
+    echo "  pvt       Chay du 17 goc PVT (128 ma/goc) va cap nhat bieu do/bang tong hop"
     echo "  jitter    Chay BSIM4 .noise PSD + 500 chu ky TRNOISE + Nang luong"
     echo "  mc        Chay 600 mau PVT + Monte Carlo Mismatch (tt/ss/ff_mm)"
-    echo "  analyze   Phan tich du lieu .dat (mac dinh: spec_b_work/results/pvt_128)"
-    echo "  all       Chay tron bo Pre-Layout"
+    echo "  analyze   Phan tich du lieu .dat (mac dinh: spec_b_work/results/pvt_17)"
+    echo "  all       Chay tron bo Pre-Layout (pvt + jitter + mc)"
     exit 0
 fi
 
