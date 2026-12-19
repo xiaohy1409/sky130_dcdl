@@ -1,0 +1,8 @@
+** sch_path: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/xschem/nor2_1_stdc.sch
+**.subckt nor2_1_stdc A B Y
+*.ipin A
+*.ipin B
+*.opin Y
+x1 A B VGND VNB VPB VPWR Y sky130_fd_sc_hd__nor2_1
+**.ends
+.end

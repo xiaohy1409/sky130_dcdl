@@ -1,0 +1,3 @@
+# Portable xschemrc at spec_b_work/ root (delegates to xschem/xschemrc)
+set _specb_dir [file normalize [file dirname [info script]]]
+source "${_specb_dir}/xschem/xschemrc"

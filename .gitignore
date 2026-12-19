@@ -1,23 +1,60 @@
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-
-# EDA / SPICE / Magic temporary & backup files
-*.bak
-.~*
+# ===================================
+# Ngspice generated files
+# ===================================
+*.raw
+*.raw.gz
 *.log
-*.spice.bak
-*.sch.bak
-*.sym.bak
-*.raw.bak
+*.vcd
+*.out
+
+# Keep official Netgen LVS & GDSII verification reports
+!layout/lvs/*/lvs_report.out
+!layout/gds/gds_export.log
+!layout/gds/gds_roundtrip_verify.log
+!layout/gds/klayout_drc_dcdl_7bit_specB.log
+
+# ===================================
+# Magic / KLayout / LVS temporary files
+# ===================================
 *.ext
 *.sim
 *.nodes
 *.res.ext
+*.spice.bak
+*.lyrdb
+layout/.tcl-lsp/
+layout/lvs/*/*.tcl
+layout/lvs/*/*_layout.spice
+layout/lvs/*/*_sch.spice
 
-# OS / Editor
-.DS_Store
-Thumbs.db
-*.swp
+# ===================================
+# Local archive / scratch folders (NOT pushed to GitHub)
+# ===================================
+archive_local/
+0.9
+spec_b_work/spice/0.9
+exp_asym_tg_local/
+system_eval_local/
+spec_b_work/ban_lam/
+spec_b_work/report_nhom_specsA/
+.~*
+
+# ===================================
+# Xschem temporary files
+# ===================================
 *~
+*.swp
+*.swo
+untitled*.spice
+
+# ===================================
+# Python temporary files
+# ===================================
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# ===================================
+# Archives / large bundles
+# ===================================
+*.zip

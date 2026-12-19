@@ -1,0 +1,14 @@
+=== MULTI-CORNER PVT COMPARISON SUMMARY (SORTED: FASTEST -> NOMINAL -> SLOWEST) ===
+Corner   Temp    VDD  Range(ps)  LSB(ps)   MaxStep    |DNL|    |INL|   Mono   SpecB  File
+------------------------------------------------------------------------------------------------------------
+FF       -40C  1.98V     55.041   0.4334    0.4910   0.1329   0.3332    YES    PASS  dcdl_7bit_128codes_ff.dat
+SF       -40C  1.98V     62.664   0.4934    0.5450   0.1346   0.2725    YES    PASS  dcdl_7bit_128codes_sf_m40c_1p98v.dat
+FF       125C  1.98V     62.857   0.4949    0.5450   0.1433   0.7322    YES    FAIL  dcdl_7bit_128codes_ff_125c_1p98v.dat
+FS        27C  1.80V     73.217   0.5765    0.6470   0.1223   0.3068    YES    PASS  dcdl_7bit_128codes_fs.dat
+TT        27C  1.80V     73.800   0.5811    0.6410   0.1031   0.2571    YES    PASS  dcdl_7bit_128codes_tt.dat
+SF        27C  1.80V     73.862   0.5816    0.6340   0.0973   0.2909    YES    PASS  dcdl_7bit_128codes_sf.dat
+FS       125C  1.62V     87.415   0.6883    0.7790   0.1318   0.4199    YES    PASS  dcdl_7bit_128codes_fs_125c_1p62v.dat
+SS       -40C  1.62V     96.308   0.7583    0.8210   0.0826   0.2003    YES    PASS  dcdl_7bit_128codes_ss_m40c_1p62v.dat
+SS       125C  1.62V    103.370   0.8139    0.9130   0.1217   0.4520    YES    PASS  dcdl_7bit_128codes_ss.dat
+------------------------------------------------------------------------------------------------------------
+OVERALL: 8/9 PASS | Range=[55.04, 103.37] ps | Worst MaxStep=0.913 ps | Worst |DNL|=0.1433 LSB | Worst |INL|=0.7322 LSB

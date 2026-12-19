@@ -1,0 +1,475 @@
+========================================
+GDSII ROUND-TRIP VERIFICATION
+GDS: /home/xiaohi/Projects/sky130_dcdl/layout/gds/dcdl_7bit_specB.gds
+SCH: /home/xiaohi/Projects/sky130_dcdl/spec_b_work/spice/dcdl_7bit_specB.spice
+DATE: 2026-12-19T22:49:55+07:00
+========================================
+
+--- [1/3] MAGIC GDS READ + FULL DRC + EXTRACT ---
+
+Magic 8.3 revision 684 - Compiled on Thứ Sáu, 02 Tháng 10 năm 2026 18:50:45 +07.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "verify_gds.tcl" from command line.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 3.0
+Library name: dcdl_7bit_specB
+Reading "sky130_fd_pr__pfet_01v8_WZKLH6".
+Reading "sky130_fd_pr__nfet_01v8_X2P9AM".
+Reading "inv_buf".
+Reading "sky130_fd_pr__pfet_01v8_ZPZLZ9".
+Reading "sky130_fd_pr__pfet_01v8_BQQ5DJ".
+Reading "sky130_fd_pr__nfet_01v8_ZTDTB4".
+Reading "tg_cap_unit".
+CIF file read warning: CIF style sky130(): units rescaled by factor of 5 / 1
+Reading "sky130_fd_pr__pfet_01v8_FDP83B".
+Reading "sky130_fd_pr__nfet_01v8_XZ3QUM".
+Reading "inv_4_2".
+Reading "cap_bank_8x".
+Reading "sky130_fd_pr__pfet_01v8_WRHPG5".
+Reading "sky130_fd_pr__pfet_01v8_9T9T9G".
+Reading "sky130_fd_pr__nfet_01v8_8TRQAU".
+Reading "sky130_fd_pr__nfet_01v8_5QYYWZ".
+Reading "cap_bank_8x_lsb".
+Reading "sky130_fd_pr__pfet_01v8_CE8R7J".
+Reading "sky130_fd_pr__nfet_01v8_JXQQTU".
+Reading "inv_drv".
+Reading "sky130_fd_pr__pfet_01v8_CDV3DV".
+Reading "sky130_fd_pr__nfet_01v8_WD37K9".
+Reading "inv_1x".
+Reading "buf_2x".
+Reading "sky130_fd_pr__pfet_01v8_J6MW2V".
+Reading "sky130_fd_pr__nfet_01v8_TR7T5Z".
+Reading "sky130_fd_pr__nfet_01v8_Z5AF82".
+Reading "nor2".
+Reading "sky130_fd_pr__pfet_01v8_N42BE9".
+Reading "sky130_fd_pr__nfet_01v8_3EF4XW".
+Reading "nand2".
+Reading "decoder_4to15".
+Reading "dcdl_7bit_specB".
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:  94.350 x 80.300  (-10.350, -37.850), ( 84.000,  42.450)  7576.304  
+lambda:   9435.00 x 8030.00  (-1035.00, -3785.00), ( 8400.00,  4245.00)  75763048.00
+internal:  18870 x 16060   ( -2070, -7570 ), ( 16800,  8490 )  303052200 
+=== GDS BBOX (internal units): -2070 -7570 16800 8490 ===
+=== GDS BBOX (um): -10.350 -37.850 84.000 42.450 ===
+=== GDS W x H (um): 94.350 x 80.300 ===
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+=== FULL DRC ERRORS (GDS round-trip): 0 ===
+Extracting sky130_fd_pr__nfet_01v8_ZTDTB4 into sky130_fd_pr__nfet_01v8_ZTDTB4.ext:
+Processing sky130_fd_pr__nfet_01v8_ZTDTB4
+Extracting sky130_fd_pr__pfet_01v8_BQQ5DJ into sky130_fd_pr__pfet_01v8_BQQ5DJ.ext:
+Processing sky130_fd_pr__pfet_01v8_BQQ5DJ
+Extracting sky130_fd_pr__pfet_01v8_ZPZLZ9 into sky130_fd_pr__pfet_01v8_ZPZLZ9.ext:
+Processing sky130_fd_pr__pfet_01v8_ZPZLZ9
+Extracting tg_cap_unit into tg_cap_unit.ext:
+Processing tg_cap_unit
+Extracting sky130_fd_pr__nfet_01v8_XZ3QUM into sky130_fd_pr__nfet_01v8_XZ3QUM.ext:
+Processing sky130_fd_pr__nfet_01v8_XZ3QUM
+Extracting sky130_fd_pr__pfet_01v8_FDP83B into sky130_fd_pr__pfet_01v8_FDP83B.ext:
+Processing sky130_fd_pr__pfet_01v8_FDP83B
+Extracting inv_4_2 into inv_4_2.ext:
+Processing inv_4_2
+Extracting cap_bank_8x into cap_bank_8x.ext:
+Processing cap_bank_8x
+Extracting sky130_fd_pr__nfet_01v8_X2P9AM into sky130_fd_pr__nfet_01v8_X2P9AM.ext:
+Processing sky130_fd_pr__nfet_01v8_X2P9AM
+Extracting sky130_fd_pr__pfet_01v8_WZKLH6 into sky130_fd_pr__pfet_01v8_WZKLH6.ext:
+Processing sky130_fd_pr__pfet_01v8_WZKLH6
+Extracting inv_buf into inv_buf.ext:
+Processing inv_buf
+Extracting sky130_fd_pr__pfet_01v8_WRHPG5 into sky130_fd_pr__pfet_01v8_WRHPG5.ext:
+Processing sky130_fd_pr__pfet_01v8_WRHPG5
+Extracting sky130_fd_pr__nfet_01v8_5QYYWZ into sky130_fd_pr__nfet_01v8_5QYYWZ.ext:
+Processing sky130_fd_pr__nfet_01v8_5QYYWZ
+Extracting sky130_fd_pr__pfet_01v8_9T9T9G into sky130_fd_pr__pfet_01v8_9T9T9G.ext:
+Processing sky130_fd_pr__pfet_01v8_9T9T9G
+Extracting sky130_fd_pr__nfet_01v8_8TRQAU into sky130_fd_pr__nfet_01v8_8TRQAU.ext:
+Processing sky130_fd_pr__nfet_01v8_8TRQAU
+Extracting cap_bank_8x_lsb into cap_bank_8x_lsb.ext:
+Processing cap_bank_8x_lsb
+Extracting sky130_fd_pr__nfet_01v8_JXQQTU into sky130_fd_pr__nfet_01v8_JXQQTU.ext:
+Processing sky130_fd_pr__nfet_01v8_JXQQTU
+Extracting sky130_fd_pr__pfet_01v8_CE8R7J into sky130_fd_pr__pfet_01v8_CE8R7J.ext:
+Processing sky130_fd_pr__pfet_01v8_CE8R7J
+Extracting inv_drv into inv_drv.ext:
+Processing inv_drv
+Extracting sky130_fd_pr__nfet_01v8_WD37K9 into sky130_fd_pr__nfet_01v8_WD37K9.ext:
+Processing sky130_fd_pr__nfet_01v8_WD37K9
+Extracting sky130_fd_pr__pfet_01v8_CDV3DV into sky130_fd_pr__pfet_01v8_CDV3DV.ext:
+Processing sky130_fd_pr__pfet_01v8_CDV3DV
+Extracting inv_1x into inv_1x.ext:
+Processing inv_1x
+Extracting buf_2x into buf_2x.ext:
+Processing buf_2x
+Extracting sky130_fd_pr__nfet_01v8_3EF4XW into sky130_fd_pr__nfet_01v8_3EF4XW.ext:
+Processing sky130_fd_pr__nfet_01v8_3EF4XW
+Extracting sky130_fd_pr__pfet_01v8_N42BE9 into sky130_fd_pr__pfet_01v8_N42BE9.ext:
+Processing sky130_fd_pr__pfet_01v8_N42BE9
+Extracting nand2 into nand2.ext:
+Processing nand2
+Extracting sky130_fd_pr__nfet_01v8_Z5AF82 into sky130_fd_pr__nfet_01v8_Z5AF82.ext:
+Processing sky130_fd_pr__nfet_01v8_Z5AF82
+Extracting sky130_fd_pr__nfet_01v8_TR7T5Z into sky130_fd_pr__nfet_01v8_TR7T5Z.ext:
+Processing sky130_fd_pr__nfet_01v8_TR7T5Z
+Extracting sky130_fd_pr__pfet_01v8_J6MW2V into sky130_fd_pr__pfet_01v8_J6MW2V.ext:
+Processing sky130_fd_pr__pfet_01v8_J6MW2V
+Extracting nor2 into nor2.ext:
+Processing nor2
+Extracting decoder_4to15 into decoder_4to15.ext:
+Processing decoder_4to15
+Extracting dcdl_7bit_specB into dcdl_7bit_specB.ext:
+Processing dcdl_7bit_specB
+exttospice finished.
+
+--- [2/3] EXTRACTED TOP-LEVEL SUBCKT PINS ---
+876:.subckt dcdl_7bit_specB OUT A0 A1 A2 A6 A5 A4 A3 VDD VSS IN
+
+--- [3/3] NETGEN LVS (GDS vs SCHEMATIC) ---
+Netgen 1.5.324 compiled on Thứ Sáu, 02 Tháng 10 năm 2026 19:36:34 +07
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Reading netlist file dcdl_7bit_specB_from_gds.spice for dcdl_7bit_specB_from_gds.spice dcdl_7bit_specB
+Call to undefined subcircuit sky130_fd_pr__pfet_01v8
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__nfet_01v8
+Creating placeholder cell definition.
+Reading netlist file dcdl_7bit_specB_sch.spice for dcdl_7bit_specB_sch.spice dcdl_7bit_specB
+Call to undefined subcircuit sky130_fd_pr__pfet_01v8
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__nfet_01v8
+Creating placeholder cell definition.
+Call to undefined subcircuit decoder_4to15
+Creating placeholder cell definition.
+Call to undefined subcircuit inv_1x
+Creating placeholder cell definition.
+Call to undefined subcircuit cap_bank_8x
+Creating placeholder cell definition.
+Call to undefined subcircuit cap_bank_8x_lsb
+Creating placeholder cell definition.
+Call to undefined subcircuit nor2
+Creating placeholder cell definition.
+Call to undefined subcircuit nand2
+Creating placeholder cell definition.
+
+Reading setup file /home/xiaohi/.ciel/ciel/sky130/versions/1689ac3f2dc763876eaf967227c7dfe831b031ae/sky130A/libs.tech/netgen/sky130A_setup.tcl
+
+Model sky130_fd_pr__nfet_01v8 pin 1 == 3
+No property mult found for device sky130_fd_pr__nfet_01v8
+No property sa found for device sky130_fd_pr__nfet_01v8
+No property sb found for device sky130_fd_pr__nfet_01v8
+No property sd found for device sky130_fd_pr__nfet_01v8
+No property nf found for device sky130_fd_pr__nfet_01v8
+No property nrd found for device sky130_fd_pr__nfet_01v8
+No property nrs found for device sky130_fd_pr__nfet_01v8
+No property area found for device sky130_fd_pr__nfet_01v8
+No property perim found for device sky130_fd_pr__nfet_01v8
+No property topography found for device sky130_fd_pr__nfet_01v8
+Model sky130_fd_pr__nfet_01v8 pin 1 == 3
+No property area found for device sky130_fd_pr__nfet_01v8
+No property perim found for device sky130_fd_pr__nfet_01v8
+No property topography found for device sky130_fd_pr__nfet_01v8
+Model sky130_fd_pr__pfet_01v8 pin 1 == 3
+No property mult found for device sky130_fd_pr__pfet_01v8
+No property sa found for device sky130_fd_pr__pfet_01v8
+No property sb found for device sky130_fd_pr__pfet_01v8
+No property sd found for device sky130_fd_pr__pfet_01v8
+No property nf found for device sky130_fd_pr__pfet_01v8
+No property nrd found for device sky130_fd_pr__pfet_01v8
+No property nrs found for device sky130_fd_pr__pfet_01v8
+No property area found for device sky130_fd_pr__pfet_01v8
+No property perim found for device sky130_fd_pr__pfet_01v8
+No property topography found for device sky130_fd_pr__pfet_01v8
+Model sky130_fd_pr__pfet_01v8 pin 1 == 3
+No property area found for device sky130_fd_pr__pfet_01v8
+No property perim found for device sky130_fd_pr__pfet_01v8
+No property topography found for device sky130_fd_pr__pfet_01v8
+Comparison output logged to file lvs_from_gds.out
+Logging to file "lvs_from_gds.out" enabled
+Circuit sky130_fd_pr__pfet_01v8 contains no devices.
+Circuit sky130_fd_pr__nfet_01v8 contains no devices.
+
+Contents of circuit 1:  Circuit: 'inv_1x'
+Circuit inv_1x contains 16 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:   8
+  Class: sky130_fd_pr__nfet_01v8 instances:   8
+Circuit contains 4 nets.
+Contents of circuit 2:  Circuit: 'inv_1x'
+Circuit inv_1x contains 2 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:   1
+  Class: sky130_fd_pr__nfet_01v8 instances:   1
+Circuit contains 4 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'inv_1x'
+Circuit inv_1x contains 2 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:   1
+  Class: sky130_fd_pr__nfet_01v8 instances:   1
+Circuit contains 4 nets.
+Contents of circuit 2:  Circuit: 'inv_1x'
+Circuit inv_1x contains 2 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:   1
+  Class: sky130_fd_pr__nfet_01v8 instances:   1
+Circuit contains 4 nets.
+
+Circuit 1 contains 2 devices, Circuit 2 contains 2 devices.
+Circuit 1 contains 4 nets,    Circuit 2 contains 4 nets.
+
+
+Contents of circuit 1:  Circuit: 'nor2'
+Circuit nor2 contains 4 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:   2
+  Class: sky130_fd_pr__nfet_01v8 instances:   2
+Circuit contains 6 nets.
+Contents of circuit 2:  Circuit: 'nor2'
+Circuit nor2 contains 4 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:   2
+  Class: sky130_fd_pr__nfet_01v8 instances:   2
+Circuit contains 6 nets.
+
+Circuit 1 contains 4 devices, Circuit 2 contains 4 devices.
+Circuit 1 contains 6 nets,    Circuit 2 contains 6 nets.
+
+
+Contents of circuit 1:  Circuit: 'nand2'
+Circuit nand2 contains 16 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:   8
+  Class: sky130_fd_pr__nfet_01v8 instances:   8
+Circuit contains 6 nets.
+Contents of circuit 2:  Circuit: 'nand2'
+Circuit nand2 contains 4 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:   2
+  Class: sky130_fd_pr__nfet_01v8 instances:   2
+Circuit contains 6 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'nand2'
+Circuit nand2 contains 4 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:   2
+  Class: sky130_fd_pr__nfet_01v8 instances:   2
+Circuit contains 6 nets.
+Contents of circuit 2:  Circuit: 'nand2'
+Circuit nand2 contains 4 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:   2
+  Class: sky130_fd_pr__nfet_01v8 instances:   2
+Circuit contains 6 nets.
+
+Circuit 1 contains 4 devices, Circuit 2 contains 4 devices.
+Circuit 1 contains 6 nets,    Circuit 2 contains 6 nets.
+
+
+Contents of circuit 1:  Circuit: 'cap_bank_8x'
+Circuit cap_bank_8x contains 32 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:  20
+  Class: sky130_fd_pr__nfet_01v8 instances:  12
+Circuit contains 15 nets.
+Contents of circuit 2:  Circuit: 'cap_bank_8x'
+Circuit cap_bank_8x contains 28 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:  18
+  Class: sky130_fd_pr__nfet_01v8 instances:  10
+Circuit contains 15 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'cap_bank_8x'
+Circuit cap_bank_8x contains 28 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:  18
+  Class: sky130_fd_pr__nfet_01v8 instances:  10
+Circuit contains 15 nets.
+Contents of circuit 2:  Circuit: 'cap_bank_8x'
+Circuit cap_bank_8x contains 28 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:  18
+  Class: sky130_fd_pr__nfet_01v8 instances:  10
+Circuit contains 15 nets.
+
+Circuit 1 contains 28 devices, Circuit 2 contains 28 devices.
+Circuit 1 contains 15 nets,    Circuit 2 contains 15 nets.
+
+
+Contents of circuit 1:  Circuit: 'decoder_4to15'
+Circuit decoder_4to15 contains 600 device instances.
+  Class: nor2                  instances:   2
+  Class: sky130_fd_pr__pfet_01v8 instances: 286
+  Class: nand2                 instances:   6
+  Class: sky130_fd_pr__nfet_01v8 instances: 286
+  Class: inv_1x                instances:  20
+Circuit contains 86 nets.
+Contents of circuit 2:  Circuit: 'decoder_4to15'
+Circuit decoder_4to15 contains 66 device instances.
+  Class: nor2                  instances:   5
+  Class: nand2                 instances:  17
+  Class: inv_1x                instances:  44
+Circuit contains 72 nets.
+
+Flattened mismatched instances and attempting compare again.
+
+Contents of circuit 1:  Circuit: 'decoder_4to15'
+Circuit decoder_4to15 contains 644 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances: 322
+  Class: sky130_fd_pr__nfet_01v8 instances: 322
+Circuit contains 94 nets.
+Contents of circuit 2:  Circuit: 'decoder_4to15'
+Circuit decoder_4to15 contains 176 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:  88
+  Class: sky130_fd_pr__nfet_01v8 instances:  88
+Circuit contains 94 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'decoder_4to15'
+Circuit decoder_4to15 contains 176 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:  88
+  Class: sky130_fd_pr__nfet_01v8 instances:  88
+Circuit contains 94 nets.
+Contents of circuit 2:  Circuit: 'decoder_4to15'
+Circuit decoder_4to15 contains 176 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:  88
+  Class: sky130_fd_pr__nfet_01v8 instances:  88
+Circuit contains 94 nets.
+
+Circuit 1 contains 176 devices, Circuit 2 contains 176 devices.
+Circuit 1 contains 94 nets,    Circuit 2 contains 94 nets.
+
+
+Contents of circuit 1:  Circuit: 'cap_bank_8x_lsb'
+Circuit cap_bank_8x_lsb contains 34 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:  21
+  Class: sky130_fd_pr__nfet_01v8 instances:  13
+Circuit contains 19 nets.
+Contents of circuit 2:  Circuit: 'cap_bank_8x_lsb'
+Circuit cap_bank_8x_lsb contains 32 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:  20
+  Class: sky130_fd_pr__nfet_01v8 instances:  12
+Circuit contains 19 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'cap_bank_8x_lsb'
+Circuit cap_bank_8x_lsb contains 32 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:  20
+  Class: sky130_fd_pr__nfet_01v8 instances:  12
+Circuit contains 19 nets.
+Contents of circuit 2:  Circuit: 'cap_bank_8x_lsb'
+Circuit cap_bank_8x_lsb contains 32 device instances.
+  Class: sky130_fd_pr__pfet_01v8 instances:  20
+  Class: sky130_fd_pr__nfet_01v8 instances:  12
+Circuit contains 19 nets.
+
+Circuit 1 contains 32 devices, Circuit 2 contains 32 devices.
+Circuit 1 contains 19 nets,    Circuit 2 contains 19 nets.
+
+
+Contents of circuit 1:  Circuit: 'dcdl_7bit_specB'
+Circuit dcdl_7bit_specB contains 175 device instances.
+  Class: decoder_4to15         instances:   1
+  Class: cap_bank_8x           instances:  14
+  Class: sky130_fd_pr__pfet_01v8 instances:  76
+  Class: cap_bank_8x_lsb       instances:   2
+  Class: sky130_fd_pr__nfet_01v8 instances:  76
+  Class: inv_1x                instances:   6
+Circuit contains 35 nets.
+Contents of circuit 2:  Circuit: 'dcdl_7bit_specB'
+Circuit dcdl_7bit_specB contains 31 device instances.
+  Class: decoder_4to15         instances:   1
+  Class: cap_bank_8x           instances:  14
+  Class: sky130_fd_pr__pfet_01v8 instances:   4
+  Class: cap_bank_8x_lsb       instances:   2
+  Class: sky130_fd_pr__nfet_01v8 instances:   4
+  Class: inv_1x                instances:   6
+Circuit contains 35 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'dcdl_7bit_specB'
+Circuit dcdl_7bit_specB contains 31 device instances.
+  Class: decoder_4to15         instances:   1
+  Class: cap_bank_8x           instances:  14
+  Class: sky130_fd_pr__pfet_01v8 instances:   4
+  Class: cap_bank_8x_lsb       instances:   2
+  Class: sky130_fd_pr__nfet_01v8 instances:   4
+  Class: inv_1x                instances:   6
+Circuit contains 35 nets.
+Contents of circuit 2:  Circuit: 'dcdl_7bit_specB'
+Circuit dcdl_7bit_specB contains 31 device instances.
+  Class: decoder_4to15         instances:   1
+  Class: cap_bank_8x           instances:  14
+  Class: sky130_fd_pr__pfet_01v8 instances:   4
+  Class: cap_bank_8x_lsb       instances:   2
+  Class: sky130_fd_pr__nfet_01v8 instances:   4
+  Class: inv_1x                instances:   6
+Circuit contains 35 nets.
+
+Circuit 1 contains 31 devices, Circuit 2 contains 31 devices.
+Circuit 1 contains 35 nets,    Circuit 2 contains 35 nets.
+
+
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "lvs_from_gds.out" disabled
+LVS Done.
+
+--- LVS REPORT SUMMARY ---
+Warning: Equate pins:  cell sky130_fd_pr__pfet_01v8 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__pfet_01v8 is a placeholder, treated as a black box.
+Subcircuit pins:
+Cell pin lists are equivalent.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+Subcircuit pins:
+Cell pin lists are equivalent.
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
+Subcircuit pins:
+Cell pin lists are equivalent.
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+Subcircuit pins:
+Cell pin lists are equivalent.
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+Subcircuit pins:
+Cell pin lists are equivalent.
+Number of devices: 28                      |Number of devices: 28                      
+Number of nets: 15                         |Number of nets: 15                         
+Resolving symmetries by pin name.
+Subcircuit pins:
+Cell pin lists are equivalent.
+Number of devices: 176                     |Number of devices: 176                     
+Number of nets: 94                         |Number of nets: 94                         
+Subcircuit pins:
+Cell pin lists are equivalent.
+Number of devices: 32                      |Number of devices: 32                      
+Number of nets: 19                         |Number of nets: 19                         
+Resolving symmetries by pin name.
+Subcircuit pins:
+Cell pin lists are equivalent.
+Number of devices: 31                      |Number of devices: 31                      
+Number of nets: 35                         |Number of nets: 35                         
+Subcircuit pins:
+Cell pin lists are equivalent.
+Final result: Circuits match uniquely.

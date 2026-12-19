@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1797267506
+timestamp 1797663177
 << nwell >>
 rect 2760 1090 3550 1520
 rect -340 560 10 840
@@ -180,63 +180,63 @@ rect 1520 302 3490 342
 rect 3480 300 3490 302
 rect 3550 300 3560 380
 use inv_4_2  inv_4_2_0
-timestamp 1797256819
+timestamp 1797663177
 transform 1 0 -301 0 1 660
 box -40 -660 360 860
 use sky130_fd_pr__nfet_01v8_5QYYWZ  sky130_fd_pr__nfet_01v8_5QYYWZ_0
-timestamp 1797266715
+timestamp 1797663177
 transform 1 0 2934 0 1 227
 box -73 -126 73 126
 use sky130_fd_pr__nfet_01v8_8TRQAU  sky130_fd_pr__nfet_01v8_8TRQAU_0
-timestamp 1797266715
+timestamp 1797663177
 transform 1 0 3269 0 1 206
 box -73 -76 73 76
 use sky130_fd_pr__nfet_01v8_8TRQAU  sky130_fd_pr__nfet_01v8_8TRQAU_1
-timestamp 1797266715
+timestamp 1797663177
 transform 1 0 3475 0 1 208
 box -73 -76 73 76
 use sky130_fd_pr__pfet_01v8_9T9T9G  sky130_fd_pr__pfet_01v8_9T9T9G_0
-timestamp 1797266715
+timestamp 1797663177
 transform 1 0 3269 0 1 932
 box -109 -162 109 162
 use sky130_fd_pr__pfet_01v8_9T9T9G  sky130_fd_pr__pfet_01v8_9T9T9G_1
-timestamp 1797266715
+timestamp 1797663177
 transform 1 0 3475 0 1 931
 box -109 -162 109 162
 use sky130_fd_pr__pfet_01v8_WRHPG5  sky130_fd_pr__pfet_01v8_WRHPG5_0
-timestamp 1797266715
+timestamp 1797663177
 transform 1 0 2934 0 1 1032
 box -109 -262 109 262
 use tg_cap_unit  tg_cap_unit_0
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 80 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_1
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 420 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_2
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 1100 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_3
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 760 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_4
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 1440 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_5
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 1780 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_6
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 2120 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_7
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 2460 0 1 560
 box -80 -560 300 960
 << labels >>

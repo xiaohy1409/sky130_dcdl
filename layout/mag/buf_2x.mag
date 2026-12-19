@@ -1,17 +1,17 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1796974224
+timestamp 1797663177
 << metal1 >>
 rect -430 690 -400 710
 rect -430 660 -340 690
 rect -440 50 -380 130
 use inv_1x  inv_1x_0
-timestamp 1796966201
+timestamp 1797663177
 transform 1 0 -2350 0 1 200
 box 1030 -150 2040 1370
 use inv_1x  inv_1x_1
-timestamp 1796966201
+timestamp 1797663177
 transform 1 0 -1437 0 1 200
 box 1030 -150 2040 1370
 << end >>

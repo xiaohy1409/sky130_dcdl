@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1797261049
+timestamp 1797663177
 << nwell >>
 rect -340 560 10 840
 rect 2760 560 3090 840
@@ -56,43 +56,43 @@ rect -260 400 1230 430
 rect 1510 400 2800 430
 rect -300 0 -240 60
 use inv_4_2  inv_4_2_0
-timestamp 1797256819
+timestamp 1797663177
 transform 1 0 -301 0 1 660
 box -40 -660 360 860
 use inv_4_2  inv_4_2_1
-timestamp 1797256819
+timestamp 1797663177
 transform 1 0 2729 0 1 660
 box -40 -660 360 860
 use tg_cap_unit  tg_cap_unit_0
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 80 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_1
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 420 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_2
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 1100 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_3
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 760 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_4
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 1440 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_5
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 1780 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_6
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 2120 0 1 560
 box -80 -560 300 960
 use tg_cap_unit  tg_cap_unit_7
-timestamp 1797260916
+timestamp 1797663177
 transform 1 0 2460 0 1 560
 box -80 -560 300 960
 << labels >>

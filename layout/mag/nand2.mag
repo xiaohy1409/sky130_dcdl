@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1796966490
+timestamp 1797663177
 << nwell >>
 rect -80 -50 950 680
 << psubdiff >>
@@ -103,19 +103,19 @@ rect 10 -829 60 -769
 rect 800 -829 850 -769
 rect 10 -840 850 -829
 use sky130_fd_pr__nfet_01v8_3EF4XW  XMN1
-timestamp 1796960400
+timestamp 1797663177
 transform 1 0 620 0 1 -457
 box -221 -255 221 255
 use sky130_fd_pr__nfet_01v8_3EF4XW  XMN2
-timestamp 1796960400
+timestamp 1797663177
 transform 1 0 236 0 1 -457
 box -221 -255 221 255
 use sky130_fd_pr__pfet_01v8_N42BE9  XMP1
-timestamp 1796960400
+timestamp 1797663177
 transform 1 0 236 0 1 256
 box -257 -300 257 300
 use sky130_fd_pr__pfet_01v8_N42BE9  XMP2
-timestamp 1796960400
+timestamp 1797663177
 transform 1 0 620 0 1 256
 box -257 -300 257 300
 << labels >>

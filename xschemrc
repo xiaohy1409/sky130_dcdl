@@ -1,3 +1,8 @@
 # Portable xschemrc at repo root (works on host, VirtualBox VM, IIC-OSIC-TOOLS, WSL, etc.)
 set _repo_dir [file normalize [file dirname [info script]]]
-source "${_repo_dir}/xschem/xschemrc"
+if {[file exists "${_repo_dir}/spec_b_work/xschem/xschemrc"]} {
+    source "${_repo_dir}/spec_b_work/xschem/xschemrc"
+}
+if {[file isdirectory "${_repo_dir}/xschem"] && [string first "${_repo_dir}/xschem" $XSCHEM_LIBRARY_PATH] < 0} {
+    append XSCHEM_LIBRARY_PATH ":${_repo_dir}/xschem"
+}

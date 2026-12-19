@@ -1,0 +1,119 @@
+
+Magic 8.3 revision 684 - Compiled on Thứ Sáu, 02 Tháng 10 năm 2026 18:50:45 +07.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+DRC style is now "drc(full)"
+Using technology "sky130A", version 1.0.588-62-g1689ac3
+File <mag/dcdl_7bit_specB.mag> is already locked by pid 79068.  Opening read-only.
+Cell dcdl_7bit_specB read from path mag
+"sky130()" is not one of the CIF output styles Magic knows.
+The current style is "gdsii()".
+The CIF output styles are: gdsii(), gdsii(origfill), drc, density, wafflefill(), wafflefill(tiled).
+File <mag/inv_buf.mag> is already locked by pid 79068.  Opening read-only.
+Cell inv_buf read from path mag
+File <mag/sky130_fd_pr__pfet_01v8_WZKLH6.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__pfet_01v8_WZKLH6 read from path mag
+File <mag/sky130_fd_pr__nfet_01v8_X2P9AM.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__nfet_01v8_X2P9AM read from path mag
+File <mag/cap_bank_8x.mag> is already locked by pid 79068.  Opening read-only.
+Cell cap_bank_8x read from path mag
+File <mag/tg_cap_unit.mag> is already locked by pid 79068.  Opening read-only.
+Cell tg_cap_unit read from path mag
+File <mag/sky130_fd_pr__pfet_01v8_ZPZLZ9.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__pfet_01v8_ZPZLZ9 read from path mag
+File <mag/sky130_fd_pr__pfet_01v8_BQQ5DJ.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__pfet_01v8_BQQ5DJ read from path mag
+File <mag/sky130_fd_pr__nfet_01v8_ZTDTB4.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__nfet_01v8_ZTDTB4 read from path mag
+File <mag/inv_4_2.mag> is already locked by pid 79068.  Opening read-only.
+Cell inv_4_2 read from path mag
+File <mag/sky130_fd_pr__pfet_01v8_FDP83B.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__pfet_01v8_FDP83B read from path mag
+File <mag/sky130_fd_pr__nfet_01v8_XZ3QUM.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__nfet_01v8_XZ3QUM read from path mag
+File <mag/cap_bank_8x_lsb.mag> is already locked by pid 79068.  Opening read-only.
+Cell cap_bank_8x_lsb read from path mag
+File <mag/sky130_fd_pr__pfet_01v8_WRHPG5.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__pfet_01v8_WRHPG5 read from path mag
+File <mag/sky130_fd_pr__pfet_01v8_9T9T9G.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__pfet_01v8_9T9T9G read from path mag
+File <mag/sky130_fd_pr__nfet_01v8_8TRQAU.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__nfet_01v8_8TRQAU read from path mag
+File <mag/sky130_fd_pr__nfet_01v8_5QYYWZ.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__nfet_01v8_5QYYWZ read from path mag
+File <mag/inv_drv.mag> is already locked by pid 79068.  Opening read-only.
+Cell inv_drv read from path mag
+File <mag/sky130_fd_pr__pfet_01v8_CE8R7J.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__pfet_01v8_CE8R7J read from path mag
+File <mag/sky130_fd_pr__nfet_01v8_JXQQTU.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__nfet_01v8_JXQQTU read from path mag
+File <mag/buf_2x.mag> is already locked by pid 79068.  Opening read-only.
+Cell buf_2x read from path mag
+File <mag/inv_1x.mag> is already locked by pid 79068.  Opening read-only.
+Cell inv_1x read from path mag
+File <mag/sky130_fd_pr__pfet_01v8_CDV3DV.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__pfet_01v8_CDV3DV read from path mag
+File <mag/sky130_fd_pr__nfet_01v8_WD37K9.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__nfet_01v8_WD37K9 read from path mag
+File <mag/decoder_4to15.mag> is already locked by pid 79068.  Opening read-only.
+Cell decoder_4to15 read from path mag
+decoder_4to15: 10000 rects
+File <mag/nor2.mag> is already locked by pid 79068.  Opening read-only.
+Cell nor2 read from path mag
+File <mag/sky130_fd_pr__pfet_01v8_J6MW2V.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__pfet_01v8_J6MW2V read from path mag
+File <mag/sky130_fd_pr__nfet_01v8_TR7T5Z.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__nfet_01v8_TR7T5Z read from path mag
+File <mag/sky130_fd_pr__nfet_01v8_Z5AF82.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__nfet_01v8_Z5AF82 read from path mag
+File <mag/nand2.mag> is already locked by pid 79068.  Opening read-only.
+Cell nand2 read from path mag
+File <mag/sky130_fd_pr__pfet_01v8_N42BE9.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__pfet_01v8_N42BE9 read from path mag
+File <mag/sky130_fd_pr__nfet_01v8_3EF4XW.mag> is already locked by pid 79068.  Opening read-only.
+Cell sky130_fd_pr__nfet_01v8_3EF4XW read from path mag
+   Generating output for cell sky130_fd_pr__pfet_01v8_WZKLH6
+   Generating output for cell sky130_fd_pr__nfet_01v8_X2P9AM
+   Generating output for cell inv_buf
+   Generating output for cell sky130_fd_pr__pfet_01v8_ZPZLZ9
+   Generating output for cell sky130_fd_pr__pfet_01v8_BQQ5DJ
+   Generating output for cell sky130_fd_pr__nfet_01v8_ZTDTB4
+   Generating output for cell tg_cap_unit
+   Generating output for cell sky130_fd_pr__pfet_01v8_FDP83B
+   Generating output for cell sky130_fd_pr__nfet_01v8_XZ3QUM
+   Generating output for cell inv_4_2
+   Generating output for cell cap_bank_8x
+   Generating output for cell sky130_fd_pr__pfet_01v8_WRHPG5
+   Generating output for cell sky130_fd_pr__pfet_01v8_9T9T9G
+   Generating output for cell sky130_fd_pr__nfet_01v8_8TRQAU
+   Generating output for cell sky130_fd_pr__nfet_01v8_5QYYWZ
+   Generating output for cell cap_bank_8x_lsb
+   Generating output for cell sky130_fd_pr__pfet_01v8_CE8R7J
+   Generating output for cell sky130_fd_pr__nfet_01v8_JXQQTU
+   Generating output for cell inv_drv
+   Generating output for cell sky130_fd_pr__pfet_01v8_CDV3DV
+   Generating output for cell sky130_fd_pr__nfet_01v8_WD37K9
+   Generating output for cell inv_1x
+   Generating output for cell buf_2x
+   Generating output for cell sky130_fd_pr__pfet_01v8_J6MW2V
+   Generating output for cell sky130_fd_pr__nfet_01v8_TR7T5Z
+   Generating output for cell sky130_fd_pr__nfet_01v8_Z5AF82
+   Generating output for cell nor2
+   Generating output for cell sky130_fd_pr__pfet_01v8_N42BE9
+   Generating output for cell sky130_fd_pr__nfet_01v8_3EF4XW
+   Generating output for cell nand2
+   Generating output for cell decoder_4to15
+   Generating output for cell dcdl_7bit_specB

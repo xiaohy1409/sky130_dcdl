@@ -1,0 +1,267 @@
+
+Circuit 1 cell sky130_fd_pr__pfet_01v8 and Circuit 2 cell sky130_fd_pr__pfet_01v8 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__pfet_01v8 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__pfet_01v8 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__pfet_01v8         |Circuit 2: sky130_fd_pr__pfet_01v8         
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__pfet_01v8 and sky130_fd_pr__pfet_01v8 are equivalent.
+
+Circuit 1 cell sky130_fd_pr__nfet_01v8 and Circuit 2 cell sky130_fd_pr__nfet_01v8 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__nfet_01v8         |Circuit 2: sky130_fd_pr__nfet_01v8         
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__nfet_01v8 and sky130_fd_pr__nfet_01v8 are equivalent.
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_CDV3DV in circuit inv_1x (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_WD37K9 in circuit inv_1x (0)(1 instance)
+
+Class inv_1x (0):  Merged 14 parallel devices.
+Subcircuit summary:
+Circuit 1: inv_1x                          |Circuit 2: inv_1x                          
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (8->1)             |sky130_fd_pr__pfet_01v8 (1)                
+sky130_fd_pr__nfet_01v8 (8->1)             |sky130_fd_pr__nfet_01v8 (1)                
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: inv_1x                          |Circuit 2: inv_1x                          
+-------------------------------------------|-------------------------------------------
+Y                                          |Y                                          
+A                                          |A                                          
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes inv_1x and inv_1x are equivalent.
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_J6MW2V in circuit nor2 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_Z5AF82 in circuit nor2 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_TR7T5Z in circuit nor2 (0)(1 instance)
+
+Subcircuit summary:
+Circuit 1: nor2                            |Circuit 2: nor2                            
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (2)                |sky130_fd_pr__pfet_01v8 (2)                
+sky130_fd_pr__nfet_01v8 (2)                |sky130_fd_pr__nfet_01v8 (2)                
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: nor2                            |Circuit 2: nor2                            
+-------------------------------------------|-------------------------------------------
+VSS                                        |VSS                                        
+B                                          |B                                          
+A                                          |A                                          
+VDD                                        |VDD                                        
+Y                                          |Y                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nor2 and nor2 are equivalent.
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_N42BE9 in circuit nand2 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_3EF4XW in circuit nand2 (0)(2 instances)
+
+Class nand2 (0):  Merged 12 parallel devices.
+Subcircuit summary:
+Circuit 1: nand2                           |Circuit 2: nand2                           
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (8->2)             |sky130_fd_pr__pfet_01v8 (2)                
+sky130_fd_pr__nfet_01v8 (8->2)             |sky130_fd_pr__nfet_01v8 (2)                
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: nand2                           |Circuit 2: nand2                           
+-------------------------------------------|-------------------------------------------
+B                                          |B                                          
+A                                          |A                                          
+Y                                          |Y                                          
+VSS                                        |VSS                                        
+VDD                                        |VDD                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nand2 and nand2 are equivalent.
+Flattening unmatched subcell inv_4_2 in circuit cap_bank_8x (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_FDP83B in circuit cap_bank_8x (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_XZ3QUM in circuit cap_bank_8x (0)(2 instances)
+Flattening unmatched subcell tg_cap_unit in circuit cap_bank_8x (0)(8 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_BQQ5DJ in circuit cap_bank_8x (0)(8 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_ZTDTB4 in circuit cap_bank_8x (0)(8 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_ZPZLZ9 in circuit cap_bank_8x (0)(8 instances)
+
+Class cap_bank_8x (0):  Merged 4 parallel devices.
+Subcircuit summary:
+Circuit 1: cap_bank_8x                     |Circuit 2: cap_bank_8x                     
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (20->18)           |sky130_fd_pr__pfet_01v8 (18)               
+sky130_fd_pr__nfet_01v8 (12->10)           |sky130_fd_pr__nfet_01v8 (10)               
+Number of devices: 28                      |Number of devices: 28                      
+Number of nets: 15                         |Number of nets: 15                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 8 symmetries.
+
+Subcircuit pins:
+Circuit 1: cap_bank_8x                     |Circuit 2: cap_bank_8x                     
+-------------------------------------------|-------------------------------------------
+MID                                        |MID                                        
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+EN_B                                       |EN_B                                       
+EN_A                                       |EN_A                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_bank_8x and cap_bank_8x are equivalent.
+Flattening unmatched subcell buf_2x in circuit decoder_4to15 (0)(8 instances)
+
+Flattening instances of inv_1x in cell decoder_4to15 (0) makes a better match
+Flattening instances of inv_1x in cell decoder_4to15 (1) makes a better match
+Flattening instances of nand2 in cell decoder_4to15 (0) makes a better match
+Flattening instances of nand2 in cell decoder_4to15 (1) makes a better match
+Flattening instances of nor2 in cell decoder_4to15 (0) makes a better match
+Flattening instances of nor2 in cell decoder_4to15 (1) makes a better match
+Making another compare attempt.
+
+Class decoder_4to15 (0):  Merged 468 parallel devices.
+Subcircuit summary:
+Circuit 1: decoder_4to15                   |Circuit 2: decoder_4to15                   
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (322->88)          |sky130_fd_pr__pfet_01v8 (88)               
+sky130_fd_pr__nfet_01v8 (322->88)          |sky130_fd_pr__nfet_01v8 (88)               
+Number of devices: 176                     |Number of devices: 176                     
+Number of nets: 94                         |Number of nets: 94                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: decoder_4to15                   |Circuit 2: decoder_4to15                   
+-------------------------------------------|-------------------------------------------
+B2                                         |B2                                         
+B0                                         |B0                                         
+T2                                         |T2                                         
+T3                                         |T3                                         
+T1                                         |T1                                         
+T14                                        |T14                                        
+T15                                        |T15                                        
+T13                                        |T13                                        
+T6                                         |T6                                         
+T7                                         |T7                                         
+T5                                         |T5                                         
+T10                                        |T10                                        
+T11                                        |T11                                        
+T9                                         |T9                                         
+T4                                         |T4                                         
+T8                                         |T8                                         
+T12                                        |T12                                        
+VSS                                        |VSS                                        
+VDD                                        |VDD                                        
+B3                                         |B3                                         
+B1                                         |B1                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes decoder_4to15 and decoder_4to15 are equivalent.
+Flattening unmatched subcell inv_4_2 in circuit cap_bank_8x_lsb (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_FDP83B in circuit cap_bank_8x_lsb (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_XZ3QUM in circuit cap_bank_8x_lsb (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_9T9T9G in circuit cap_bank_8x_lsb (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_5QYYWZ in circuit cap_bank_8x_lsb (0)(1 instance)
+Flattening unmatched subcell tg_cap_unit in circuit cap_bank_8x_lsb (0)(8 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_BQQ5DJ in circuit cap_bank_8x_lsb (0)(8 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_ZTDTB4 in circuit cap_bank_8x_lsb (0)(8 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_ZPZLZ9 in circuit cap_bank_8x_lsb (0)(8 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_8TRQAU in circuit cap_bank_8x_lsb (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_WRHPG5 in circuit cap_bank_8x_lsb (0)(1 instance)
+
+Class cap_bank_8x_lsb (0):  Merged 2 parallel devices.
+Subcircuit summary:
+Circuit 1: cap_bank_8x_lsb                 |Circuit 2: cap_bank_8x_lsb                 
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (21->20)           |sky130_fd_pr__pfet_01v8 (20)               
+sky130_fd_pr__nfet_01v8 (13->12)           |sky130_fd_pr__nfet_01v8 (12)               
+Number of devices: 32                      |Number of devices: 32                      
+Number of nets: 19                         |Number of nets: 19                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 8 symmetries.
+
+Subcircuit pins:
+Circuit 1: cap_bank_8x_lsb                 |Circuit 2: cap_bank_8x_lsb                 
+-------------------------------------------|-------------------------------------------
+A2                                         |A2                                         
+A0                                         |A0                                         
+A1                                         |A1                                         
+VDD                                        |VDD                                        
+MID                                        |MID                                        
+VSS                                        |VSS                                        
+EN_T                                       |EN_T                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_bank_8x_lsb and cap_bank_8x_lsb are equivalent.
+Flattening unmatched subcell buf_2x in circuit dcdl_7bit_specB (0)(3 instances)
+Flattening unmatched subcell inv_buf in circuit dcdl_7bit_specB (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_WZKLH6 in circuit dcdl_7bit_specB (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_X2P9AM in circuit dcdl_7bit_specB (0)(2 instances)
+Flattening unmatched subcell inv_drv in circuit dcdl_7bit_specB (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_CE8R7J in circuit dcdl_7bit_specB (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_JXQQTU in circuit dcdl_7bit_specB (0)(2 instances)
+
+Class dcdl_7bit_specB (0):  Merged 144 parallel devices.
+Subcircuit summary:
+Circuit 1: dcdl_7bit_specB                 |Circuit 2: dcdl_7bit_specB                 
+-------------------------------------------|-------------------------------------------
+cap_bank_8x (14)                           |cap_bank_8x (14)                           
+inv_1x (6)                                 |inv_1x (6)                                 
+sky130_fd_pr__pfet_01v8 (76->4)            |sky130_fd_pr__pfet_01v8 (4)                
+sky130_fd_pr__nfet_01v8 (76->4)            |sky130_fd_pr__nfet_01v8 (4)                
+decoder_4to15 (1)                          |decoder_4to15 (1)                          
+cap_bank_8x_lsb (2)                        |cap_bank_8x_lsb (2)                        
+Number of devices: 31                      |Number of devices: 31                      
+Number of nets: 35                         |Number of nets: 35                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: dcdl_7bit_specB                 |Circuit 2: dcdl_7bit_specB                 
+-------------------------------------------|-------------------------------------------
+IN                                         |IN                                         
+OUT                                        |OUT                                        
+A6                                         |A6                                         
+A5                                         |A5                                         
+A4                                         |A4                                         
+A3                                         |A3                                         
+A0                                         |A0                                         
+A2                                         |A2                                         
+A1                                         |A1                                         
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes dcdl_7bit_specB and dcdl_7bit_specB are equivalent.
+
+Final result: Circuits match uniquely.
+.
