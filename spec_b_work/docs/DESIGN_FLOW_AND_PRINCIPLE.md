@@ -1,6 +1,6 @@
-# Báo cáo Quy trình Thiết kế, Tối ưu & Nguyên lý Hoạt động DCDL 7-bit (Spec B — SKY130)
+# Quy trình Thiết kế, Tối ưu & Nguyên lý Hoạt động DCDL 7-bit (Spec B — SKY130)
 
-Tài liệu này tóm tắt trọn vẹn **lộ trình từ lúc khảo sát mạch nền 7-bit Binary (`SCI_TG_5bit.sch`) cho đến khi hoàn thiện mạch `dcdl_7bit_specB.sch` đạt chuẩn Spec B**, kèm phần giải thích nguyên lý mạch dễ hiểu để phục vụ viết báo cáo tiến độ và thuyết trình.
+Tài liệu này tóm tắt trọn vẹn **lộ trình từ mạch nền `SCI_TG_5bit.sch` đến mạch hoàn chỉnh `dcdl_7bit_specB`** (Pre-Layout 17 góc PVT, Monte Carlo, Jitter, Full-Custom Layout, trích xuất PEX Post-Layout và xuất GDSII), kèm phần giải thích nguyên lý để tiện đọc lại khi viết báo cáo và thuyết trình.
 
 ---
 
@@ -9,106 +9,96 @@ Tài liệu này tóm tắt trọn vẹn **lộ trình từ lúc khảo sát m�
 | STT | Thông số Spec B | Mục tiêu | Điều kiện đo | Đánh giá kỹ thuật trên SKY130 (130 nm) |
 |---:|---|---|---|---|
 | 1 | Tổng số bit | ≤ 7 bit | Cứng | Bắt buộc dùng **đúng 7 bit** (128 mã, 127 bước). Nếu dùng 6 bit (63 bước) thì $\text{LSB} \ge 64.3/63 = 1.02\text{ ps} > 1.0\text{ ps}$ (vi phạm mục 3). |
-| 2 | Max step (gồm DNL) | ≤ 1.5 ps | Cạnh lên, mọi PVT | Góc nguy hiểm nhất là **SS, 125°C, 1.62 V** (bước trễ giãn ~1.35× so với TT). |
-| 3 | LSB trung bình | ≤ 1.0 ps | Cạnh lên, TT | Bước `~0.64 ps` nhỏ hơn 1/30 trễ cổng inverter 130 nm → phải dùng điều chỉnh điện dung mịn (SCI). |
-| 4 | Max \|DNL\| | ≤ 0.3 LSB | Cạnh lên, mọi PVT | **Nút thắt #1:** Gắt gấp ~3 lần Spec A (`0.8 LSB`). Với `LSB ≈ 0.64 ps`, sai số cho phép chỉ `±0.19 ps`. |
-| 5 | Max \|INL\| | ≤ 0.5 LSB | Mọi PVT | **Nút thắt #1:** Cả dải 127 bước không được võng quá `±0.32 ps`. |
-| 6 | Monotonic | Đạt | PVT + MC 3σ | Mọi bước tăng `code → code+1` bắt buộc dương 100% kể cả khi có sai số sản xuất (mismatch). |
-| 7 | Range worst corner | ≥ 45 ps | FF (−40°C, 1.98 V) & SS (125°C, 1.62 V) | Góc làm Range thu hẹp nhất về vật lý là **FF** (~0.7× TT); vẫn kiểm tra cả hai góc FF và SS. |
-| 8 | Range danh định | ≥ 64.3 ps | TT, 27°C, 1.80 V | Chọn cửa sổ thiết kế đẹp: **$\text{LSB}_{\text{TT}} \approx 0.60–0.70\text{ ps}$** (`Range_TT ≈ 76–88 ps`). |
-| 9 | Jitter DCDL (rms) | ≤ 0.1 ps (100 fs) | Transient noise / `.noise` | **Nút thắt #2:** Rất gắt trên 130 nm → cần ít tầng inverter và transistor đủ rộng để giảm $k_B T/C$. |
-| 10 | Năng lượng / lần chuyển | TBD | Chỉ ghi nhận | **Lợi thế lớn:** Được phép tăng kích thước `W` để mua biên an toàn cho Jitter và MC 3σ. |
+| 2 | Max step (gồm DNL) | ≤ 1.5 ps | Cạnh lên, mọi PVT | Góc nguy hiểm nhất là **SS, 125°C, 1.62 V** (bước trễ giãn mạnh so với TT). |
+| 3 | LSB trung bình | ≤ 1.0 ps | Cạnh lên, TT | Bước `~0.6–0.9 ps` nhỏ hơn nhiều so với trễ 1 cổng inverter 130 nm → phải dùng điều chỉnh điện dung mịn (SCI). |
+| 4 | Max \|DNL\| | ≤ 0.3 LSB | Cạnh lên, mọi PVT | **Nút thắt #1:** Gắt gấp ~3 lần Spec A (`0.8 LSB`). |
+| 5 | Max \|INL\| | ≤ 0.5 LSB | Mọi PVT | **Nút thắt #1:** Cả dải 127 bước không được võng quá `±0.5 LSB`. |
+| 6 | Monotonic | Đạt | PVT + MC 3σ | Mọi bước tăng `code → code+1` bắt buộc dương 100% kể cả khi có mismatch. |
+| 7 | Range worst corner | ≥ 45 ps | FF (−40°C, 1.98 V) & SS (125°C, 1.62 V) | Góc làm Range thu hẹp nhất là **FF (−40°C, 1.98 V)**. |
+| 8 | Range danh định | ≥ 64.3 ps | TT, 27°C, 1.80 V | Nên giữ biên dự phòng để tránh hụt dải sau khi cộng ký sinh. |
+| 9 | Jitter DCDL (rms) | ≤ 0.1 ps (100 fs) | Transient noise / `.noise` | **Nút thắt #2:** Rất gắt trên 130 nm → cần ít tầng inverter, driver đủ mạnh để giữ slew rate cao và giảm $k_B T/C$. |
+| 10 | Năng lượng / lần chuyển | TBD | Chỉ ghi nhận | Có thể tăng kích thước `W` hợp lý để đổi lấy biên an toàn cho Jitter và MC 3σ. |
 
 ---
 
 ## Phần 2 — Chẩn đoán mạch nền `SCI_TG_5bit.sch` (7-bit Binary TG + NMOS MOSCAP)
 
-Mạch gốc của nhóm sử dụng **2 inverter nối tiếp**, nút giữa `MID` gánh 7 nhánh nhị phân `TG + NMOS MOSCAP` với `W = 0.5, 1, 2, 4, 8, 16, 32 µm` (`nf = 1`).
+Mạch gốc dùng **2 inverter nối tiếp**, nút giữa `MID` gánh 7 nhánh nhị phân `TG + NMOS MOSCAP` với `W = 0.5, 1, 2, 4, 8, 16, 32 µm` (`nf = 1`).
 
-- **Điểm làm rất tốt (được kế thừa):**
-  - Ý tưởng **scale đồng bộ cả TG lẫn MOSCAP** theo tỷ lệ `1:1` giúp hằng số thời gian nội bộ $R_{\text{on}} \cdot C_{\text{cap}}$ đồng đều → mạch đạt **100% Monotonic ở TT** và `Max |DNL| = 0.317 LSB` (chỉ lố `0.017 LSB`).
+- **Điểm làm tốt (được kế thừa):** Scale đồng bộ cả TG lẫn MOSCAP theo tỷ lệ `1:1` giúp hằng số thời gian nội bộ $R_{\text{on}} \cdot C_{\text{cap}}$ đồng đều → mạch đơn điệu ở TT và `Max |DNL| = 0.317 LSB`.
 - **3 nguyên nhân khiến mạch gốc không đạt Spec B:**
-  1. **INL = −3.39 LSB (vượt trần `0.5 LSB` gần 7 lần):** Dồn toàn bộ 127× tụ vào **1 nút duy nhất (`MID`)** làm delay tăng từ `83.7 → 218.7 ps` (2.6×). Cạnh xung tại `MID` bị chậm dần mạnh ở các mã cao, làm tầng inverter thứ 2 bị trễ cong lên (bước đầu `0.935 ps`, bước cuối `1.132 ps`, chênh +21%).
-  2. **Rủi ro mất Monotonic ở MC 3σ với 7-bit Binary:** Tại điểm chuyển `63 → 64`, mạch phải tắt 63 ô và bật 64 ô (`127` ô đổi trạng thái). Chỉ cần mismatch ~2% giữa nhánh `A6` và `A0..A5` là bước nhảy tụt ngược (mất đơn điệu), đồng thời 1 transistor `W=32 µm` có tỷ lệ điện dung mép rìa khác tổng 6 transistor nhỏ.
-  3. **Rủi ro Jitter > 100 fs & khó layout:** Driver `4/10.5 µm` kết hợp slew chậm ở mã cao gây jitter lớn; `W = 32 µm` để `nf = 1` không chuẩn layout.
+  1. **INL = −3.39 LSB (vượt trần `0.5 LSB` gần 7 lần):** Dồn toàn bộ 127× tụ vào **1 nút duy nhất (`MID`)** làm delay tăng từ `83.7 → 218.7 ps` (2.6×). Cạnh xung tại `MID` bị chậm dần mạnh ở mã cao khiến tầng sau bị trễ cong lên.
+  2. **Rủi ro mất Monotonic ở MC 3σ với 7-bit Binary:** Tại điểm chuyển `63 → 64`, mạch phải tắt 63 ô và bật 64 ô (`127` ô đổi trạng thái). Chỉ cần mismatch nhỏ giữa nhánh `A6` và `A0..A5` là bước nhảy bị tụt ngược.
+  3. **Rủi ro Jitter > 100 fs & khó layout:** Driver `4/10.5 µm` gây jitter lớn ở mã cao; `W = 32 µm` để `nf = 1` không thuận lợi khi vẽ layout.
 
 ---
 
-## Phần 3 — Quy trình (Flow) thiết kế, suy luận & kiểm chứng từng bước
-
-Toàn bộ quá trình phát triển được thực hiện độc lập trong thư mục `spec_b_work/` theo đúng 5 giai đoạn khép kín:
+## Phần 3 — Quy trình thiết kế, tối ưu & hoàn thiện bản cuối
 
 ```text
 [Mạch nền 7-bit Binary]
         │
-        ▼ (1) Phân tầng + Phát hiện tự triệt tiêu INL (PMOS MOSCAP)
-[2-Stage Distributed PMOS MOSCAP — INL giảm 3.39 → 0.288 LSB]
+        ▼ (1) Phân tầng 2-Stage + phát hiện bù INL bằng PMOS MOSCAP
+[2-Stage Balanced PMOS MOSCAP — INL giảm 3.39 → 0.288 LSB]
         │
-        ▼ (2) Kiểm tra Jitter & Impedance Scaling (1× → 2×)
-[Scale 2× (Inv 16/40 & 12/30) — Jitter giảm 108 → 73.6 fs rms]
+        ▼ (2) Impedance Scaling & tăng kích thước driver/buffer
+[Giảm nhiễu kT/C & tăng slew rate — kéo Jitter xuống dưới 100 fs]
         │
-        ▼ (3) Nội suy tỷ lệ W_tg / W_cap qua 5 góc PVT
-[Chốt GOLDEN: W_tg=1.00, W_cap=0.96 — PASS 100% TT/SS/FF/FS]
+        ▼ (3) Segmented 4T+3B cân bằng 2 tầng + kiểm chứng Monte Carlo
+[16 khối cap_bank_8x — 600/600 mẫu MC đơn điệu 100%]
         │
-        ▼ (4) Segmented 4T+3B cân bằng 4+4 / 2+2 / 1+1 + MC 3σ
-[16 khối cap_bank_8x — DNL 3σ = 0.18–0.21 LSB, 100% Monotonic]
+        ▼ (4) Dựng Schematic 2 cấp + decoder_4to15 + xử lý Clock Feedthrough
+[Tăng lực lái inv_1x (8/16 µm), nand2 (8/8 µm), thêm 3 cặp buf_2x cho A0..A2]
         │
-        ▼ (5) Dựng Schematic Xschem 2 cấp + Decoder 4-to-15 + Fix Clock Feedthrough
-[dcdl_7bit_specB.sch — PASS 100% 128 mã TT + 128 sóng GAW]
+        ▼ (5) Tinh chỉnh Asymmetric-TG + chuẩn hóa nf chẵn cho Layout
+[TG 1.15/2.10 µm, CAP 0.42 µm, Inv 20/50 & 18/45 — 17/17 PVT PASS]
+        │
+        ▼ (6) Full-Custom Layout → DRC/LVS/Antenna → PEX Post-Layout → GDSII
+[94.35 × 80.30 µm · Magic/KLayout DRC=0 · LVS PASS · GDSII Round-Trip PASS]
 ```
 
-### Giai đoạn 1 — Khảo sát phân tầng & Phát hiện đột phá tự triệt tiêu INL
-- **Vòng 1 (Thử 2 tầng × 64 ô vs 4 tầng × 32 ô, `W_cap = 0.8–1.0 µm, L = 0.25 µm`):**
-  - Chuyển sang unit cell giống hệt nhau lập tức kéo **Max |DNL| giảm một nửa** xuống `0.150–0.193 LSB` (PASS).
-  - Tuy nhiên `Range ≈ 160–183 ps` (gấp đôi mục tiêu) nên `INL` vẫn `1.0–1.9 LSB`.
-- **Vòng 2 (Giảm unit cell về `W_cap = 0.5 µm, L = 0.15 µm`):**
-  - `Range` rơi trúng điểm ngọt `89.1 ps` (`Avg LSB = 0.702 ps`).
-  - **Phát hiện đột phá:** Trên cùng mạch đó, cạnh lên (`MID` đi xuống) có `INL = 0.947 LSB`, nhưng cạnh xuống (**`MID` đi lên**) lại có **`INL chỉ 0.096 LSB`** (tốt hơn **10 lần**!).
-  - *Giải thích vật lý:* Đặc tuyến $C(V_G)$ của NMOS MOSCAP khi nút `MID` đi lên tự bù ngược lại độ cong slew-rate của tầng đệm phía sau.
-- **Vòng 3 (Đưa hiệu ứng tự bù INL sang đúng cạnh lên):**
-  - Đổi sang **PMOS MOSCAP (`D=S=B=VDD`) đặt trên nút `MID` đi xuống** (đối xứng vật lý hoàn hảo với NMOS MOSCAP trên nút đi lên), giữ nguyên **chỉ 2 tầng = 4 inverter tổng cộng** (ít tầng nhất → tối ưu nhất cho Jitter!).
-  - Kết quả TT ngay lập tức: `Range = 80.29 ps`, `LSB = 0.632 ps`, **`Max |INL| = 0.288 LSB` (PASS ≤ 0.5 LSB!)**.
+### Bước 1 — Phân tầng 2-Stage & tự bù INL bằng PMOS MOSCAP
+- Chuyển từ dồn 127 ô trên 1 nút sang chia đôi thành **2 tầng đối xứng (`MID0` và `MID1`)** với các ô tụ đơn vị giống hệt nhau → **Max |DNL| giảm mạnh** và độ trễ cạnh bớt võng.
+- **Phát hiện quan trọng:** Trên NMOS MOSCAP, cạnh xuống (`MID` đi lên) có độ tuyến tính tốt hơn cạnh lên tới ~10 lần nhờ đặc tuyến $C(V_G)$ tự bù ngược lại độ cong slew-rate của tầng đệm sau.
+- Đổi sang **PMOS MOSCAP (`D = S = B = VDD`) đặt trên nút `MID` đi xuống** để chuyển hiệu ứng tự bù INL đó sang đúng **cạnh lên** theo yêu cầu Spec B, trong khi vẫn giữ **chỉ 2 tầng = 4 inverter tổng cộng** (tối ưu nhất cho Jitter). Kết quả ban đầu ở TT đã hạ **`Max |INL|` từ `3.39` xuống `0.288 LSB`**.
 
-### Giai đoạn 2 — Đo Jitter & Áp dụng quy luật Impedance Scaling (`1× → 2×`)
-- **Phương pháp đo:** Dùng phân tích `.noise` BSIM4 của SKY130 tại điểm chuyển mạch cho từng tầng để lấy điện áp nhiễu tích phân $v_{n,\text{rms}}$, chia cho độ dốc cạnh (`Slew Rate`) từ `.tran`, rồi cộng bình phương các tầng: $\sigma_{t,\text{tot}} = \sqrt{\sum (v_{n,i}/SR_i)^2}$.
-- **Kết quả & quyết định sizing:**
-  - Bản **`scale 1×`** (`Inv_drv = 8/20`, `Inv_buf = 6/15`, `W_tg = W_cap = 0.50 µm`): Jitter tại mã 127 = **`108.0 fs rms` → FAIL (> 100 fs)**.
-  - Áp dụng **Impedance Scaling `2×`** (`Inv_drv = 16/40`, `Inv_buf = 12/30`, `W_tg = W_cap = 1.00 µm`): tích $R \cdot C$ không đổi (giữ nguyên LSB/Range/INL), nhưng tụ $C$ tăng `2×` làm điện áp nhiễu $v_{n,\text{rms}} \propto \sqrt{k_B T / C}$ giảm đúng $\sqrt{2}\times$ (`0.933 → 0.673 mV`) → **Jitter mã 127 giảm còn `73.6 fs rms` (PASS, dư biên 26%!)**, đồng thời diện tích $W \cdot L$ gấp đôi giúp giảm mismatch MC 3σ đi $\sqrt{2}\times$.
-  - *Kết luận quan trọng:* Không thể thu nhỏ `W_cap` về `0.42 µm` (min SKY130) vì sẽ làm cả Jitter (`~115–120 fs`) lẫn MC 3σ DNL trượt Spec B.
+### Bước 2 — Impedance Scaling để giảm Jitter
+- Đo phổ nhiễu bằng `.noise` BSIM4 và kiểm chứng bằng mô phỏng nhiễu miền thời gian `TRNOISE`.
+- Với bản nhỏ ban đầu, Jitter mã 127 vượt `100 fs` do tụ tải nhỏ và độ dốc cạnh (`Slew Rate`) chưa đủ nhanh. Áp dụng nguyên lý **$v_{n,\text{rms}} \propto \sqrt{k_B T / C}$** và tăng đồng bộ lực lái của tầng `Inv_drv` / `Inv_buf` để giảm điện áp nhiễu tích phân đồng thời tăng độ dốc cạnh, giữ mismatch thấp theo định luật Pelgrom ($\sigma \propto 1/\sqrt{WL}$).
 
-### Giai đoạn 3 — Tinh chỉnh tỷ lệ `W_tg / W_cap` để PASS toàn bộ PVT
-- Khi chạy đa góc PVT (`TT, SS, FF, FS`) ở `W_tg = 1.00, W_cap = 1.00`: góc `FF (−40°C, 1.98 V)` có `INL = −0.497 LSB` (sát biên `0.50`) do cạnh xuống tại `MID` ở góc `FF` quá nhanh (`30 ps`), điện trở $R_{\text{on}}$ của TG tạo hiệu ứng **RC shielding** làm nhỏ bước ở mã thấp.
-- Thử nghiệm nút vặn **`W_tg / W_cap`**:
-  - `1.60 / 1.00`: `FF` nhảy sang `+0.445 LSB` (quá tay làm `SS` lên `+0.90 LSB`).
-  - `1.15 / 0.90`: `FF = +0.239 LSB`, `SS = +0.629 LSB`.
-  - `1.05 / 0.95`: `FF = 0.310 LSB`, `SS = 0.518 LSB`.
-  - **Chốt GOLDEN (`W_tg = 1.00 µm, W_cap = 0.96 µm`)**: **PASS 100% cả 4 góc PVT!**
+### Bước 3 — Segmented `4T + 3B` cân bằng 2 tầng & Monte Carlo
+- Thay vì 7-bit Binary (tráo `63 → 64` đổi `127` ô) hay Full Thermometer (`128` dây điều khiển), mạch dùng **`4T + 3B`**:
+  - 4 bit MSB (`A6..A3`) → qua `decoder_4to15` thành 15 dây Thermometer `T1..T15` (mỗi dây bật `8` ô `1x`).
+  - 3 bit LSB (`A2..A0`) → bật trực tiếp `4, 2, 1` ô `1x` (+ `1` ô dummy khóa `VSS` = đủ `128` ô).
+  - Điểm chuyển lớn nhất chỉ còn **`7 → 8` (`15` ô đổi trạng thái)** thay vì `127` ô.
+- **Chia cân bằng 2 tầng:** Nếu dồn cả 8 ô `T1` lên `MID0` còn `A2..A0` lên `MID1`, bước nhảy chéo tầng `7 → 8` bị vọt DNL. Khi chia đều mỗi nhóm lên `MID0 / MID1` (`T_k = 4+4`, `A2 = 2+2`, `A1 = 1+1`, `A0 = 0+1`), tại mọi điểm chuyển lớn mỗi tầng chỉ đổi nhẹ → đạt **`600/600` mẫu PVT + MC (`ff/tt/ss_mm`) đơn điệu 100%**.
 
-| Corner PVT | Range (ps) | Avg LSB (ps) | Max step (ps) | Max \|INL\| (LSB) | Monotonic | Kết quả |
-|---|---:|---:|---:|---:|---|---|
-| **TT (27°C, 1.80 V)** | **79.92** (≥ 64.3) | **0.629** (≤ 1.0) | **0.636** (≤ 1.5) | **0.255** (≤ 0.5) | YES | **PASS** |
-| **SS (125°C, 1.62 V)** | **111.39** (≥ 45.0) | 0.877 | **0.887** (≤ 1.5) | **0.464** (≤ 0.5) | YES | **PASS** |
-| **FF (−40°C, 1.98 V)** | **59.66** (≥ 45.0) | 0.470 | **0.475** (≤ 1.5) | **0.410** (≤ 0.5) | YES | **PASS** |
-| **FS (27°C, 1.80 V)** | **79.13** (≥ 45.0) | 0.623 | **0.630** (≤ 1.5) | **0.282** (≤ 0.5) | YES | **PASS** |
+### Bước 4 — Dựng Schematic 2 cấp + `decoder_4to15` & xử lý Clock Feedthrough
+- Tổ chức gọn trong `spec_b_work/xschem/`:
+  - **Cấp 1:** `cap_bank_8x.sch` (`4+4` ô) và `cap_bank_8x_lsb.sch` (`4+2+1+1` ô), có inverter nội `inv_4_2` tạo tín hiệu đảo tại chỗ.
+  - **Cấp 2 (Top-level):** `dcdl_7bit_specB.sch` gồm 4 inverter chính (`Inv_drv0/1`, `Inv_buf0/1`), 16 khối `cap_bank_8x*`, `decoder_4to15` và 3 bộ đệm `buf_2x` cho `A0..A2` (tổng **11 chân**: `IN, OUT, VDD, VSS, A0..A6`).
+- Khi ghép `decoder_4to15`, lực lái nhỏ làm tụ $C_{gd}$ của 8 TG kéo tụt áp dây `T_k` khi `MID` chuyển cạnh nhanh (*clock feedthrough*). Tăng lực lái `inv_1x` lên **`8/16 µm`**, `nand2` lên **`8/8 µm`** và thêm 3 cặp buffer đồng bộ cho `A0..A2` đã giải quyết dứt điểm hiện tượng này.
 
-### Giai đoạn 4 — Chuyển sang Segmented `4T + 3B` cân bằng & Kiểm chứng Monte Carlo 3σ
-- Thay vì 128 dây điều khiển (Full Thermometer) hay 7-bit Binary (tráo `63 → 64` dễ mất Monotonic), ta dùng **Segmented `4T + 3B`**:
-  - 4 bit MSB (`A6..A3`) → qua `decoder_4to15` thành 15 tín hiệu Thermometer `T1..T15` (mỗi tín hiệu bật 8 ô `1x`).
-  - 3 bit LSB (`A2..A0`) → bật trực tiếp `4, 2, 1` ô `1x` (+ `1` ô dummy khóa OFF = đủ `128` ô).
-  - Điểm chuyển lớn nhất chỉ còn **`7 → 8` (15 ô đổi trạng thái)** thay vì `63 → 64` (127 ô), giảm sai số mismatch gần **3 lần**.
-- **Lỗi thực tế bắt được khi chạy MC 3σ (`SKY130 tt_mm`):**
-  - Lần đầu đặt toàn bộ 8 ô `T1` lên `MID0` còn `A2..A0` ở `MID1` → bước `7 → 8` nhảy chéo tầng bị vọt `DNL = +0.73 LSB` (FAIL).
-  - **Cách sửa:** Chia cân bằng **một nửa lên `MID0`, một nửa lên `MID1`** cho tất cả các nhóm (`T_k = 4+4`, `A2 = 2+2`, `A1 = 1+1`, `A0 = 0+1`). Nhờ đó tại mọi điểm carry lớn, tổng số ô đổi trên 1 tầng bằng `0`, tầng kia tăng đúng `+1` → MC 3σ đạt **`DNL 3σ = 0.18–0.21 LSB ≤ 0.30 LSB`**, **100% Monotonic**!
+### Bước 5 — Tinh chỉnh TG bất đối xứng & chuẩn hóa `nf` chẵn (bản cuối Pre-Layout)
+- Khi quét đủ **17 góc PVT** (gồm cả 5 góc chuẩn và 12 góc biên chéo ở `−40°C / 125°C`, `1.62 V / 1.98 V`), việc cân chỉnh độc lập nhánh PMOS và NMOS của công tắc TG giúp cân tâm INL ở cả áp cao lẫn áp thấp.
+- **Thông số bản cuối:**
+  - `Inv_drv0 / Inv_drv1`: **PMOS `50.0 µm (nf=20)` / NMOS `20.0 µm (nf=20)`** (`L = 0.15 µm`, cùng `nf = 20` chẵn).
+  - `Inv_buf0 / Inv_buf1`: **PMOS `45.0 µm (nf=18)` / NMOS `18.0 µm (nf=18)`** (`L = 0.15 µm`, cùng `nf = 18` chẵn).
+  - Unit-cell (`×128`): **TG bất đối xứng `W_N = 1.15 µm / W_P = 2.10 µm`**, **PMOS MOSCAP `W_cap = 0.42 µm` (`L = 0.15 µm`)** — dùng thống nhất 1 mẫu cell duy nhất, toàn bộ kích thước tròn lưới `5 nm`.
+  - `inv_4_2` (`×36`): `P 4.0 / N 2.0 µm (nf=2)`. `inv_1x` (`×50`): `P 16.0 / N 8.0 µm (nf=8)`.
+- **Kết quả Pre-Layout bản cuối:** **PASS `17/17` góc PVT** (`|INL| ∈ [-0.469, +0.467] LSB`, `Max |DNL| ≤ 0.1154 LSB`, `Avg LSB < 1.00 ps` mọi góc, `Max Step = 1.0810 ps`), **`600/600` MC đơn điệu 100%**, **`TRNOISE Jitter (500 chu kỳ) = 46.38 fs (TT) / 56.82 fs (SS 125°C)`**.
 
-### Giai đoạn 5 — Dựng Schematic Xschem 2 cấp + `decoder_4to15` & Gỡ lỗi Clock Feedthrough
-- Dựng cấu trúc 2 cấp gọn gàng trong `spec_b_work/xschem/`:
-  - **Cấp 1:** `cap_bank_8x.sch` (`4+4` ô) & `cap_bank_8x_lsb.sch` (`4+2+1+1` ô), có inverter nhỏ tạo `ENB` tại chỗ.
-  - **Cấp 2 (Top-level):** `dcdl_7bit_specB.sch` vẽ thẳng 4 inverter chính + 16 khối `cap_bank_8x` + `decoder_4to15` (chỉ còn 11 chân `IN, OUT, VDD, VSS, A0..A6`).
-- **Lỗi thực tế bắt được khi ghép `decoder_4to15`:**
-  - Với `inv_1x` nhỏ (`0.5/1.0 µm`), khi `MID0/MID1` chuyển cạnh nhanh, điện dung $C_{gd}$ của 8 TG kéo tụt áp dây `T_k` (clock feedthrough), làm mất đơn điệu ở `7→8`, `95→96`.
-  - Tăng lực lái `inv_1x (8/16 µm)` + `nand2 (8/8 µm)` và thêm 3 cặp buffer đồng bộ cho `A0..A2` → mạch **PASS 100% cả 128 mã trên TT**:
-    - `Range = 81.64 ps` (`≥ 64.3`), `Avg LSB = 0.643 ps` (`≤ 1.0`), `Max step = 0.749 ps` (`≤ 1.5`), **`Max |DNL| = 0.291 LSB`** (`≤ 0.30`), **`Max |INL| = 0.288 LSB`** (`≤ 0.50`), **`Monotonic = YES`**.
-- **Ghi chú hướng tối ưu tiếp theo (cho giai đoạn sau):** Hiện `Max |DNL| = 0.291 LSB` (tại bước `95→96` do `T5..T7, T9..T11` ra từ `nand2` còn `T12` dùng chung nút `R3`) đang sát biên `0.30 LSB` ở TT. Ở bước hoàn thiện kế tiếp, chỉ cần tách 1 tầng buffer đầu ra đồng nhất cho cả 15 đường `T1..T15` (trong khi logic bên trong decoder giữ nhỏ `0.5/1.0 µm` để tiết kiệm diện tích) là `Max |DNL|` sẽ giảm về `~0.10 LSB` trên toàn bộ PVT.
+### Bước 6 — Full-Custom Layout, Kiểm chứng, PEX Post-Layout & GDSII
+- Vẽ full-custom bằng **Magic 8.3** (`sky130A`, lưới `0.05 µm`), kích thước cuối **`94.350 × 80.300 µm = 7,576.30 µm²`** (`0.00758 mm²`).
+- **Tối ưu layout:**
+  - Đường clock gập chữ U (`IN → Inv_drv0 → MID0 → Inv_buf0 → STG1 → Inv_drv1 → MID1 → Inv_buf1 → OUT`) rút ngắn tối đa dây liên tầng `STG1` và giữ đối xứng Stage 1 / Stage 2.
+  - Vòng nguồn `metal4` khép kín (`VDD` ngoài, `VSS` trong), 2 vòng đồng hồ đối xứng `MID0/MID1` bằng `metal4`, và thanh **`ptap` (`VSS`) Guard Bar** cách ly nhiễu nền giữa khối số (`decoder_4to15`, `3 × buf_2x`) với lõi trễ phía dưới.
+  - Strap cổng `metal2` và via stack đôi trên cả 4 tầng đệm clock lớn (`inv_drv`, `inv_buf`).
+- **Sign-off vật lý:** **Magic `drc(full) = 0`**, **Netgen LVS `Circuits match uniquely`** (`31/31` device, `35/35` net, `11/11` pin), **Antenna `0` lỗi**, **KLayout DRC (`sky130A_mr.drc`, FEOL + BEOL + offgrid) = `0` lỗi**, **GDSII (`1013 KB`, 32 cell) round-trip DRC=0 / LVS PASS**.
+- **Mô phỏng Post-Layout `PEX-RC`:**
+  - `TT` đủ 128 mã (`minresist 0`): `Range = 111.84 ps`, `Avg LSB = 0.8806 ps`, `Max Step = 0.9620 ps`, `Max |DNL| = 0.0924 LSB`, `Peak INL = +0.3402 LSB`, đơn điệu `128/128`.
+  - `4` góc PVT chính (`minresist 1000`, 10 mã biên): `SS 125°C 1.62V` đạt `Range = 160.81 ps`, `MaxBndStp = 1.2930 ps`; `FF −40°C 1.98V` đạt `Range = 82.83 ps`; `SF 125°C 1.98V` đạt `INL_est = −0.2081 LSB`; riêng góc chéo `FF 125°C 1.62V` có `PeakINL_est = +0.5291 LSB` (nhỉnh `+0.029 LSB` trên ngưỡng `0.50`).
+  - `TRNOISE Jitter @ Code 127`: **`57.19 fs` (`TT`) / `82.74 fs` (`SS 125°C`)** — vẫn đạt chuẩn `≤ 100 fs`.
 
 ---
 
@@ -121,10 +111,10 @@ Toàn bộ quá trình phát triển được thực hiện độc lập trong t
                       │                    dcdl_7bit_specB                       │
                       │                                                          │
   IN ───► [Inv_drv0] ─┼── MID0 ──► [Inv_buf0] ── STG1 ──► [Inv_drv1] ── MID1 ──► [Inv_buf1] ──► OUT
-          (16/40 µm)  │     │      (12/30 µm)             (16/40 µm)     │       (12/30 µm)
-                      │     ▼                                            ▼       │
+          (20/50 µm)  │     │      (18/45 µm)             (20/50 µm)     │       (18/45 µm)
+           nf = 20    │     ▼      nf = 18                 nf = 20       ▼        nf = 18
                       │ ┌───────────────────┐                        ┌───────────────────┐
-                      │ │ 8 × cap_bank_8x   │                        │ 8 × cap_bank_8x   │
+                      │ │ 8 × cap_bank_8x*  │                        │ 8 × cap_bank_8x*  │
                       │ │ (64 ô PMOSCAP:    │                        │ (64 ô PMOSCAP:    │
                       │ │  T1..T15 mỗi 4 ô, │                        │  T1..T15 mỗi 4 ô, │
                       │ │  A2:2, A1:1, dum) │                        │  A2:2, A1:1, A0:1)│
@@ -132,43 +122,48 @@ Toàn bộ quá trình phát triển được thực hiện độc lập trong t
                       │           └──────────────┬─────────────────────────────┘ │
                       │                          │ T1..T15 (15 dây)              │
   A[6:3] ─────────────┼──► [decoder_4to15] ──────┘                               │
-  A[2:0] ─────────────┼──► [Buffer A0..A2] ──► A0_BUF, A1_BUF, A2_BUF            │
+  A[2:0] ─────────────┼──► [3 × buf_2x] ─────► A0_BUF, A1_BUF, A2_BUF            │
                       └──────────────────────────────────────────────────────────┘
 ```
 
 ### 2. Đường tín hiệu chính (Clock Path — 4 Inverter)
-- Khi cạnh lên **`IN` (`0 → 1.8 V`)** đi vào:
-  1. **`Inv_drv0` (`16/40 µm`)** kéo nút **`MID0` đi XUỐNG (`1.8 → 0 V`)**. Tốc độ kéo xuống tỷ lệ thuận với tổng số ô tụ đang bật trên `MID0` (từ `0` đến `63` ô).
-  2. **`Inv_buf0` (`12/30 µm`)** không gánh tụ tải nặng nên đóng vai trò **tầng hồi phục cạnh (Slew-Rate Regenerator)**: nắn cạnh `MID0` thành cạnh **`STG1` đi LÊN (`0 → 1.8 V`)** sắc nét trở lại trước khi đưa sang Tầng 1.
-  3. **`Inv_drv1` (`16/40 µm`)** kéo nút **`MID1` đi XUỐNG (`1.8 → 0 V`)** giống hệt `MID0` (cùng chiều, cùng tải `0..64` ô, cùng cơ chế PMOS MOSCAP tự bù INL).
-  4. **`Inv_buf1` (`12/30 µm`)** đảo lại lần cuối thành cạnh **`OUT` đi LÊN (`0 → 1.8 V`)**, cùng pha với `IN` và lái tải đầu ra.
+Khi cạnh lên **`IN` (`0 → 1.8 V`)** đi vào:
+1. **`Inv_drv0` (`20/50 µm, nf=20`)** kéo nút **`MID0` đi XUỐNG (`1.8 → 0 V`)**. Tốc độ kéo xuống phụ thuộc tổng số ô tụ đang bật trên `MID0` (`0..63` ô).
+2. **`Inv_buf0` (`18/45 µm, nf=18`)** đóng vai trò **tầng hồi phục cạnh (Slew-Rate Regenerator)**: nắn cạnh `MID0` thành cạnh **`STG1` đi LÊN (`0 → 1.8 V`)** sắc nét trước khi đưa sang tầng 2.
+3. **`Inv_drv1` (`20/50 µm, nf=20`)** kéo nút **`MID1` đi XUỐNG (`1.8 → 0 V`)** giống hệt `MID0` (cùng chiều, cùng tải `0..64` ô, cùng cơ chế PMOS MOSCAP tự bù INL).
+4. **`Inv_buf1` (`18/45 µm, nf=18`)** đảo lại lần cuối thành cạnh **`OUT` đi LÊN (`0 → 1.8 V`)**, cùng pha với `IN` và lái tải đầu ra.
 
-### 3. Nguyên lý của 1 ô tụ đơn vị (`tg_pmoscap_1x`)
-Mỗi ô trong 128 ô gồm 3 transistor: **1 NMOS TG (`1.0 µm`) + 1 PMOS TG (`1.0 µm`) + 1 PMOS MOSCAP (`0.96 µm`, nối `D=S=B=VDD`)**:
-- Khi **`EN = 0` (`ENB = 1`)**: Công tắc TG **ngắt** → tách tụ PMOS MOSCAP khỏi nút `MID`. `MID` chỉ thấy điện dung ký sinh cực máng nhỏ của TG → trễ nhỏ nhất.
-- Khi **`EN = 1` (`ENB = 0`)**: Công tắc TG **đóng** → nối cực Gate của PMOS MOSCAP vào nút `MID`. Mỗi khi `MID` sụt từ `1.8 V → 0 V`, `Inv_drv` phải xả thêm đúng một lượng điện tích $\Delta Q_1$ của ô tụ này → tăng thêm đúng **`~0.64 ps`** độ trễ.
-- Dù $C(V_G)$ của 1 ô MOSCAP thay đổi theo điện áp, nhưng khi bật song song $k$ ô giống hệt nhau trên cùng một điện áp $V_{\text{MID}}(t)$, tổng điện tích cần xả bằng đúng $k \cdot \Delta Q_1$ → **độ trễ tăng tuyến tính theo số ô $k$**, và chiều cong $C(V)$ của PMOS MOSCAP trên nút đi xuống còn **tự triệt tiêu độ cong slew-rate** của tầng `Inv_buf`.
+### 3. Nguyên lý của 1 ô tụ đơn vị (`tg_cap_unit`)
+Mỗi ô trong 128 ô gồm 3 transistor: **1 NMOS TG (`1.15 µm`) + 1 PMOS TG (`2.10 µm`) + 1 PMOS MOSCAP (`0.42 µm`, nối `D = S = B = VDD`)**:
+- Khi **`EN = 0` (`ENB = 1`)**: Công tắc TG **ngắt** → tách tụ PMOS MOSCAP khỏi nút `MID`. `MID` chỉ thấy tụ ký sinh nhỏ cực máng của TG → độ trễ nhỏ nhất.
+- Khi **`EN = 1` (`ENB = 0`)**: Công tắc TG **đóng** → nối cực Gate của PMOS MOSCAP vào nút `MID`. Mỗi khi `MID` sụt từ `1.8 → 0 V`, `Inv_drv` phải xả thêm đúng một lượng điện tích $\Delta Q_1$ → tăng thêm khoảng **`~0.69 ps`** (Pre-Layout) hoặc **`~0.88 ps`** (Post-Layout `PEX-RC`).
+- Khi bật song song $k$ ô giống hệt nhau trên cùng nút điện áp, tổng điện tích cần xả tăng tuyến tính theo $k$, đồng thời chiều cong $C(V_G)$ của PMOS MOSCAP trên cạnh đi xuống **tự bù độ cong slew-rate** của tầng `Inv_buf`.
 
 ### 4. Nguyên lý giải mã số `Segmented 4T + 3B` (`decoder_4to15`)
 - 7 bit đầu vào `A[6:0]` biểu diễn mã `code = 0..127`:
   $$\text{code} = 8 \times \underbrace{(A_6 A_5 A_4 A_3)_2}_{\text{MSB } \in \{0..15\}} \;+\; \underbrace{(A_2 A_1 A_0)_2}_{\text{LSB } \in \{0..7\}}$$
-- **4 bit cao `A[6:3]`** đi vào **`decoder_4to15`** (kiến trúc hàng–cột `4 × 4`): nếu giá trị 4 bit cao bằng $m$, đúng $m$ dây đầu tiên `T1..Tm` lên mức `1.8 V`, bật $m \times 8$ ô tụ (chia đều $4m$ ô trên `MID0` và $4m$ ô trên `MID1`).
-- **3 bit thấp `A[2:0]`** đi qua 3 cặp buffer đồng bộ để bật thêm `4·A2 + 2·A1 + 1·A0` ô tụ (cũng chia cân bằng `2+2` cho `A2`, `1+1` cho `A1`, `0+1` cho `A0`, và 1 ô dummy khóa `VSS` trên `MID0`).
-- **Tổng số ô đang bật = đúng bằng `code`** (`0..127`), số ô trên `MID0` và `MID1` luôn cân bằng nhau (lệch tối đa 1 ô), đảm bảo cả **tuyến tính (DNL/INL)**, **đơn điệu (MC 3σ)** lẫn **Jitter thấp (73.6 fs rms)**!
+- **4 bit cao `A[6:3]`** đi vào **`decoder_4to15`**: nếu giá trị bằng $m$, đúng $m$ dây `T1..Tm` lên mức `1.8 V`, bật $m \times 8$ ô tụ (chia đều $4m$ ô trên `MID0` và $4m$ ô trên `MID1`).
+- **3 bit thấp `A[2:0]`** đi qua 3 bộ đệm `buf_2x` để bật thêm `4·A2 + 2·A1 + 1·A0` ô tụ (chia `2+2` cho `A2`, `1+1` cho `A1`, `0+1` cho `A0`, và 1 ô dummy khóa `VSS` trên `MID0`).
+- **Tổng số ô đang bật = đúng bằng `code`**, số ô trên `MID0` và `MID1` luôn cân bằng (lệch tối đa 1 ô), đảm bảo cả độ tuyến tính (**DNL/INL**), đơn điệu (**PVT + MC**) lẫn **Jitter thấp** (`46.38 / 56.82 fs` Pre-Layout và `57.19 / 82.74 fs` Post-Layout `PEX-RC`).
 
 ---
 
-## Phần 5 — Bảng tổng kết đối chiếu Spec B
+## Phần 5 — Bảng tổng kết đối chiếu Spec B (Pre-Layout vs Post-Layout)
 
-| STT | Thông số Spec B | Mục tiêu | Kết quả đạt được | Đánh giá |
-|---:|---|---|---|---|
-| 1 | Tổng số bit | ≤ 7 bit | **7 bit** (128 mã, 127 bước) | **PASS** |
-| 2 | Max step (mọi PVT) | ≤ 1.5 ps | **0.749 ps** (TT) / **0.887 ps** (SS 125°C 1.62V) | **PASS** |
-| 3 | LSB trung bình (TT) | ≤ 1.0 ps | **0.643 ps** (full schematic 128 mã) | **PASS** |
-| 4 | Max \|DNL\| | ≤ 0.3 LSB | **0.291 LSB** (TT full) / **0.18–0.21 LSB** (MC 3σ core) | **PASS** |
-| 5 | Max \|INL\| | ≤ 0.5 LSB | **0.288** (TT) / **0.464** (SS) / **0.410** (FF) / **0.282** (FS) | **PASS** |
-| 6 | Monotonic | Đạt | **100% Monotonic** (PVT + MC 3σ + 128 mã Xschem) | **PASS** |
-| 7 | Range ở worst corner | ≥ 45 ps | **59.66 ps** (FF −40°C 1.98V) / **111.39 ps** (SS 125°C 1.62V) | **PASS** |
-| 8 | Range danh định (TT) | ≥ 64.3 ps | **81.64 ps** (full schematic 128 mã) | **PASS** |
-| 9 | Jitter DCDL (rms) | ≤ 0.1 ps (100 fs) | **43.3 fs** (mã 0) → **73.6 fs rms** (mã 127) | **PASS** |
-| 10 | Năng lượng / lần chuyển | TBD | **680.8 fJ** (mã 0) → **1438.9 fJ** (mã 127, cạnh lên) | **Ghi nhận** |
+| STT | Thông số Spec B | Yêu cầu | Pre-Layout (17 PVT) | Post-Layout (`PEX-RC`) | Đánh giá |
+| :-: | :--- | :---: | :---: | :---: | :-: |
+| 1 | Tổng số bit | `7 bit` (128 mã) | `7 bit` (128 mã, 127 bước) | `7 bit` (128 mã, 127 bước) | **PASS** |
+| 2 | Max step (mọi PVT) | `≤ 1.50 ps` | `1.0810 ps` (`SS 125°C, 1.62 V`) | `0.9620 ps` (`TT`) / `1.2930 ps` (`SS` biên) | **PASS** |
+| 3 | LSB trung bình (`TT`) | `≤ 1.00 ps` | `0.6865 ps` (`0.4989 – 0.9976 ps` cả 17 PVT) | `0.8806 ps` (`TT`) | **PASS** |
+| 4 | Max \|DNL\| | `≤ 0.30 LSB` | `0.0654 – 0.1154 LSB` (`TT: 0.0822`) | `0.0924 LSB` (`TT`) / `≤ 0.0708` (biên 4 PVT) | **PASS** |
+| 5 | Max \|INL\| | `≤ 0.50 LSB` | `0.1409 – 0.4689 LSB` (`17/17 PASS`) | `+0.3402 LSB` (`TT`) · `+0.5291` (`FF 125°C 1.62V`*) | **\*1 góc chéo** |
+| 6 | Monotonic | `100%` | `17/17 PVT` & `600/600 MC` | `128/128 (TT)` & `4/4` góc PVT kiểm tra | **PASS** |
+| 7 | Range góc nhanh nhất (`FF -40°C`) | `≥ 45.0 ps` | `63.36 ps` | `82.83 ps` (`SS`: `160.81 ps`) | **PASS** |
+| 8 | Range danh định (`TT`) | `≥ 64.3 ps` | `87.19 ps` | `111.84 ps` | **PASS** |
+| 9 | Jitter RMS (`TRNOISE` @ C127) | `≤ 100 fs rms` | `46.38 fs` (`TT`) / `56.82 fs` (`SS`) | `57.19 fs` (`TT`) / `82.74 fs` (`SS`) | **PASS** |
+| 10 | Năng lượng / chu kỳ @ C127 | `TBD (ghi nhận)` | `5,070.9 fJ` (`TT`) / `4,294.4 fJ` (`SS`) | `6,272.1 fJ` (`TT`) / `5,312.2 fJ` (`SS`) | **Ghi nhận** |
+
+*\*Góc chéo `FF 125°C 1.62V` ở Post-Layout `PEX-RC` nhỉnh `+0.029 LSB` trên ngưỡng `0.50 LSB` (ước lượng qua 10 mã biên).*
+
+- Xem chi tiết bảng Pre-Layout 17 góc PVT, Monte Carlo, Jitter: [PRE_LAYOUT_REPORT.md](PRE_LAYOUT_REPORT.md)
+- Xem chi tiết Layout, DRC/LVS/Antenna, PEX và GDSII: [../../layout/README.md](../../layout/README.md)
