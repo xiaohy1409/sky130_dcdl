@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Run Post-Layout PEX-RC (minresist 1000) key-code verification across 4 key PVT corners.
+"""Run Post-Layout PEX-RC (minresist 1000) key-code verification across 5 key PVT corners.
 
 Corners:
   1. SS_125C_1p62V  (slowest / worst-case step & range margin)
   2. FF_m40C_1p98V  (fastest / smallest range margin)
   3. FF_125C_1p62V  (cross-corner: Pre-Layout max |DNL| & positive Peak INL)
   4. SF_125C_1p98V  (cross-corner: Pre-Layout worst negative Peak INL)
+  5. FS_125C_1p62V  (cross-corner: FS family worst positive Peak INL & slow-PMOS/fast-NMOS)
 
 Key codes per corner (10 codes -> exact boundaries 7->8, 63->64, 119->120 + INL probes):
   [0, 7, 8, 41, 63, 64, 70, 119, 120, 127]
@@ -56,6 +57,7 @@ CORNERS = [
     ("FF_m40C_1p98V", "ff", -40, 1.98),
     ("FF_125C_1p62V", "ff", 125, 1.62),
     ("SF_125C_1p98V", "sf", 125, 1.98),
+    ("FS_125C_1p62V", "fs", 125, 1.62),
 ]
 
 # Pre-Layout exact TT/PVT reference from spec_b_work/results/pvt_17/pvt17_fast_to_slow_summary.txt
@@ -65,6 +67,7 @@ PRE_REF = {
     "FF_m40C_1p98V": {"td0": 106.32, "td127": 169.68, "range": 63.36,  "lsb": 0.4989, "max_step": 0.5480, "max_dnl": 0.0984, "peak_inl": -0.3535, "inl_code": "C33", "dcd": -4.52},
     "FF_125C_1p62V": {"td0": 153.12, "td127": 242.61, "range": 89.49,  "lsb": 0.7047, "max_step": 0.7860, "max_dnl": 0.1154, "peak_inl": +0.4674, "inl_code": "C76", "dcd": +1.00},
     "SF_125C_1p98V": {"td0": 134.67, "td127": 222.51, "range": 87.84,  "lsb": 0.6917, "max_step": 0.7280, "max_dnl": 0.0762, "peak_inl": -0.4689, "inl_code": "C33", "dcd": -19.57},
+    "FS_125C_1p62V": {"td0": 180.66, "td127": 288.98, "range": 108.32, "lsb": 0.8529, "max_step": 0.9420, "max_dnl": 0.1044, "peak_inl": +0.4052, "inl_code": "C76", "dcd": -15.50},
 }
 
 
@@ -205,28 +208,49 @@ def load_tt_golden() -> dict:
     }
 
 
+def _load_existing_corner_dat(dat_path: Path) -> list[tuple[int, float, float]]:
+    rows = []
+    for ln in dat_path.read_text().splitlines():
+        ln = ln.strip()
+        if not ln or ln.startswith("#"):
+            continue
+        p = ln.split()
+        if len(p) >= 3:
+            rows.append((int(p[0]), float(p[1]), float(p[2])))
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=4, help="Parallel Ngspice workers (default: 4)")
     ap.add_argument("--resume", action="store_true", help="Reuse complete cached chunk .dat files in TMP_DIR")
+    ap.add_argument("--reuse-existing", action="store_true", help="Reuse already completed corner .dat files in PEX_DIR")
     args = ap.parse_args()
 
     TMP_DIR.mkdir(parents=True, exist_ok=True)
     shutil.copy2(SPICE_DIR / ".spiceinit", TMP_DIR / ".spiceinit")
 
     subname, pins = get_subckt_header(NETLIST)
+    by_corner = {c[0]: [] for c in CORNERS}
     jobs = []
     for cname, proc, temp_c, vdd in CORNERS:
+        existing_dat = PEX_DIR / f"postlayout_pvt4_mr1000_{cname}.dat"
+        if args.reuse_existing and existing_dat.is_file():
+            cached = _load_existing_corner_dat(existing_dat)
+            if [r[0] for r in sorted(cached, key=lambda r: r[0])] == KEY_CODES:
+                print(f"[reuse] {cname:13s} from {existing_dat.name}", flush=True)
+                by_corner[cname].extend(cached)
+                continue
         for i in range(0, len(KEY_CODES), 2):
             ch = KEY_CODES[i:i + 2]
             jobs.append((cname, proc, temp_c, vdd, subname, pins, ch, args.resume))
 
-    print(f"[start] PEX-RC mr1000 4-corner PVT sweep: {len(CORNERS)} corners x {len(KEY_CODES)} codes = {len(jobs)} chunks, workers={args.workers}", flush=True)
+    print(f"[start] PEX-RC mr1000 {len(CORNERS)}-corner PVT sweep: {len(jobs)} chunks to run, workers={args.workers}", flush=True)
     t0 = time.time()
-    by_corner = {c[0]: [] for c in CORNERS}
-    with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        for cname, rows in ex.map(run_chunk, jobs):
-            by_corner[cname].extend(rows)
+    if jobs:
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            for cname, rows in ex.map(run_chunk, jobs):
+                by_corner[cname].extend(rows)
 
     summaries = [load_tt_golden()]
     for cname, proc, temp_c, vdd in CORNERS:
@@ -278,7 +302,7 @@ def main():
     dt = time.time() - t0
     lines = [
         "=" * 124,
-        "SKY130 7-BIT DCDL (SPEC B) — POST-LAYOUT PEX-RC 4-CORNER PVT CHECK (minresist 1000 mOhm, 10 key codes)",
+        f"SKY130 7-BIT DCDL (SPEC B) — POST-LAYOUT PEX-RC {len(CORNERS)}-CORNER PVT CHECK (minresist 1000 mOhm, 10 key codes)",
         f"Netlist: {NETLIST.name} (MOS=1760, C=219, R=11521) | Runtime: {dt:.1f}s | *TT is 128-code minresist 0 Golden Ref",
         "=" * 124,
         f"{'Corner':<15} {'td0(ps)':>8} {'td127':>8} {'Range':>8} {'AvgLSB':>8} {'MaxBndStp':>10} {'Max|DNL|':>18} {'PeakINL_est':>13} {'WorstDCD':>12} {'Mono':>6}",
@@ -291,7 +315,7 @@ def main():
             f"{s['worst_dcd']:+7.2f}({s['dcd_code']:<3}) {('YES' if s['mono'] else 'NO'):>6}"
         )
     lines.append("-" * 124)
-    lines.append("PRE-LAYOUT COMPARISON (r7_even_nf, full 128 codes):")
+    lines.append("PRE-LAYOUT COMPARISON (full 128 codes):")
     for s in summaries:
         p = PRE_REF[s["pre_key"]]
         lines.append(

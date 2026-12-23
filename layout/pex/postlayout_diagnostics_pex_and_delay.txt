@@ -1,0 +1,102 @@
+================================================================================================================
+SKY130 7-BIT DCDL (SPEC B) — POST-LAYOUT PEX DIAGNOSTICS: CAP AUDIT, 3-WAY DELAY ABLATION & INTERP38 BENCHMARK
+Tools: Magic 8.3.684 | Ngspice 45.2 | PDK: sky130A (combined/sky130.lib.spice)
+================================================================================================================
+
+1. MAGIC 8.3.684 ISSUE #550 — CAPACITANCE AUDIT (PEX-C vs PEX-RC NO-COUPLING vs PEX-RC + COUPLING)
+   Extraction condition: identical cthresh = 0.01 fF; all .n*/.t* resistor sub-nodes aggregated back to base net.
+
+   Chip-wide summary:
+   Netlist                    #Caps  to_VSS(fF)  to_VDD(fF)  Sig-Sig(fF)  SameNet(fF)  GrandTot(fF)
+   ------------------------------------------------------------------------------------------------
+   PEX-C (ref, R=0)            1831      342.85      704.57       312.55         0.00       1359.97
+   PEX-RC (no coup, mr1000)     219      863.49      690.02         0.00         0.00       1553.51
+   PEX-RC + coup (mr1000)      9404     1199.62      949.18       196.38         0.00       2345.19
+   Chip-wide ratios (PEX-RC+coup / PEX-C): to_VSS=3.499x, to_VDD=1.347x, Sig-Sig=0.628x, Total=1.724x
+
+   Key clock & control nets (Ground / to_VDD / Sig-Sig = Total fF):
+   Net                    |     PEX-C (G / V / S = Tot) |   RC+Coup (G / V / S = Tot) | Ratio(Tot) Ratio(Coup)
+   -----------------------------------------------------------------------------------------------------------
+   IN                     |       5.0/ 2.4/  2.6 = 10.0 |       10.0/ 2.4/  2.6 = 14.9 |     1.495x      0.997x
+   inv_drv_0.Y (MID0)     |      19.4/16.7/ 60.8 = 96.8 |       96.9/16.7/ 54.8 =168.3 |     1.738x      0.922x
+   inv_drv_1.A (STG1)     |       8.3/ 7.1/  4.8 = 20.3 |       20.3/ 7.1/  4.8 = 32.2 |     1.589x      1.000x
+   inv_drv_1.Y (MID1)     |      18.6/16.8/ 58.4 = 93.8 |       93.8/16.8/ 53.6 =164.2 |     1.751x      0.936x
+   OUT                    |       2.3/ 4.5/  2.2 =  9.0 |        9.0/ 4.5/  2.2 = 15.7 |     1.747x      1.000x
+   decoder_4to15_0.T1     |       6.0/ 3.9/  8.2 = 18.1 |        7.5/ 0.0/  0.0 =  7.5 |     0.414x      0.000x
+   decoder_4to15_0.T8     |       5.9/ 3.5/  8.4 = 17.9 |        7.8/ 0.0/  0.0 =  7.8 |     0.438x      0.000x
+   decoder_4to15_0.T15    |       4.0/ 3.3/  6.1 = 13.5 |       13.5/ 3.3/  4.0 = 20.9 |     1.551x      0.782x
+
+   Distribution across 265 nets (>= 1 fF in PEX-C):
+     Total cap ratio   : min = 0.000x, median = 1.849x, max = 1.940x
+     Ground cap ratio  : min = 0.000x, median = 2.264x, max = 5.047x
+     Coupling cap ratio: min = 0.000x, median = 0.922x, max = 1.000x
+   Conclusion (MEASURED): Magic 8.3.684 extresist + coupling simultaneously double-counts coupling caps into ground
+   on clock nets (1.50x-1.75x) and drops coupling caps on some control nets (T1/T8: 0.41x-0.44x). Therefore PEX-C
+   and PEX-RC (extract no coupling) are reported as two separate models rather than rescaling coupling caps.
+
+----------------------------------------------------------------------------------------------------------------
+2. 3-WAY DELAY ABLATION & DYNAMIC IR-DROP MEASUREMENT AT TT (27C, 1.80 V, C0 & C127, PEX-RC mr0)
+   Netlist R split in PEX-RC mr0 (14,196 total R): 6,589 power-rail (VDD/VSS) R + 7,607 signal/contact/TG R.
+
+   Variant              |  C0_tot  C127_tot   Range | C127: d1      d2      d3      d4 | C127_fall
+   ------------------------------------------------------------------------------------------------
+   1_pexc_coupling      |  176.05    259.93   83.89 |    81.33   52.68   80.20   45.72 |    245.71
+   2_pexc_nocoup_r0     |  174.36    271.81   97.46 |    85.16   54.26   85.19   47.20 |    257.69
+   3_pexrc_ideal_pwr    |  200.22    298.55   98.33 |    92.58   59.25   91.83   54.89 |    286.23
+   4_pexrc_full (mr0)   |  223.73    335.63  111.90 |   102.89   67.05  104.38   61.32 |    324.17
+
+   Component breakdown (PEX-C -> PEX-RC mr0):
+     Code   0 RISE (Total +47.69 ps):
+       (a) Cap model (coupling -> ground, R=0) :  -1.69 ps ( -3.5%)
+       (b) Signal/contact/TG R only (ideal PWR): +25.86 ps (+54.2%)
+       (c) Power-rail VDD/VSS R (IR drop)      : +23.52 ps (+49.3%)
+     Code 127 RISE (Total +75.70 ps):
+       (a) Cap model (coupling -> ground, R=0) : +11.88 ps (+15.7%)
+       (b) Signal/contact/TG R only (ideal PWR): +26.74 ps (+35.3%)
+       (c) Power-rail VDD/VSS R (IR drop)      : +37.08 ps (+49.0%)
+     Range shift (83.89 -> 111.90 ps, Total +28.02 ps):
+       (a) Cap model: +13.57 ps | (b) Signal/contact R: +0.88 ps | (c) Power-rail R: +13.57 ps
+
+   Measured peak dynamic power-rail IR drop / ground bounce at inverter source nodes (PEX-RC mr0, TT):
+     Code   0: inv_drv_0 (VDD -4.4 / VSS +87.8 mV) | inv_buf_0 (VDD -64.9 / VSS +6.0 mV)
+               inv_drv_1 (VDD -4.7 / VSS +78.9 mV) | inv_buf_1 (VDD -61.3 / VSS +14.3 mV)
+     Code 127: inv_drv_0 (VDD -4.1 / VSS +95.6 mV) | inv_buf_0 (VDD -49.2 / VSS +5.8 mV)
+               inv_drv_1 (VDD -4.4 / VSS +81.6 mV) | inv_buf_1 (VDD -45.1 / VSS +15.4 mV)
+
+   Measured wire RC propagation between gate/drain terminals in PEX-RC mr0 (TT, Code 127):
+     w_IN=+4.32, w_MID0=+9.00, w_STG1=+7.39, w_MID1=+7.57, w_OUT=+1.22 ps (sum = 29.50 ps)
+
+----------------------------------------------------------------------------------------------------------------
+3. ENERGY E_rise INTEGRATION WINDOW CHECK AT SS (125C, 1.62 V, Code 127, PEX-RC mr1000)
+   VIN rising edge at t = 0.50 ns, falling edge at t = 1.04 ns (period = 1.00 ns after initial half-cycle).
+   Integrated E_rise from t = 0.45 ns to TO:
+     TO = 0.95 ns : 2286.76 fJ
+     TO = 1.00 ns : 2317.67 fJ  (window used in jitter/energy script)
+     TO = 1.04 ns : 2331.22 fJ  (just before VIN falling edge; delta vs 1.00 ns = +13.55 fJ = 0.58%)
+     TO = 1.08 ns : 2470.84 fJ  (already includes start of falling-edge transition)
+     Full cycle E_cyc (0.45 -> 1.45 ns) = 5312.24 fJ
+   Conclusion (MEASURED): Window truncation accounts for only ~0.58% (13.5 fJ) at SS. The lower E_rise in PEX-RC
+   vs PEX-C (2775.4 vs 3150.9 fJ at TT; 2317.7 vs 2645.8 fJ at SS) is primarily because PEX-RC (no coupling) lumps
+   MID0/MID1 caps to VSS instead of VDD/high-rails, shifting charging energy from E_rise to E_fall. Full-cycle
+   E_cyc is therefore used as the consistent comparison metric.
+
+----------------------------------------------------------------------------------------------------------------
+4. 38-CODE INTERPOLATION BENCHMARK AGAINST 8 FULLY MEASURED 128-CODE DATASETS
+   Method: Measure group k=0 (codes 0..7) + endpoints (8k, 8k+7) of groups k=1..15 (38 codes; all 15 k=15
+   boundaries exact), then interpolate inner codes via ti_le(b) = (td(b) - td(0)) / (td(7) - td(0)).
+
+   Dataset               | max|Δtd|(ps / LSB)    | MaxStep err (ps) | Max|DNL| err (LSB) | INL_EP err (LSB)
+   ----------------------------------------------------------------------------------------------------------
+   Pre-Layout TT 27C     | 0.0368 ps (0.0536 LSB)| +0.0093          | +0.0136            | -0.0158 (C17->C29)
+   Pre-Layout SF 125C    | 0.0221 ps (0.0320 LSB)| +0.0089          | +0.0000            | -0.0057 (C33->C43)
+   Pre-Layout FF 125C    | 0.0288 ps (0.0409 LSB)| +0.0036          | +0.0052            | +0.0121 (C76->C78)
+   PEX-C      TT 27C     | 0.0210 ps (0.0318 LSB)| +0.0148          | +0.0225            | -0.0204 (C41->C41)
+   PEX-RC mr0 TT 27C     | 0.0290 ps (0.0329 LSB)| -0.0082          | -0.0094            | +0.0027 (C70->C70)
+   PEX-RC mr1k SS 125C   | 0.0176 ps (0.0139 LSB)| +0.0028          | +0.0022            | +0.0049 (C70->C70)
+   PEX-RC mr1k FF -40C   | 0.0295 ps (0.0452 LSB)| -0.0037          | -0.0057            | +0.0068 (C70->C70)
+   PEX-RC mr1k FF 125C   | 0.0187 ps (0.0215 LSB)| -0.0030          | -0.0034            | -0.0143 (C70->C70)
+
+   Guardband policy: ±0.02 LSB on interpolated INL_EP. Corners within ±0.02 LSB of 0.50 (e.g. FS_125C_1p62V,
+   interp +0.4997 LSB) require direct SPICE verification of all peak candidate codes (done for FS: 9 peak codes
+   directly measured, max = +0.4968 LSB @ C70).
+================================================================================================================

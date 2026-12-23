@@ -1,0 +1,18 @@
+======================================================================================================
+SKY130 7-BIT DCDL (SPEC B) — PRE-LAYOUT FULL 128-CODE MONTE CARLO MISMATCH (TT_MM, 27C, 1.80V, N=40)
+Total simulations: 40 x 128 = 5120 transients | Runtime: 3218.8s
+======================================================================================================
+  Monotonicity (all 127 steps)  : 40/40 (100.0%)
+  Range (ps)                    : Mean = 87.127, Sigma = 0.2301 [86.698 .. 87.605]
+  Max |DNL| per chip (LSB)      : Mean = 0.0939, Max = 0.1263 (Worst min DNL = -0.1229 LSB)
+  Max |INL| End-Point per chip  : Mean = 0.2085, Max = 0.2727 LSB (<=0.50: 40/40)
+  Max |INL| Best-Fit  per chip  : Mean = 0.1585, Max = 0.2276 LSB (<=0.50: 40/40)
+------------------------------------------------------------------------------------------------------
+  EMPIRICAL SIGMA(DNL) BY SWITCHING UNIT COUNT k (VERIFYING sigma ~ sqrt(k)):
+    k =  1 (64 transitions, Even->Odd) : mean sigma = 0.0120 LSB  (max = 0.0292)
+    k =  3 (32 transitions)            : mean sigma = 0.0199 LSB  (max = 0.0368)
+    k =  7 (16 transitions)            : mean sigma = 0.0321 LSB  (max = 0.0422)
+    k = 15 (15 thermometer boundaries) : mean sigma = 0.0410 LSB  (max = 0.0474)
+    Empirical ratio sigma(k=15)/sigma(k=1) = 3.41x  (theory sqrt(15) = 3.87x)
+    Highest-sigma transition overall   : 95->96 (sigma = 0.0474 LSB)
+======================================================================================================

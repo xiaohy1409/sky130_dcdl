@@ -1,0 +1,46 @@
+================================================================================================================
+SKY130 7-BIT DCDL (SPEC B) — JITTER METHODOLOGY CHECKS: NUMERICAL FLOOR (NA=0) & STEP-SIZE SENSITIVITY (2 vs 5 ps)
+Library: combined/sky130.lib.spice (.spiceinit) | Options: method=gear rshunt=1e12 reltol=1e-4 | Code 127
+================================================================================================================
+
+1. NUMERICAL NOISE FLOOR (TRNOISE AMPLITUDE NA = 0)
+   Measures solver/interpolation jitter floor with zero injected physical noise.
+
+   Case                    | Corner / VDD      | Step NT | N_cyc | Mean td (ps) | Floor RMS (fs) | 1s SE (fs) | P2P (fs)
+   ---------------------------------------------------------------------------------------------------------------------
+   Pre-Layout TT C127      | TT  27C, 1.80 V   | 5 ps    |    30 |     232.6600 |           2.90 |       0.38 |     6.78
+   PEX-C      TT C127      | TT  27C, 1.80 V   | 5 ps    |    30 |     259.8420 |           2.53 |       0.33 |    11.47
+   Pre-Layout SS C127      | SS 125C, 1.62 V   | 5 ps    |    40 |     336.9927 |           4.22 |       0.48 |    14.39
+   Pre-Layout SS C127      | SS 125C, 1.62 V   | 2 ps    |    40 |     337.0229 |           0.66 |       0.07 |     2.71
+   PEX-RC mr1k SS C127     | SS 125C, 1.62 V   | 5 ps    |    12 |     471.0552 |           2.93 |       0.62 |    10.70
+   PEX-RC mr1k SS C127     | SS 125C, 1.62 V   | 2 ps    |     8 |     471.0855 |           0.54 |       0.15 |     1.39
+
+   Note: At NT = 5 ps, the numerical floor (2.53-4.22 fs) contributes < 0.3% in quadrature to 43-86 fs TRNOISE RMS.
+
+----------------------------------------------------------------------------------------------------------------
+2. TIME-STEP SENSITIVITY CHECK (NT = 2 ps vs NT = 5 ps) AT SS (125C, 1.62 V, CODE 127)
+   Note: When changing NT from 5 ps to 2 ps, TRNOISE white-noise amplitude is rescaled by sqrt(5/2) so that the
+   one-sided current PSD S_i = 2 * NT * NA^2 remains identical.
+
+   Netlist              | NT = 5 ps (RMS ± 1s SE, N)          | NT = 2 ps (RMS ± 1s SE, N)            | Assessment
+   -------------------------------------------------------------------------------------------------------------------
+   Pre-Layout SS C127   | 65.01 ± 4.21 fs (N=120; 500c: 63.89)| 61.71 ± 4.00 fs (N=120, P2P=382.2 fs) | Within 1s SE
+   PEX-C      SS C127   | 64.93 ± 2.06 fs (N=500, P2P=348.1)  | 69.14 ± 6.36 fs (N=60,  P2P=341.0 fs) | Within 1s SE
+   PEX-RC mr1k SS C127  | 85.75 ± 4.30 fs (N=200, P2P=515.0)  | 101.02 ± 13.26 fs (N=30, P2P=505.5)   | NOT PROVEN CONVERGED
+     (breakdown of N=30):                                       - first 12 cyc: 126.87 ± 27.05 fs (2 tail pts -231/+275 fs)
+                                                                - next  18 cyc:  82.80 ± 14.20 fs (P2P=297.8 fs)
+
+   Statistical interpretation (per REPORTING_RULES.md Rule 5):
+   - On Pre-Layout SS (N=120) and PEX-C SS (N=60 vs 500), 2 ps and 5 ps agree within 1s SE.
+   - On PEX-RC SS, the ~1.1s difference between 101.02 ± 13.26 fs (2 ps, N=30) and 85.75 ± 4.30 fs (5 ps, N=200)
+     is not statistically significant, BUT N=30 still has a large ±13.3 fs standard error (95% CI approx [79, 134] fs).
+     Therefore, step-size convergence of PEX-RC SS between 5 ps and 2 ps is NOT yet conclusively proven; proving
+     it to ±5 fs SE would require ~200 cycles at NT=2 ps (~2.5x slower than NT=5 ps).
+
+----------------------------------------------------------------------------------------------------------------
+3. SPLIT-HALF STABILITY OF PEX-RC 200-CYCLE RUNS (NT = 5 ps)
+   - PEX-RC tt_c127 (N=200): first 64 cyc = 63.83 fs | next 136 cyc = 58.48 fs | combined N=200 = 60.11 ± 3.01 fs
+     (95% CI [54.7, 66.7] fs, P2P = 314.1 fs)
+   - PEX-RC ss_c127 (N=200): first 64 cyc = 85.20 fs | next 136 cyc = 86.32 fs | combined N=200 = 85.75 ± 4.30 fs
+     (95% CI [78.1, 95.1] fs, P2P = 515.0 fs — upper 95% CI margin = 4.9 fs below 100 fs)
+================================================================================================================

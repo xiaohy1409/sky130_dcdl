@@ -256,7 +256,7 @@ def render_real_layout(cache):
     ctx.set_font_size(15.5)
     ctx.set_source_rgb(0.30, 0.36, 0.44)
     sub = (
-        f"Die area: {w_um:.3f} \u00b5m \u00d7 {h_um:.3f} \u00b5m = {w_um * h_um:,.1f} \u00b5m\u00b2 (0.0072 mm\u00b2)  |  "
+        f"Die area: {w_um:.3f} \u00b5m \u00d7 {h_um:.3f} \u00b5m = {w_um * h_um:,.1f} \u00b5m\u00b2 ({w_um * h_um / 1e6:.5f} mm\u00b2)  |  "
         "Full DRC = 0  |  Netgen LVS PASS  |  Antenna = 0  |  GDSII Ready"
     )
     sw = ctx.text_extents(sub).width

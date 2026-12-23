@@ -1,19 +1,26 @@
-==========================================================================================================
-SKY130 7-BIT DCDL (SPEC B) — JITTER (BSIM4 .noise + 500-CYCLE TRNOISE GAUSSIAN) & ENERGY REPORT
-==========================================================================================================
-Case       Corner   Temp    VDD  Code  Delay(ps)  AC_Jit(fs)  TR_Jit(fs)   P2P(fs)  E_rise(fJ)  E_cyc(fJ)  Spec<=100fs
---------------------------------------------------------------------------------------------------------------------
-tt_c0          TT    27C  1.80V     0    145.537       43.73       31.17     191.5      1482.0     3151.1         PASS
-tt_c64         TT    27C  1.80V    64    189.494       55.82       35.54     215.4      2072.8     4120.2         PASS
-tt_c127        TT    27C  1.80V   127    232.661       68.16       46.38     273.3      2656.3     5070.9         PASS
-ss_c127        SS   125C  1.62V   127    336.751       58.97       56.82     366.9      2173.8     4294.4         PASS
---------------------------------------------------------------------------------------------------------------------
+============================================================================================================================
+SKY130 7-BIT DCDL (SPEC B) — PRE-LAYOUT JITTER (BSIM4 .noise @ V_M + 500-CYCLE TRNOISE) & ENERGY
+Library: combined/sky130.lib.spice (.spiceinit) | Options: method=gear rshunt=1e12 reltol=1e-4 | NT=5 ps
+============================================================================================================================
+Case     Corner  Temp   VDD Code Delay(ps) AC_Jit(fs)       TR_Jit(fs)  P2P(fs) E_rise(fJ) E_cyc(fJ)  TR<=100fs
+----------------------------------------------------------------------------------------------------------------------------
+tt_c0        TT   27C 1.80V    0   145.537      40.87     28.39 ± 0.90    190.4     1482.1    3151.2       PASS
+tt_c64       TT   27C 1.80V   64   189.499      52.71     36.07 ± 1.14    201.7     2072.8    4120.7       PASS
+tt_c127      TT   27C 1.80V  127   232.725      64.78     45.02 ± 1.42    307.4     2656.7    5078.4       PASS
+ss_c127      SS  125C 1.62V  127   336.992     125.97     63.89 ± 2.02    422.0     2247.7    4361.0       PASS
+----------------------------------------------------------------------------------------------------------------------------
 
-PER-STAGE BSIM4 NOISE-TO-JITTER BREAKDOWN (AT VDD/2 SWITCHING POINT, 1 MHz -> 50 GHz):
-Case         SR_MID0    SR_STG1     Vn_Drv     Vn_Buf    J_MID0    J_STG1    J_MID1     J_OUT   J_Total
-              (V/ns)     (V/ns)    (uVrms)    (uVrms)      (fs)      (fs)      (fs)      (fs)      (fs)
-------------------------------------------------------------------------------------------------
-tt_c0          32.75      46.14      803.6      928.5     24.54     20.13     23.50     18.80     43.73
-tt_c64         22.27      36.70      683.1      928.5     30.68     25.30     30.18     24.98     55.82
-tt_c127        16.47      31.18      618.0      928.5     37.52     29.78     37.56     30.68     68.16
-ss_c127         9.86      19.67      307.3      546.1     31.18     27.77     31.39     27.38     58.97
+PER-STAGE BSIM4 .noise BREAKDOWN (ISOLATED STAGE MODEL AT EXACT DC SWITCHING THRESHOLD V_M, 1 MHz -> 50 GHz):
+Case      V_M(V)   SR_M0   SR_S1   Vn_Drv    Vn_S1   Vn_Out    J_M0    J_S1    J_M1   J_OUT   AC_Tot
+------------------------------------------------------------------------------------------------------
+tt_c0     0.8835   32.75   46.14    754.3    839.1    887.7   23.03   18.19   22.05   17.97    40.87
+tt_c64    0.8835   22.27   36.70    651.6    839.1    887.7   29.26   22.87   28.79   23.88    52.71
+tt_c127   0.8835   16.47   31.18    595.0    839.1    887.7   36.13   26.91   36.16   29.33    64.78
+ss_c127   0.8449    9.86   19.67    706.1   1005.2   1078.1   71.64   51.12   72.12   54.05   125.97
+------------------------------------------------------------------------------------------------------
+METHODOLOGY NOTES & LIMITATIONS:
+  1. AC_Jit uses isolated per-stage BSIM4 .noise (1 MHz -> 50 GHz) at Vout=Vin=V_M combined with
+     full-netlist 40%-60% VDD slew rates (quasi-static Vn/SR approximation).
+  2. TR_Jit injects white stationary Gaussian TRNOISE current sources calibrated at 100 MHz (V_M bias)
+     into the 4 core signal nodes (MID0, STG1, MID1, OUT) on the full netlist (ideal VDD; excludes
+     supply noise, decoder, input buffer, and 1/f flicker noise). Uncertainty shown is 1-sigma SE = rms/sqrt(2(N-1)).

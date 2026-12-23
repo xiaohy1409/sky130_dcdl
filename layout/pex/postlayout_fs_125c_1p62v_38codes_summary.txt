@@ -1,0 +1,27 @@
+====================================================================================================================
+SKY130 7-BIT DCDL (SPEC B) — POST-LAYOUT PEX-RC (mr1000) 38-CODE INTERPOLATED SWEEP: FS_125C_1p62V
+Netlist: dcdl_7bit_specB_pex_rc_mr1000.spice | 38 measured codes (15/15 k=15 boundaries exact) + 90 interpolated | Guardband: ±0.02 LSB | Runtime: 740.9s
+====================================================================================================================
+  td(0) / td(127) (exact)  :  272.8840 ps  /   410.7870 ps
+  Range (exact)            :  137.9030 ps  (Avg LSB EP = 1.0859 ps | Best-Fit LSB = 1.0866 ps)
+  Min Step / Max Step      :    0.9794 ps (122->123)  /     1.2066 ps (11->12)
+  Monotonicity             : YES (128/128)
+  Max |DNL| (interp)       :    0.1112 LSB (+0.1112 @ 11->12)  [±0.02 -> max 0.1312 <= 0.30]
+  Worst k=15 bnd (exact)   : 23->24: step=1.1480 ps, DNL=+0.0572 LSB
+  End-Point INL (interp)   : Max |INL| = 0.4997 LSB @ C70 [-0.0662 .. +0.4997]
+    -> Guardband verdict   : BORDERLINE within ±0.02 LSB guardband ([0.4797, 0.5197] vs 0.50)
+  Best-Fit  INL (interp)   : Max |INL| = 0.3140 LSB @ C127 [-0.3140 .. +0.2226]
+    -> Guardband verdict   : PASS (even with +0.02 guardband -> 0.3340 <= 0.50)
+  Worst DCD (tf - tr)      :  -12.3860 ps @ C127
+--------------------------------------------------------------------------------------------------------------------
+  HELD-OUT VALIDATION (directly measured in 10-code run vs 38-code interpolation):
+    C41: true=317.7120 ps (INL_ep=+0.2838) vs interp=317.7135 ps (INL_ep=+0.2852) | err=+0.0015 ps (+0.0014 LSB)
+    C70: true=349.4330 ps (INL_ep=+0.4968) vs interp=349.4361 ps (INL_ep=+0.4997) | err=+0.0031 ps (+0.0028 LSB)
+--------------------------------------------------------------------------------------------------------------------
+  TOP 8 |INL_ep| CODES (interp):
+    C70:+0.4997(I), C68:+0.4861(I), C62:+0.4806(I), C78:+0.4737(I), C66:+0.4689(I), C60:+0.4642(I), C76:+0.4633(I), C54:+0.4554(I)
+--------------------------------------------------------------------------------------------------------------------
+  DIRECT PEAK VERIFICATION (all 9 top codes directly simulated on PEX-RC mr1000):
+    C54:+0.4569, C60:+0.4577, C62:+0.4801, C66:+0.4594, C68:+0.4800, C69:+0.4092, C70:+0.4968, C76:+0.4580, C78:+0.4694
+    -> VERDICT: PASS, BORDERLINE (max directly measured End-Point |INL| = +0.4968 LSB @ C70 <= 0.50 LSB; 0/9 peak codes > 0.50)
+====================================================================================================================

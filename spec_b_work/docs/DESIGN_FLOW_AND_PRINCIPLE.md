@@ -77,7 +77,7 @@ Mạch gốc dùng **2 inverter nối tiếp**, nút giữa `MID` gánh 7 nhánh
 - Tổ chức gọn trong `spec_b_work/xschem/`:
   - **Cấp 1:** `cap_bank_8x.sch` (`4+4` ô) và `cap_bank_8x_lsb.sch` (`4+2+1+1` ô), có inverter nội `inv_4_2` tạo tín hiệu đảo tại chỗ.
   - **Cấp 2 (Top-level):** `dcdl_7bit_specB.sch` gồm 4 inverter chính (`Inv_drv0/1`, `Inv_buf0/1`), 16 khối `cap_bank_8x*`, `decoder_4to15` và 3 bộ đệm `buf_2x` cho `A0..A2` (tổng **11 chân**: `IN, OUT, VDD, VSS, A0..A6`).
-- Khi ghép `decoder_4to15`, lực lái nhỏ làm tụ $C_{gd}$ của 8 TG kéo tụt áp dây `T_k` khi `MID` chuyển cạnh nhanh (*clock feedthrough*). Tăng lực lái `inv_1x` lên **`8/16 µm`**, `nand2` lên **`8/8 µm`** và thêm 3 cặp buffer đồng bộ cho `A0..A2` đã giải quyết dứt điểm hiện tượng này.
+- Khi ghép `decoder_4to15`, lực lái nhỏ làm tụ $C_{gd}$ của 8 TG kéo tụt áp dây `T_k` khi `MID` chuyển cạnh nhanh (*clock feedthrough*). Tăng lực lái `inv_1x` lên **`8/16 µm`**, `nand2` lên **`8/8 µm`** và thêm 3 cặp buffer đồng bộ cho `A0..A2` đã giảm mạnh hiện tượng này trong mô phỏng.
 
 ### Bước 5 — Tinh chỉnh TG bất đối xứng & chuẩn hóa `nf` chẵn (bản cuối Pre-Layout)
 - Khi quét đủ **17 góc PVT** (gồm cả 5 góc chuẩn và 12 góc biên chéo ở `−40°C / 125°C`, `1.62 V / 1.98 V`), việc cân chỉnh độc lập nhánh PMOS và NMOS của công tắc TG giúp cân tâm INL ở cả áp cao lẫn áp thấp.
@@ -86,19 +86,20 @@ Mạch gốc dùng **2 inverter nối tiếp**, nút giữa `MID` gánh 7 nhánh
   - `Inv_buf0 / Inv_buf1`: **PMOS `45.0 µm (nf=18)` / NMOS `18.0 µm (nf=18)`** (`L = 0.15 µm`, cùng `nf = 18` chẵn).
   - Unit-cell (`×128`): **TG bất đối xứng `W_N = 1.15 µm / W_P = 2.10 µm`**, **PMOS MOSCAP `W_cap = 0.42 µm` (`L = 0.15 µm`)** — dùng thống nhất 1 mẫu cell duy nhất, toàn bộ kích thước tròn lưới `5 nm`.
   - `inv_4_2` (`×36`): `P 4.0 / N 2.0 µm (nf=2)`. `inv_1x` (`×50`): `P 16.0 / N 8.0 µm (nf=8)`.
-- **Kết quả Pre-Layout bản cuối:** **PASS `17/17` góc PVT** (`|INL| ∈ [-0.469, +0.467] LSB`, `Max |DNL| ≤ 0.1154 LSB`, `Avg LSB < 1.00 ps` mọi góc, `Max Step = 1.0810 ps`), **`600/600` MC đơn điệu 100%**, **`TRNOISE Jitter (500 chu kỳ) = 46.38 fs (TT) / 56.82 fs (SS 125°C)`**.
+- **Kết quả Pre-Layout (ĐÃ ĐO, [PRE_LAYOUT_REPORT.md](PRE_LAYOUT_REPORT.md)):** đạt `17/17` góc PVT (`|INL_EP| ∈ [-0.469, +0.467] LSB` — sát ngưỡng ở `SF/FF 125°C`, `Max |DNL| ≤ 0.1154 LSB`, `Avg LSB = 0.6865 ps` tại `TT`, `Max Step = 1.0810 ps`), đơn điệu `600/600` MC (3 biên `k=15`) và `40/40` MC đủ 128 mã (`TT_MM`), **`TRNOISE` Jitter (`N=500`, `NT=5 ps` @ C127) = `45.02 ± 1.42 fs` (`TT`) / `63.89 ± 2.02 fs` (`SS 125°C`)** (`.noise` tĩnh tại $V_M$: `64.78 / 125.97 fs`).
 
 ### Bước 6 — Full-Custom Layout, Kiểm chứng, PEX Post-Layout & GDSII
-- Vẽ full-custom bằng **Magic 8.3** (`sky130A`, lưới `0.05 µm`), kích thước cuối **`94.350 × 80.300 µm = 7,576.30 µm²`** (`0.00758 mm²`).
-- **Tối ưu layout:**
-  - Đường clock gập chữ U (`IN → Inv_drv0 → MID0 → Inv_buf0 → STG1 → Inv_drv1 → MID1 → Inv_buf1 → OUT`) rút ngắn tối đa dây liên tầng `STG1` và giữ đối xứng Stage 1 / Stage 2.
+- Vẽ full-custom bằng **Magic 8.3.684** (`sky130A`, lưới `0.05 µm`), kích thước đo được **`94.350 × 80.300 µm = 7,576.30 µm²`** (`0.00758 mm²`).
+- **Tổ chức layout:**
+  - Đường clock gập chữ U (`IN → Inv_drv0 → MID0 → Inv_buf0 → STG1 → Inv_drv1 → MID1 → Inv_buf1 → OUT`) rút ngắn dây liên tầng `STG1` và giữ đối xứng Stage 1 / Stage 2.
   - Vòng nguồn `metal4` khép kín (`VDD` ngoài, `VSS` trong), 2 vòng đồng hồ đối xứng `MID0/MID1` bằng `metal4`, và thanh **`ptap` (`VSS`) Guard Bar** cách ly nhiễu nền giữa khối số (`decoder_4to15`, `3 × buf_2x`) với lõi trễ phía dưới.
   - Strap cổng `metal2` và via stack đôi trên cả 4 tầng đệm clock lớn (`inv_drv`, `inv_buf`).
-- **Sign-off vật lý:** **Magic `drc(full) = 0`**, **Netgen LVS `Circuits match uniquely`** (`31/31` device, `35/35` net, `11/11` pin), **Antenna `0` lỗi**, **KLayout DRC (`sky130A_mr.drc`, FEOL + BEOL + offgrid) = `0` lỗi**, **GDSII (`1013 KB`, 32 cell) round-trip DRC=0 / LVS PASS**.
-- **Mô phỏng Post-Layout `PEX-RC`:**
-  - `TT` đủ 128 mã (`minresist 0`): `Range = 111.84 ps`, `Avg LSB = 0.8806 ps`, `Max Step = 0.9620 ps`, `Max |DNL| = 0.0924 LSB`, `Peak INL = +0.3402 LSB`, đơn điệu `128/128`.
-  - `4` góc PVT chính (`minresist 1000`, 10 mã biên): `SS 125°C 1.62V` đạt `Range = 160.81 ps`, `MaxBndStp = 1.2930 ps`; `FF −40°C 1.98V` đạt `Range = 82.83 ps`; `SF 125°C 1.98V` đạt `INL_est = −0.2081 LSB`; riêng góc chéo `FF 125°C 1.62V` có `PeakINL_est = +0.5291 LSB` (nhỉnh `+0.029 LSB` trên ngưỡng `0.50`).
-  - `TRNOISE Jitter @ Code 127`: **`57.19 fs` (`TT`) / `82.74 fs` (`SS 125°C`)** — vẫn đạt chuẩn `≤ 100 fs`.
+- **Kiểm tra vật lý (mức khối IP):** **Magic `drc(full) = 0`**, **Netgen LVS `Circuits match uniquely`** (`31/31` device, `35/35` net, `11/11` pin), **Antenna `0` lỗi**, **KLayout DRC (`sky130A_mr.drc`, `feol=true, beol=true, offgrid=true, seal=false, floating_met=false`) = `0` lỗi**, **GDSII (`1013 KB`, 32 cell) round-trip DRC=0 / LVS PASS**.
+- **Mô phỏng Post-Layout (`PEX-C` & `PEX-RC`, xem chi tiết [../../layout/README.md](../../layout/README.md)):**
+  - `TT` đủ 128 mã: `PEX-RC mr0` đạt `Range = 111.84 ps`, `Avg LSB = 0.8806 ps`, `Max Step = 0.9620 ps`, `Max |DNL| = 0.0924 LSB`, `INL_EP = +0.3402 LSB`, đơn điệu `128/128`; riêng `PEX-C` (`R=0`, có coupling) cho **`INL_EP = -0.5895 LSB (C41)` — chưa đạt `≤ 0.50 LSB`** (`INL_BF = +0.4564`).
+  - `5` góc PVT trên `PEX-RC mr1000`: đủ 128 mã ở `SS 125°C` (`Range = 160.81 ps`, `Max Step = 1.3900 ps`, `INL_EP = +0.3515`), `FF −40°C` (`Range = 82.83 ps`, `INL_EP = +0.2552`), **`FF 125°C 1.62 V` (`INL_EP = +0.5291 LSB @ C70` — chưa đạt `≤ 0.50 LSB`, 3/128 mã vượt ngưỡng)**; 38 mã đo + 90 mã nội suy ở `SF 125°C` (`INL_EP = -0.2221`, đạt) và **`FS 125°C` (`+0.4968 LSB @ C70` đo trực tiếp 9 mã vùng đỉnh — đạt, sát ngưỡng, margin `0.0032 LSB`)**.
+  - Post-Layout MC (`PEX-RC mr1000`, `FF_MM`, `63→64`, `N=52`): `DNL = -0.0463 ± 0.0348 LSB` (`95% CI 1σ = [0.0292, 0.0432]`), đơn điệu `52/52`.
+  - `TRNOISE` Jitter (`NT=5 ps`, Code 127): `PEX-RC` (`N=200`) đạt **`60.11 ± 3.01 fs`** (`TT`, `95% CI [54.7, 66.7]`) / **`85.75 ± 4.30 fs`** (`SS 125°C`, `95% CI [78.1, 95.1]` — biên trên sát ngưỡng `100 fs`, margin `4.9 fs`); `PEX-C` (`N=500`) đạt `42.98 ± 1.36 / 64.93 ± 2.06 fs`; ước lượng tĩnh `.noise` tại $V_M$ ở `SS` vượt `100 fs` (`138.16 / 169.93 fs`).
 
 ---
 
@@ -144,26 +145,35 @@ Mỗi ô trong 128 ô gồm 3 transistor: **1 NMOS TG (`1.15 µm`) + 1 PMOS TG (
   $$\text{code} = 8 \times \underbrace{(A_6 A_5 A_4 A_3)_2}_{\text{MSB } \in \{0..15\}} \;+\; \underbrace{(A_2 A_1 A_0)_2}_{\text{LSB } \in \{0..7\}}$$
 - **4 bit cao `A[6:3]`** đi vào **`decoder_4to15`**: nếu giá trị bằng $m$, đúng $m$ dây `T1..Tm` lên mức `1.8 V`, bật $m \times 8$ ô tụ (chia đều $4m$ ô trên `MID0` và $4m$ ô trên `MID1`).
 - **3 bit thấp `A[2:0]`** đi qua 3 bộ đệm `buf_2x` để bật thêm `4·A2 + 2·A1 + 1·A0` ô tụ (chia `2+2` cho `A2`, `1+1` cho `A1`, `0+1` cho `A0`, và 1 ô dummy khóa `VSS` trên `MID0`).
-- **Tổng số ô đang bật = đúng bằng `code`**, số ô trên `MID0` và `MID1` luôn cân bằng (lệch tối đa 1 ô), đảm bảo cả độ tuyến tính (**DNL/INL**), đơn điệu (**PVT + MC**) lẫn **Jitter thấp** (`46.38 / 56.82 fs` Pre-Layout và `57.19 / 82.74 fs` Post-Layout `PEX-RC`).
+- **Tổng số ô đang bật = đúng bằng `code`**, số ô trên `MID0` và `MID1` lệch tối đa 1 ô, giữ `DNL` nhỏ (`≤ 0.1175 LSB` trên các góc `PEX-RC` đã đo), đơn điệu trên các tập PVT/MC đã kiểm tra và `TRNOISE` Jitter ở mức `45.02 ± 1.42 / 63.89 ± 2.02 fs` (Pre-Layout, `N=500`) và `60.11 ± 3.01 / 85.75 ± 4.30 fs` (Post-Layout `PEX-RC`, `N=200`).
 
 ---
 
 ## Phần 5 — Bảng tổng kết đối chiếu Spec B (Pre-Layout vs Post-Layout)
 
-| STT | Thông số Spec B | Yêu cầu | Pre-Layout (17 PVT) | Post-Layout (`PEX-RC`) | Đánh giá |
-| :-: | :--- | :---: | :---: | :---: | :-: |
+| STT | Thông số Spec B | Yêu cầu | Pre-Layout (17 PVT, ĐÃ ĐO) | Post-Layout (`PEX-RC` / `PEX-C`) | Đánh giá Post-Layout |
+| :-: | :--- | :---: | :--- | :--- | :--- |
 | 1 | Tổng số bit | `7 bit` (128 mã) | `7 bit` (128 mã, 127 bước) | `7 bit` (128 mã, 127 bước) | **PASS** |
-| 2 | Max step (mọi PVT) | `≤ 1.50 ps` | `1.0810 ps` (`SS 125°C, 1.62 V`) | `0.9620 ps` (`TT`) / `1.2930 ps` (`SS` biên) | **PASS** |
-| 3 | LSB trung bình (`TT`) | `≤ 1.00 ps` | `0.6865 ps` (`0.4989 – 0.9976 ps` cả 17 PVT) | `0.8806 ps` (`TT`) | **PASS** |
-| 4 | Max \|DNL\| | `≤ 0.30 LSB` | `0.0654 – 0.1154 LSB` (`TT: 0.0822`) | `0.0924 LSB` (`TT`) / `≤ 0.0708` (biên 4 PVT) | **PASS** |
-| 5 | Max \|INL\| | `≤ 0.50 LSB` | `0.1409 – 0.4689 LSB` (`17/17 PASS`) | `+0.3402 LSB` (`TT`) · `+0.5291` (`FF 125°C 1.62V`*) | **\*1 góc chéo** |
-| 6 | Monotonic | `100%` | `17/17 PVT` & `600/600 MC` | `128/128 (TT)` & `4/4` góc PVT kiểm tra | **PASS** |
-| 7 | Range góc nhanh nhất (`FF -40°C`) | `≥ 45.0 ps` | `63.36 ps` | `82.83 ps` (`SS`: `160.81 ps`) | **PASS** |
-| 8 | Range danh định (`TT`) | `≥ 64.3 ps` | `87.19 ps` | `111.84 ps` | **PASS** |
-| 9 | Jitter RMS (`TRNOISE` @ C127) | `≤ 100 fs rms` | `46.38 fs` (`TT`) / `56.82 fs` (`SS`) | `57.19 fs` (`TT`) / `82.74 fs` (`SS`) | **PASS** |
-| 10 | Năng lượng / chu kỳ @ C127 | `TBD (ghi nhận)` | `5,070.9 fJ` (`TT`) / `4,294.4 fJ` (`SS`) | `6,272.1 fJ` (`TT`) / `5,312.2 fJ` (`SS`) | **Ghi nhận** |
-
-*\*Góc chéo `FF 125°C 1.62V` ở Post-Layout `PEX-RC` nhỉnh `+0.029 LSB` trên ngưỡng `0.50 LSB` (ước lượng qua 10 mã biên).*
+| 2 | Max step (mọi PVT) | `≤ 1.50 ps` | `1.0810 ps` (`SS 125°C, 1.62 V`) | `0.9620 ps` (`TT`) / `1.3900 ps` (`SS 125°C`, đủ 128 mã, margin `0.110 ps`) | **PASS** |
+| 3 | LSB trung bình (`TT`) | `≤ 1.00 ps` (`TT`) | `0.6865 ps` (`TT`; 17 PVT: `0.499–0.998 ps`) | `0.8806 ps` (`PEX-RC TT`) · `0.6586 ps` (`PEX-C TT`) | **PASS** |
+| 4 | Max \|DNL\| | `≤ 0.30 LSB` | `0.0654 – 0.1154 LSB` (`TT: 0.0822`) | `PEX-RC`: `0.0677 – 0.1175 LSB` (6 góc đã kiểm tra) · `PEX-C TT`: `0.2436 LSB` | **PASS** |
+| 5 | Max \|INL_EP\| (End-Point) | `≤ 0.50 LSB` | `0.1409 – 0.4689 LSB` (`17/17 PASS`, sát ngưỡng ở `SF/FF 125°C`) | `PEX-RC`: `TT +0.340`, `SS +0.352`, `FF -40°C +0.255`, `SF -0.222` (38+90), `FS +0.4968` (đo đỉnh, sát ngưỡng) · **`FF 125°C: +0.5291` (128 mã)** · **`PEX-C TT: -0.5895` (128 mã)** | **CHƯA ĐẠT ở `PEX-C TT` & `PEX-RC FF 125°C`; `FS` sát ngưỡng** |
+| 6 | Monotonic | `100%` | `17/17 PVT`, `600/600 MC` (3 biên), `40/40 MC` (128 mã `TT_MM`) | `128/128` trên 6 góc PVT đã kiểm tra & `52/52 MC` (`PEX-RC FF_MM`, `63→64`) | **PASS** *(trong phạm vi đã chạy)* |
+| 7 | Range góc nhanh nhất (`FF -40°C`) | `≥ 45.0 ps` | `63.36 ps` | `82.83 ps` (`PEX-RC`, 128 mã; `SS`: `160.81 ps`) | **PASS** |
+| 8 | Range danh định (`TT`) | `≥ 64.3 ps` | `87.19 ps` | `111.84 ps` (`PEX-RC`) · `83.64 ps` (`PEX-C`) | **PASS** |
+| 9a | Jitter RMS (`TRNOISE`, `NT=5 ps` @ C127) | `≤ 100 fs rms` | `45.02 ± 1.42` (`TT`) / `63.89 ± 2.02 fs` (`SS`, `N=500`) | `PEX-RC` (`N=200`): `60.11 ± 3.01` (`TT`) / `85.75 ± 4.30 fs` (`SS`, 95% CI `[78.1, 95.1]`) · `PEX-C` (`N=500`): `42.98 / 64.93 fs` | **PASS (`TRNOISE`, `PEX-RC SS` sát ngưỡng ở biên trên 95% CI)** |
+| 9b | Jitter `.noise` tĩnh ($V_n/SR$ @ $V_M$, C127) | *(tham khảo)* | `64.78` (`TT`) / **`125.97 fs`** (`SS`) | `PEX-C`: `69.06 / 138.16 fs` · `PEX-RC`: `89.99 / 169.93 fs` | **Vượt `100 fs` ở `SS` (ước lượng tĩnh)** |
+| 10 | Năng lượng / chu kỳ `E_cyc` @ C127 | Ghi nhận | `5,078.4 fJ` (`TT`) / `4,361.0 fJ` (`SS`) | `PEX-RC`: `6,272.1 fJ` (`TT`) / `5,312.2 fJ` (`SS`) · `PEX-C`: `5,945.9 / 5,060.8 fJ` | Ghi nhận |
 
 - Xem chi tiết bảng Pre-Layout 17 góc PVT, Monte Carlo, Jitter: [PRE_LAYOUT_REPORT.md](PRE_LAYOUT_REPORT.md)
 - Xem chi tiết Layout, DRC/LVS/Antenna, PEX và GDSII: [../../layout/README.md](../../layout/README.md)
+
+---
+
+## Phần 6 — Chưa kiểm chứng / Hạn chế
+
+1. **Chưa có netlist `PEX-RC + coupling` không lỗi trên Magic 8.3.684** (Issue #550: đếm đôi tụ clock và mất tụ ở `T1/T8`), nên Post-Layout đang báo cáo tách rời hai mô hình `PEX-C` và `PEX-RC (no coupling)`.
+2. **Hai trường hợp Post-Layout chưa đạt `|INL_EP| ≤ 0.50 LSB`** (`PEX-C TT = -0.5895 LSB` và `PEX-RC FF 125°C, 1.62 V = +0.5291 LSB`) và một góc sát ngưỡng (`PEX-RC FS 125°C = +0.4968 LSB`, margin `0.0032 LSB`); layout chưa chỉnh sửa lại để khắc phục.
+3. **Độ phủ Post-Layout:** mới đo đủ 128 mã ở 4 góc (`TT`, `SS 125°C`, `FF -40°C`, `FF 125°C`), 38 mã đo + 90 mã nội suy ở `SF`/`FS` (+9 mã đỉnh đo thật cho `FS`), và Post-Layout Monte Carlo mới kiểm tra 1 biên `63→64` ở `FF_MM` (`N = 52`).
+4. **Mô hình Jitter & bước thời gian:** `TRNOISE` chỉ xét 4 nút lõi với nguồn `VDD` lý tưởng (chưa gồm nhiễu nguồn, $1/f$, decoder, đệm ngoài); trên `PEX-RC SS`, kiểm tra bước `NT = 2 ps` (`101.02 ± 13.26 fs`, `N = 30`) chưa đủ mẫu để khẳng định đã hội tụ so với `NT = 5 ps` (`85.75 ± 4.30 fs`, `N = 200`).
+5. **DRC mức khối IP:** KLayout DRC chưa kiểm tra `seal` và `floating_met` (mật độ kim loại / metal fill) và chưa phân tích electromigration (EM).

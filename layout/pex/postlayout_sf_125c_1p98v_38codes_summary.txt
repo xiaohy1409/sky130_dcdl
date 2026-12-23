@@ -1,0 +1,23 @@
+====================================================================================================================
+SKY130 7-BIT DCDL (SPEC B) — POST-LAYOUT PEX-RC (mr1000) 38-CODE INTERPOLATED SWEEP: SF_125C_1p98V
+Netlist: dcdl_7bit_specB_pex_rc_mr1000.spice | 38 measured codes (15/15 k=15 boundaries exact) + 90 interpolated | Guardband: ±0.02 LSB | Runtime: 750.8s
+====================================================================================================================
+  td(0) / td(127) (exact)  :  203.3060 ps  /   313.1080 ps
+  Range (exact)            :  109.8020 ps  (Avg LSB EP = 0.8646 ps | Best-Fit LSB = 0.8653 ps)
+  Min Step / Max Step      :    0.8130 ps (79->80)  /     0.9231 ps (65->66)
+  Monotonicity             : YES (128/128)
+  Max |DNL| (interp)       :    0.0677 LSB (+0.0677 @ 65->66)  [±0.02 -> max 0.0877 <= 0.30]
+  Worst k=15 bnd (exact)   : 79->80: step=0.8130 ps, DNL=-0.0597 LSB
+  End-Point INL (interp)   : Max |INL| = 0.2221 LSB @ C49 [-0.2221 .. +0.0403]
+    -> Guardband verdict   : PASS (even with +0.02 guardband -> 0.2421 <= 0.50)
+  Best-Fit  INL (interp)   : Max |INL| = 0.1572 LSB @ C2 [-0.1100 .. +0.1572]
+    -> Guardband verdict   : PASS (even with +0.02 guardband -> 0.1772 <= 0.50)
+  Worst DCD (tf - tr)      :  -16.6620 ps @ C127
+--------------------------------------------------------------------------------------------------------------------
+  HELD-OUT VALIDATION (directly measured in 10-code run vs 38-code interpolation):
+    C41: true=238.5740 ps (INL_ep=-0.2081) vs interp=238.5700 ps (INL_ep=-0.2127) | err=-0.0040 ps (-0.0047 LSB)
+    C70: true=263.7660 ps (INL_ep=-0.0703) vs interp=263.7834 ps (INL_ep=-0.0502) | err=+0.0174 ps (+0.0201 LSB)
+--------------------------------------------------------------------------------------------------------------------
+  TOP 8 |INL_ep| CODES (interp):
+    C49:-0.2221(I), C57:-0.2148(I), C41:-0.2127(I), C33:-0.2051(I), C51:-0.1920(I), C48:-0.1920(M), C25:-0.1906(I), C56:-0.1858(M)
+====================================================================================================================
